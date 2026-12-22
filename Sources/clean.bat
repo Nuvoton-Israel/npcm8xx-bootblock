@@ -3,7 +3,7 @@ setlocal EnableExtensions
 color 7
 
 rem ---------------------------------------------------------------------------------------------------------#
-rem  SPDX-License-Identifier: GPL-2.0                                                                        #
+rem  SPDX-License-Identifier: MIT                                                                            #
 rem  Copyright (c) 2022 by Nuvoton Technology Corporation                                                    #
 rem  All rights reserved                                                                                     #
 rem ---------------------------------------------------------------------------------------------------------#

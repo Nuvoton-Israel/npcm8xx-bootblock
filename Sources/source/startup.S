@@ -1,346 +1,260 @@
+/*
+ * SPDX-FileCopyrightText: Copyright 2014-2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2026 Nuvoton Technology Corporation (NPCM8xx modifications)
+ * SPDX-License-Identifier: MIT
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+ * and associated documentation files (the "Software"), to deal in the Software without
+ * restriction, including without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+ * BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+ * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+
 // ------------------------------------------------------------
 // Armv8-A MPCore EL3 AArch64 Startup Code
 //
-// Basic Vectors, MMU, caches and GICv2 initialization in EL3 AArch64
+// Based on the Arm bare-metal-examples fireworks_Armv8-A_GCC startup.
 //
-// Exits in EL3 AArch64
-//
-// Copyright (c) 2014-2017 Arm Limited (or its affiliates). All rights reserved.
-// Use, modification and redistribution of this file is subject to your possession of a
-// valid End User License Agreement for the Arm Product of which these examples are part of
-// and your compliance with all applicable terms and conditions of such licence agreement.
+// NPCM8xx (Arbel) BootBlock variant:
+//  - GICv2 (GIC-400) instead of GICv3
+//  - stays in EL3 with the MMU off; CPU0 branches to bootblock_main
+//  - CPUs 1..3 wait on a per-CPU SCRPAD mailbox and jump to the
+//    address written there
 // ------------------------------------------------------------
 
 #include "v8_mmu.h"
 #include "v8_system.h"
 
-#define COUNTER_FREQUENCY  250000000
-
-
-	.section .StartUp, "ax"
-	.balign 4
-
-
-	.global el1_vectors
-	.global el2_vectors
-	.global el3_vectors
-
-	.global InvalidateUDCaches
-	.global ZeroBlock
-
-	.global SetPrivateIntSecurityBlock
-	.global SetSPISecurityAll
-	.global SetPrivateIntPriority
-
-	.global SetIrqGroup
-	.global SetBlockGroup
-	.global SetSPIGroup
-	.global EnableIRQ
-	.global TestIRQ
-	.global EnableGICD
-	.global EnableGICC
-	.global SetIRQPriority
-	.global SetPriorityMask
-	.global ClearSGI
-	.global EnableSecureFIQ
-	.global DisableCachesEL1
-
-	.global bootblock_main
-
-	.global __ttb0_l1
-	.global __el3_stack
-	.global __stack
-	.global _stack_end
-	.global _stack_start
+    .section .StartUp, "ax"
+    .balign 4
 
 // ------------------------------------------------------------
 
-	.global start64
-	.type start64, "function"
+    .global start64
+    .type start64, "function"
 start64:
 
+    //
+    // program the VBARs
+    //
+    ldr x1, =el1_vectors
+    msr VBAR_EL1, x1
 
+    ldr x1, =el2_vectors
+    msr VBAR_EL2, x1
 
-	// bl  ZeroRegs
+    ldr x1, =el3_vectors
+    msr VBAR_EL3, x1
 
-	//
-	// program the VBARs
-	//
-	ldr x1, =el1_vectors
-	msr VBAR_EL1, x1
+    //
+    // NPCM8xx: start from a known register state, so that nothing
+    // left over from ROM code or a warm reset leaks into the BootBlock
+    //
+    .irp n, 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+    mov x\n, xzr
+    .endr
 
-	ldr x1, =el2_vectors
-	msr VBAR_EL2, x1
+    // any stray exception return lands back at the reset entry
+    ldr x0, =start64
+    msr ELR_EL3, x0
+    msr ELR_EL2, x0
+    msr ELR_EL1, x0
 
-	ldr x1, =el3_vectors
-	msr VBAR_EL3, x1
+    // FP/SIMD must be untrapped before the FP registers are cleared
+    msr CPTR_EL3, xzr
+    msr CPTR_EL2, xzr
+    .irp n, 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+    fmov d\n, xzr
+    .endr
 
-	MOV X0, XZR
-	MOV X1, XZR
-	MOV X2, XZR
-	MOV X3, XZR
-	MOV X4, XZR
-	MOV X5, XZR
-	MOV X6, XZR
-	MOV X7, XZR
-	MOV X8, XZR
-	MOV X9, XZR
-	MOV X10, XZR
-	MOV X11, XZR
-	MOV X12, XZR
-	MOV X13, XZR
-	MOV X14, XZR
-	MOV X15, XZR
-	MOV X16, XZR
-	MOV X17, XZR
-	MOV X18, XZR
-	MOV X19, XZR
-	MOV X20, XZR
-	MOV X21, XZR
-	MOV X22, XZR
-	MOV X23, XZR
-	MOV X24, XZR
-	MOV X25, XZR
-	MOV X26, XZR
-	MOV X27, XZR
-	MOV X28, XZR
-	MOV X29, XZR
-	MOV X30, XZR
+    //
+    // the BootBlock stays in EL3: take external aborts, FIQ and IRQ
+    // in EL3, lower exception levels are AArch64
+    //
+    mov x3, #(SCR_EL3_EA  | \
+              SCR_EL3_FIQ | \
+              SCR_EL3_IRQ | \
+              SCR_EL3_RW)
+    msr SCR_EL3, x3
 
-	// Set LR to a known address.
-	ldr x0, =start64
-	msr elr_el3, x0
-	msr elr_el2, x0
-	msr elr_el1, x0
+    // extract the core number from MPIDR_EL1 and store it in
+    // x19 (defined by the AAPCS as callee-saved), so we can re-use
+    // the number later
+    //
+    bl GetCPUID
+    mov x19, x0
 
+    //
+    // EL3 does not trap floating point or accesses to CPACR
+    //
+    msr CPTR_EL3, xzr
 
-	// clear FPU\NEON regs:
-	MSR  CPTR_EL3, XZR
-	MSR  CPTR_EL2, XZR
-	FMOV D0, XZR
-	FMOV D1, XZR
-	FMOV D2, XZR
-	FMOV D3, XZR
-	FMOV D4, XZR
-	FMOV D5, XZR
-	FMOV D6, XZR
-	FMOV D7, XZR
-	FMOV D8, XZR
-	FMOV D9, XZR
-	FMOV D10, XZR
-	FMOV D11, XZR
-	FMOV D12, XZR
-	FMOV D13, XZR
-	FMOV D14, XZR
-	FMOV D15, XZR
-	FMOV D16, XZR
-	FMOV D17, XZR
-	FMOV D18, XZR
-	FMOV D19, XZR
-	FMOV D20, XZR
-	//
-	//	Route aborts, FIQ and IRQ to EL3
-	//
-	mov x3, #(SCR_EL3_EA | SCR_EL3_FIQ | SCR_EL3_IRQ | SCR_EL3_RW)
-	msr SCR_EL3, x3
-
-	// extract the core number from MPIDR_EL1 and store it in
-	// x19 (defined by the AAPCS as callee-saved), so we can re-use
-	// the number later
-	//
-	bl GetCPUID
-	mov x19, x0
-
-	//
-	// Don't trap SIMD, floating point or accesses to CPACR
-	//
-	msr CPTR_EL3, xzr
-
-	//
-	// SCTLR_ELx may come out of reset with UNKNOWN values so we will
-	// set the fields to 0 except, possibly, the endianess field(s).
-	//
+    //
+    // SCTLR_ELx may come out of reset with UNKNOWN values so we will
+    // set the fields to 0 except, possibly, the endianess field(s).
+    // Only SCTLR_EL3 is used by the BootBlock.
+    //
 #ifdef __ARM_BIG_ENDIAN
-	mov x0, #(SCTLR_ELx_EE | SCTLR_EL1_E0E)
+    mov x0, #(SCTLR_ELx_EE | SCTLR_EL1_E0E)
 #else
-	mov x0, #0
+    mov x0, #0
 #endif
-	msr SCTLR_EL3, x0
+    msr SCTLR_EL3, x0
 
+    //
+    // NPCM8xx: lower exception levels get no access to the
+    // IMPLEMENTATION DEFINED auxiliary control registers
+    //
+    msr ACTLR_EL3, xzr
 
-	//
-	// Configure ACTLR_EL[3]
-	// ----------------------
-	//
-	// Controls acces to auxliary registers in lower levels
-	//
-	msr ACTLR_EL3, xzr
+    //
+    // configure CPUECTLR_EL1
+    //
+    // These bits are IMP DEF, so may be different for different
+    // processors
+    //
+    // SMPEN - bit 6 - Enables the processor to receive cache
+    //                 and TLB maintenance operations
+    //
+    // For Cortex-A34/A35/A53/A57/A72/A73, SMPEN must be set before enabling
+    //       the caches and MMU, or performing any cache and TLB
+    //       maintenance operations.
+    //
+    //       This register has a defined reset value, so we use a
+    //       read-modify-write sequence to set SMPEN
+    //
+    mrs x0, S3_1_c15_c2_1  // Read EL1 CPU Extended Control Register
+    orr x0, x0, #(1 << 6)  // Set the SMPEN bit
+    msr S3_1_c15_c2_1, x0  // Write EL1 CPU Extended Control Register
 
-	//
-	// configure CPUECTLR_EL1
-	//
-	// These bits are IMP DEF, so need to different for different
-	// processors
-	//
-	// SMPEN - bit 6 - Enables the processor to receive cache
-	//                 and TLB maintenance operations
-	//
-	// Note: For Cortex-A57/53 SMPEN should be set before enabling
-	//       the caches and MMU, or performing any cache and TLB
-	//       maintenance operations.
-	//
-	//       This register has a defined reset value, so we use a
-	//       read-modify-write sequence to set SMPEN
-	//
-	mrs x0, S3_1_c15_c2_1  // Read EL1 CPU Extended Control Register
-	orr x0, x0, #(1 << 6)  // Set the SMPEN bit
-	msr S3_1_c15_c2_1, x0  // Write EL1 CPU Extended Control Register
+    isb
 
-	isb
+    //
+    // Setup some EL3 stack space, ready for calling some subroutines, below.
+    //
+    // Stack space allocation is CPU-specific, so use CPU
+    // number already held in x19
+    //
+    // NPCM8xx: 2^13 bytes per CPU; every stack pointer starts at the
+    // same address so that a later level switch has a valid stack
+    //
+    ldr x0, =__el3_stack
+    sub x0, x0, x19, lsl #13
+    mov sp, x0
+    msr SP_EL2, x0
+    msr SP_EL1, x0
+    msr SP_EL0, x0
 
-
-	//
-	// That is the last of the control settings for now
-	//
-	// Note: no ISB after all these changes, as registers wont be
-	// accessed until after an exception return, which is itself a
-	// context synchronisation event
-	//
-
-	//
-	// Setup some EL3 stack space, ready for calling some subroutines, below.
-	//
-	// Stack space allocation is CPU-specific, so use CPU
-	// number already held in x19
-	//
-	// 2^13 bytes per CPU for the EL3 stacks
-	//
-	mov x0, #0
-	ldr w0, =__el3_stack
-	sub w0, w0, w19, lsl #13
-	mov sp, x0
-	MSR sp_el2, x0
-	MSR sp_el1, x0
-	MSR sp_el0, x0
-
-	/*
-	 * zero the stack
-	 */
-	ldr x1, =_stack_end
-	ldr x2, =_stack_start
- 	mov x0, #0
+    //
+    // NPCM8xx: fill the stack region [_stack_end, _stack_start), with a
+    // recognisable pattern when the stack profiler is enabled
+    //
+    ldr x1, =_stack_end
+    ldr x2, =_stack_start
 #ifdef BOOTBLOCK_STACK_PROFILER
-	mov w0, #0xAAAAAAAA
+    mov w0, #0xAAAAAAAA
+#else
+    mov w0, wzr
 #endif
-.L_loop3_stack:
-    cmp     x1, x2
-    b.ge    .L_loop3_stack_end           // If x1 >= x2, exit loop
-    str     w0, [x1], #4 
-    b       .L_loop3_stack
-    
-.L_loop3_stack_end:
-	
+stack_fill:
+    cmp x1, x2
+    b.ge stack_fill_done
+    str w0, [x1], #4
+    b stack_fill
+stack_fill_done:
 
-	//
-	// SGI #15 is assigned to group1 - non secure interruprs
-	//
-	mov w0, #15
-	mov w1, #1
-	bl SetIrqGroup
+    //
+    // we need to configure the GIC while still in secure mode
+    //
+    // NPCM8xx: SGI 15 is a Group 1 (non-secure) interrupt
+    //
+    mov w0, #15
+    mov w1, #1
+    bl  SetIrqGroup
 
-	//
-	// While we are in the Secure World, set the priority mask low enough
-	// for it to be writable in the Non-Secure World
-	//
-	mov w0, #0x1F
-	bl  SetPriorityMask
+    //
+    // While we're in the Secure World, set the priority mask low enough
+    // for it to be writable in the Non-Secure World
+    //
+    mov w0, #0x1F
+    bl  SetPriorityMask
 
-	//
-	// Enable floating point
-	//
-	mov x0, #CPACR_EL1_FPEN
-	msr CPACR_EL1, x0
+    //
+    // Enable floating point
+    //
+    mov x0, #CPACR_EL1_FPEN
+    msr CPACR_EL1, x0
 
-	// Invalidate caches and TLBs for all stage 1
-	// translations used at EL1
-	//
-	// Cortex-A processors automatically invalidate their caches on reset
-	// (unless suppressed with the DBGL1RSTDISABLE or L2RSTDISABLE pins).
-	// It is therefore not necessary for software to invalidate the caches
-	// on startup, however, this is done here in case of a warm reset.
-	bl  InvalidateUDCaches
-	tlbi VMALLE1
+    //
+    // Invalidate caches and TLBs for all stage 1
+    // translations used at EL1
+    //
+    // Cortex-A processors automatically invalidate their caches on reset
+    // (unless suppressed with the DBGL1RSTDISABLE or L2RSTDISABLE pins).
+    // It is therefore not necessary for software to invalidate the caches
+    // on startup, however, this is done here in case of a warm reset.
+    bl  InvalidateUDCaches
+    tlbi VMALLE1
 
+    //
+    // Set TTBR0 Base address
+    //
+    // NPCM8xx: the EL3 translation regime is prepared, but the MMU is
+    // left disabled by the BootBlock
+    //
+    ldr x1, =__ttb0_l1
+    msr TTBR0_EL3, x1
 
-	//
-	// Set TTBR0 Base address
-	//
-	// The CPUs share one set of translation tables that are
-	// generated by CPU0 at run-time
-	//
-	//
-	ldr x1, =__ttb0_l1
-	msr TTBR0_EL3, x1
+    //
+    // Set up memory attributes
+    //
+    // These equate to:
+    //
+    // 0 -> 0b01000100 = 0x00000044 = Normal, Inner/Outer Non-Cacheable
+    // 1 -> 0b11111111 = 0x0000ff00 = Normal, Inner/Outer WriteBack Read/Write Allocate
+    // 2 -> 0b00000100 = 0x00040000 = Device-nGnRE
+    //
+    mov  x1, #0xff44
+    movk x1, #4, LSL #16    // equiv to: movk x1, #0x0000000000040000
+    msr MAIR_EL3, x1
 
+    //
+    // Set up TCR_EL3
+    //
+    //  - 4K granule (TG0 = 0b00)
+    //  - outer-shareable (SH0 = 0b10)
+    //  - Inner & Outer WBWA Normal walks ([IO]RGN0 = 0b01)
+    //  - 32-bit VA space (T0SZ = 0x20) into a 32-bit PA space (PS = 0b000)
+    //
+    ldr x1, =0x2520
+    msr TCR_EL3, x1
+    isb
 
-	//
-	// Set up memory attributes
-	//
-	// These equate to:
-	//
-	// 0 -> 0b01000100 = 0x00000044 = Normal, Inner/Outer Non-Cacheable
-	// 1 -> 0b11111111 = 0x0000ff00 = Normal, Inner/Outer WriteBack Read/Write Allocate
-	// 2 -> 0b00000100 = 0x00040000 = Device-nGnRE
-	//
-	mov  x1, #0xff44
-	movk x1, #4, LSL #16    // equiv to: movk x1, #0x0000000000040000
-	msr MAIR_EL3, x1
+    //
+    // NPCM8xx: generic timer frequency
+    //
+    ldr x11, =ARBEL_CNTFRQ_HZ
+    msr CNTFRQ_EL0, x11
 
+    //
+    // x19 already contains the CPU number, so branch to secondary
+    // code if we're not on CPU0
+    //
+    cbnz x19, el3_secondary
 
-	//
-	// Set up TCR_EL3
-	//
-	// We are using only TTBR0 (EPD1 = 1), and the page table entries:
-	//  - are using an 8-bit ASID from TTBR0
-	//  - have a 4K granularity (TG0 = 0b00)
-	//  - are outer-shareable (SH0 = 0b10)
-	//  - are using Inner & Outer WBWA Normal memory ([IO]RGN0 = 0b01)
-	//  -  added : PS 1 36 bits address space
-	//  - map
-	//      + 36 bits of VA space (T0SZ = 0x20 - (region size 2^(64-32) = 2^32))
-	//      + into a 32-bit PA space (PS = 0b00)
-	//
-	//     28   24   20   16   12    8    4    0
-	//  +----+----+----+----+----+----+----+----+
-	//  |    |    |    |    |    |OOII|    |    |
-	//  |R   |   R|R R |R   |    |RRRR| RT |   T|
-	//  |E   |   E|E ET|E   |TTSS|GGGG| E0 |   0|
-	//  |S   |   S|S SB|S  P|GGHH|NNNN| SS |   S|
-	//  |1---|---0|1-0I|0--S|0000|0000|-0Z-|---Z|
-	//
-	//   0000 0000 0000 0001 0010 0101 0001 1100
-	//
-	// 0x  0    0    0    0    2    5    2    0
-	//
-	ldr x1, =0x2520
-	msr TCR_EL3, x1
-	isb
-
-
-//  Initialize CNTFRQ 
-	ldr	x11, =COUNTER_FREQUENCY
-	msr	cntfrq_el0, x11
-
-	//
-	// x19 already contains the CPU number, so branch to secondary
-	// code if we _re not on CPU0
-	//
-
-	cbnz x19, el3_secondary
-
-	//
-	// Fall through to primary code
-	//
+    //
+    // Fall through to primary code
+    //
 
 
 //
@@ -352,56 +266,28 @@ start64:
 // holding pen
 //
 
-
-
-	.global el3_primary
-	.type el3_primary, "function"
+    .global el3_primary
+    .type el3_primary, "function"
 el3_primary:
 
-	// Disable interrupts. not using in BootBlock:
-//			bl DisableGICD
+    //
+    // Turn on the GIC distributor and the CPU interface
+    //
+    bl  EnableGICD
+    bl  EnableGICC
 
-	//
-	// We _re now on the primary processor, so turn GIC distributor
-	// and CPU interface
-	bl  EnableGICD
+    //
+    // Zero the ZI .bss (ZeroBlock works in 16-byte units)
+    //
+    ldr x0, =__bss_start__
+    ldr x2, =__bss_end__
+    sub x1, x2, x0
+    bl  ZeroBlock
 
-	//
-	// Enabling secure FIQ will generate FIQ for Group 0 interrupts; otherwise IRQ will be generated
-	//
-	// bl 	EnableSecureFIQ
-
-	//
-	// Enable GIC CPU interface
-	//
-	bl  EnableGICC
-
-	//
-	// Enable the MMU
-	//
-		//	mrs x1, SCTLR_EL3
-		//	orr x1, x1, #SCTLR_ELx_M
-		//	bic x1, x1, #SCTLR_ELx_A // Disable alignment fault checking.  To enable, change bic to orr
-		//	orr x1, x1, #SCTLR_ELx_C
-		//	orr x1, x1, #SCTLR_ELx_I
-		//	msr SCTLR_EL3, x1
-		//	isb
-
-	// Zero the bss
-	ldr x0, =__bss_start__ // Start of block
-	ldr x2, =__bss_end__   // End of block
-	sub x1, x2, x0         // Length of block
-	bl  ZeroBlock
-
-	// bl  DisableCachesEL1
-
-	// Branch to core0 main funtion
-	b bootblock_main
-
-
-
-
-
+    //
+    // NPCM8xx: hand over to the BootBlock C code (does not return)
+    //
+    b bootblock_main
 
 
 // ------------------------------------------------------------
@@ -410,131 +296,72 @@ el3_primary:
 // This code is run on CPUs 1, 2, 3 etc....
 // ------------------------------------------------------------
 
-	.section .StartUp_secondary, "ax"
-	.global el3_secondary
-	.type el3_secondary, "function"
+    .section .StartUp_secondary, "ax"
+    .global el3_secondary
+    .type el3_secondary, "function"
 el3_secondary:
 
-
-
 #ifdef WAKE_ON_SGI
-	//
-	// the primary CPU is going to use SGI 15 as a wakeup event
-	// to let us know when it is OK to proceed, so prepare for
-	// receiving that interrupt
-	//
-	// NS interrupt priorities run from 0 to 15, with 15 being
-	// too low a priority to ever raise an interrupt, so let _s
-	// use 14
-	//
-	mov w0, #15
-	mov w1, #(14 << 1) // we _re in NS world, so adjustment is needed
-	bl  SetIRQPriority
-	
-	mov w0, #15
-	bl  EnableIRQ
-	
-	mov w0, #(15 << 1)
-	bl  SetPriorityMask
+    //
+    // the primary CPU is going to use SGI 15 as a wakeup event
+    // to let us know when it is OK to proceed, so prepare for
+    // receiving that interrupt
+    //
+    // NS interrupt priorities run from 0 to 15, with 15 being
+    // too low a priority to ever raise an interrupt, so let's
+    // use 14
+    //
+    mov w0, #15
+    mov w1, #(14 << 1) // we're in NS world, so adjustment is needed
+    bl  SetIRQPriority
 
+    mov w0, #15
+    bl  EnableIRQ
+
+    mov w0, #(15 << 1)
+    bl  SetPriorityMask
 #endif
 
-	//
-	// Enabling secure FIQ will generate FIQ for Group 0 interrupts; otherwise IRQ will be generated
-	//
-	//bl	EnableSecureFIQ
+    //
+    // Enable GIC CPU interface
+    //
+    bl  EnableGICC
 
-	//
-	// Enable GIC CPU interface
-	//
-	bl  EnableGICC
-	
-	//
-	// wait for our interrupt to arrive
-	//
+    //
+    // NPCM8xx: prepare EL2 / SCR_EL3 / SPSR_EL3 for the image that is
+    // released on this core, should it later perform an exception return
+    //
+    msr CPTR_EL3, xzr
+    mov x6, #ARBEL_SEC_CPTR_EL2
+    msr CPTR_EL2, x6
+    msr CNTVOFF_EL2, xzr
+    ldr x6, =ARBEL_SEC_SCTLR_EL2
+    msr SCTLR_EL2, x6
+    mov x6, sp
+    msr SP_EL2, x6
+    mrs x6, VBAR_EL3
+    msr VBAR_EL2, x6
+    ldr x6, =ARBEL_SEC_SCR_EL3
+    msr SCR_EL3, x6
+    mov x6, #ARBEL_SEC_SPSR_EL3
+    msr SPSR_EL3, x6
 
+    //
+    // NPCM8xx mailbox: each secondary core owns one 64-bit SCRPAD slot
+    // (x7 = ARBEL_SCRPAD_MAILBOX + 8 * cpu). Clear it, then wait until a
+    // non-zero entry address is written and branch to it.
+    //
+    ldr x7, =ARBEL_SCRPAD_MAILBOX
+    add x7, x7, x19, lsl #3
+    str xzr, [x7]
 
+mailbox_wait:
+    dsb sy
+    ldr w8, [x7]
+    cbz w8, mailbox_wait
+    blr x8
 
+    // the released code should never return here
+    b mailbox_wait
 
-
-	msr   cptr_el3, xzr		/* Disable coprocessor traps to EL3 */
-	mov   x6, #CPTR_EL2_RES1
-	msr   cptr_el2, x6		/* Disable coprocessor traps to EL2 */
-
-	/* Initialize Generic Timers */
-	msr   cntvoff_el2, xzr
-
-	/* Initialize SCTLR_EL2
-	 *
-	 * setting RES1 bits (29,28,23,22,18,16,11,5,4) to 1
-	 * and RES0 bits (31,30,27,26,24,21,20,17,15-13,10-6) +
-	 * EE,WXN,I,SA,C,A,M to 0
-	 */
-	ldr	x6, =(SCTLR_EL2_RES1 | SCTLR_EL2_EE_LE |\
-			SCTLR_EL2_WXN_DIS | SCTLR_EL2_ICACHE_DIS |\
-			SCTLR_EL2_SA_DIS | SCTLR_EL2_DCACHE_DIS |\
-			SCTLR_EL2_ALIGN_DIS | SCTLR_EL2_MMU_DIS)
-	msr	sctlr_el2, x6
-
-	mov	x6, sp
-	msr	sp_el2, x6		/* Migrate SP */
-	mrs	x6, vbar_el3
-	msr	vbar_el2, x6		/* Migrate VBAR */
-
-	/*
-	 * The next lower exception level is AArch64, 64bit EL2 | HCE |
-	 * RES1 (Bits[5:4]) | Non-secure EL0/EL1.
-	 * and the SMD depends on requirements.
-	 */
-	ldr	x6, =(SCR_EL3_RW_AARCH64 | SCR_EL3_HCE_EN |\
-			SCR_EL3_SMD_DIS | SCR_EL3_RES1 | SCR_EL3_FIQ_EN | SCR_EL3_IRQ_EN |\
-			SCR_EL3_NS_EN)
-	msr	scr_el3, x6
-
-	/* Return to the EL2_SP2 mode from EL3 */
-	ldr	x6, =(SPSR_EL_DEBUG_MASK | SPSR_EL_SERR_MASK |\
-			SPSR_EL_M_AARCH64 )
-
-	msr	spsr_el3, x6
-
-	/* read SCRPAD10 (address 0xF0800E00, SCRPAD_10_41(cpu_number*2)) register. If not zero, core will branch to this address */	
-	mov   x1, x19
-	mov   x2, #8
-	mul   x1, x1, x2
-	add   x1, x1, #0x8
-	mov   x7, #0xE00
-	movk  x7, #0xF080, lsl #0x10
-	add   x7, x1, x7
-
-	/* clear SCRPAD first */
-	mov   x0, #0
-	str   x0, [x7]
-	
-wait_loop_wfe:
-
-	dsb SY      // Clear all pending data accesses
-
-	// wfe
-
-	ldr   w8, [x7]
-	cbz   w8, wait_loop_wfe
-
-    blr	  x8
-
-
-	// should not get here:
-    b wait_loop_wfe
-
-	
-
-
-	.end section StartUp
-
-
-
-
-
-
-
-
-
+    .end

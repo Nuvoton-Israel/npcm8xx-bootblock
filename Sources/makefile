@@ -1,5 +1,5 @@
 #---------------------------------------------------------------------------------------------------------#
-# SPDX-License-Identifier: GPL-2.0                                                                        #
+# SPDX-License-Identifier: MIT                                                                            #
 # Copyright (c) 2024 by Nuvoton Technology Corporation                                                    #
 # All rights reserved                                                                                     #
 #---------------------------------------------------------------------------------------------------------#
@@ -138,7 +138,7 @@ export SourceGroup_1
 SourceGroup_arbel_a35_bootblock_no_tip = \
 			$(FW_DIR)/startup.S  \
 			$(FW_DIR)/vectors.S  \
-			$(FW_DIR)/MP_GIC.S  \
+			$(FW_DIR)/MP_GIC.c  \
 			$(FW_DIR)/v8_aarch64.S  \
 			$(FW_DIR)/v8_utils.S  \
 			$(HAL_DIR)/hal.c     \
@@ -154,7 +154,7 @@ export SourceGroup_arbel_a35_bootblock_no_tip
 SourceGroup_arbel_a35_bootblock = \
 			$(FW_DIR)/startup.S  \
 			$(FW_DIR)/vectors.S  \
-			$(FW_DIR)/MP_GIC.S  \
+			$(FW_DIR)/MP_GIC.c  \
 			$(FW_DIR)/v8_aarch64.S  \
 			$(FW_DIR)/v8_utils.S  \
 			$(HAL_DIR)/hal.c     \

@@ -1,11 +1,28 @@
+/*
+ * SPDX-FileCopyrightText: Copyright 2012-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-License-Identifier: MIT
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+ * and associated documentation files (the "Software"), to deal in the Software without
+ * restriction, including without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+ * BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+ * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+
 //
 // Defines for v8 Memory Model
 //
-/* Copyright (c) 2010-2024 by Nuvoton Technology Corporation                  */
-// Use, modification and redistribution of this file is subject to your possession of a
-// valid End User License Agreement for the Arm Product of which these examples are part of 
-// and your compliance with all applicable terms and conditions of such licence agreement.
-//
+
 
 #ifndef V8_MMU_H
 #define V8_MMU_H
@@ -90,9 +107,21 @@
 #define TT_S1_ATTR_AF (1 << 10)
 #define TT_S1_ATTR_nG (1 << 11)
 
+// OA bits [15:12] - If Armv8.2-A FEAT_LPA (Large PA and IPA support) is implemented,
+// bits[15:12] are bits[51:48] and bits[47:16] are bits[47:16] of the output address for a page of memory
+
+#define TT_S1_ATTR_nT (1 << 16) // Present if Armv8.4-A FEAT_BBM (Translation table break before make levels) is implemented, otherwise RES0
+
+#define TT_S1_ATTR_GP (1 << 50) // Guarded Pages, present if Armv8.5-A FEAT_BTI (Branch target identification) is implemented, otherwise RES0
+
+#define TT_S1_ATTR_DBM (1 << 51) // Present if Armv8.1-A FEAT_HAFDBS (Hardware updates to access flag and dirty state in translation tables) is implemented, otherwise RES0
+
 #define TT_S1_ATTR_CONTIG (1 << 52)
 #define TT_S1_ATTR_PXN    (1 << 53)
 #define TT_S1_ATTR_UXN    (1 << 54)
+
+// PBHA bits[62:59] - If Armv8.2-A FEAT_HPDS2 (Hierarchical permission disables in translation tables 2) is implemented,
+// hardware can use these bits for IMPLEMENTATIONDEFINED purposes, otherwise IGNORED
 
 #define TT_S1_MAIR_DEV_nGnRnE 0b00000000
 #define TT_S1_MAIR_DEV_nGnRE  0b00000100

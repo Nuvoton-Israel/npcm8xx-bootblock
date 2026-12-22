@@ -1,16 +1,35 @@
+/*
+ * SPDX-FileCopyrightText: Copyright 2013-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2026 Nuvoton Technology Corporation (NPCM8xx modifications)
+ * SPDX-License-Identifier: MIT
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+ * and associated documentation files (the "Software"), to deal in the Software without
+ * restriction, including without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+ * BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+ * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+
 //
 // Simple utility routines for baremetal v8 code
 //
-// Copyright (c) 2013-2017 Arm Limited (or its affiliates). All rights reserved.
-// Use, modification and redistribution of this file is subject to your possession of a
-// valid End User License Agreement for the Arm Product of which these examples are part of 
-// and your compliance with all applicable terms and conditions of such licence agreement.
-//
+
 
 #include "v8_system.h"
 
     .text
-    .cfi_sections .debug_frame  // put stack frame info into .debug_frame instead of .eh_frame
+    // NPCM8xx: keep unwind info out of the loadable image
+    .cfi_sections .debug_frame
 
 //
 // void *ZeroBlock(void *blockPtr, unsigned int nBytes)
@@ -38,11 +57,12 @@ ZeroBlock:
     //
     ubfx x2, x1, #0, #4
     cbnz x2, incompatible
-    
+
     //
-    // if blocksize = 0 skip the loop and return
+    // NPCM8xx: an empty block needs no work (the loop below would
+    // otherwise underflow nBytes)
     //
-    cbz x1, skip_loop
+    cbz x1, done
 
     //
     // we already have one register full of zeros, get another
@@ -62,7 +82,7 @@ loop0:
     //
     // that's all - x0 will be back to its start value
     //
-skip_loop:
+done:
     ret
 
     //
@@ -76,54 +96,21 @@ incompatible:
 
 
 //
-// void *ZeroRegs(void)
+// void ZeroRegs(void)
 //
-// Zero all the registers
-//
-//  Inputs:
-//    None
-//
-//  Returns:
-//    None
+// NPCM8xx: clear the general-purpose registers x0-x30.
+//   Note that x30 (LR) is cleared too, so this must be inlined or
+//   branched to with a known continuation - it cannot return normally
+//   to its caller.
 //
     .global ZeroRegs
     .type ZeroRegs, "function"
     .cfi_startproc
-    
 ZeroRegs:
 
-	MOV X0, #0
-	MOV X1, #0
-	MOV X2, #0
-	MOV X3, #0
-	MOV X4, #0
-	MOV X5, #0
-	MOV X6, #0
-	MOV X7, #0
-	MOV X8, #0
-	MOV X9, #0
-	MOV X10, #0
-	MOV X11, #0
-	MOV X12, #0
-	MOV X13, #0
-	MOV X14, #0
-	MOV X15, #0
-	MOV X16, #0
-	MOV X17, #0
-	MOV X18, #0
-	MOV X19, #0
-	MOV X20, #0
-	MOV X21, #0
-	MOV X22, #0
-	MOV X23, #0
-	MOV X24, #0
-	MOV X25, #0
-	MOV X26, #0
-	MOV X27, #0
-	MOV X28, #0
-	MOV X29, #0
-	MOV X30, #0
+    .irp n, 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+    mov x\n, xzr
+    .endr
 
     ret
     .cfi_endproc
-

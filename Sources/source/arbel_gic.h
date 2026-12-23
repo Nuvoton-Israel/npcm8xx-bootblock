@@ -13,6 +13,13 @@
 // Put one interrupt in group 0 (secure) or group 1 (non-secure).
 void arbel_gic_set_group(uint32_t intid, uint32_t group);
 
+// Set the priority of one interrupt. level is 0 (highest) to 31.
+// Used only with WAKE_ON_SGI.
+void arbel_gic_set_priority(uint32_t intid, uint32_t level);
+
+// Enable one interrupt in the distributor. Used only with WAKE_ON_SGI.
+void arbel_gic_enable_interrupt(uint32_t intid);
+
 // Set the priority mask of the calling core. level is 0 (highest) to 31.
 void arbel_gic_set_priority_mask(uint32_t level);
 

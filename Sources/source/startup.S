@@ -299,6 +299,27 @@ el3_primary:
     .type el3_secondary, "function"
 el3_secondary:
 
+#ifdef WAKE_ON_SGI
+    //
+    // the primary CPU is going to use SGI 15 as a wakeup event
+    // to let us know when it is OK to proceed, so prepare for
+    // receiving that interrupt
+    //
+    // NS interrupt priorities run from 0 to 15, with 15 being
+    // too low a priority to ever raise an interrupt, so let's
+    // use 14
+    //
+    mov w0, #15
+    mov w1, #(14 << 1) // we're in NS world, so adjustment is needed
+    bl  arbel_gic_set_priority
+
+    mov w0, #15
+    bl  arbel_gic_enable_interrupt
+
+    mov w0, #(15 << 1)
+    bl  arbel_gic_set_priority_mask
+#endif
+
     //
     // Enable GIC CPU interface
     //

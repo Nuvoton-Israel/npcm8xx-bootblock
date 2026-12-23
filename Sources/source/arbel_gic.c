@@ -56,6 +56,23 @@ void arbel_gic_set_group(uint32_t intid, uint32_t group)
     *reg = (*reg & ~(UINT32_C(1) << shift)) | (group << shift);
 }
 
+void arbel_gic_set_priority(uint32_t intid, uint32_t level)
+{
+    volatile uint32_t *reg = gicd(GICD_IPRIORITY + ((intid / 4u) & 127u) * 4u);
+    uint32_t shift = (intid % 4u) * 8u;
+
+    *reg = (*reg & ~(UINT32_C(0xFF) << shift)) | (((level & 31u) << 3) << shift);
+}
+
+void arbel_gic_enable_interrupt(uint32_t intid)
+{
+    *gicd(GICD_ISENABLE + ((intid / 32u) & 15u) * 4u) = UINT32_C(1) << (intid % 32u);
+
+    /* Read back the first two enable registers after the write. */
+    (void)*gicd(GICD_ISENABLE);
+    (void)*gicd(GICD_ISENABLE + 4u);
+}
+
 void arbel_gic_set_priority_mask(uint32_t level)
 {
     *gicc(GICC_PMR) = (level & 31u) << 3;

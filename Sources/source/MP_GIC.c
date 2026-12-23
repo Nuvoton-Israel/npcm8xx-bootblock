@@ -84,6 +84,10 @@ void SetIRQPriority(unsigned int id, unsigned int priority)
 void EnableIRQ(unsigned int id)
 {
     *gicd(GICD_ISENABLE + ((id >> 5) & 15u) * 4u) = UINT32_C(1) << (id & 31u);
+
+    /* Read back the first two enable registers after the write. */
+    (void)*gicd(GICD_ISENABLE);
+    (void)*gicd(GICD_ISENABLE + 4u);
 }
 
 void DisableIRQ(unsigned int id)

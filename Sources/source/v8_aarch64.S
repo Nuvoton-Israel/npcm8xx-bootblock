@@ -245,18 +245,54 @@ GetAffinity:
     .cfi_endproc
 
 
-//
-// unsigned int GetCPUID(void)
-//
-//    NPCM8xx: core number (0..3) of the single Cortex-A35 cluster.
-//    Changes x0 only: the EL3 vectors call this before errHandler
-//    saves the other registers for the crash dump.
-//
     .type GetCPUID, "function"
     .cfi_startproc
 GetCPUID:
 
-    mrs  x0, MPIDR_EL1
-    ubfx x0, x0, #MPIDR_EL1_AFF0_LSB, #MPIDR_EL1_AFF_WIDTH
+    mrs x0, MIDR_EL1
+    ubfx    x0, x0, #4, #12 // extract PartNum
+    cmp x0, #0xD0F          // AEMvA or RevC_2xAEMvA FVP model
+    b.eq AEM
+    cmp x0, #0xD05          // Cortex-A55
+    b.eq DynamIQ
+    cmp x0, #0xD06          // Cortex-A65
+    b.eq DualThreaded
+    cmp x0, #0xD4A          // Neoverse E1
+    b.eq DualThreaded
+    cmp x0, #0xD0A          // Cortex-A75 or higher
+    b.pl DynamIQ
+    b Others
+
+DualThreaded:                                                  // Cortex-A65 or Neoverse E1
+    mrs x0, MPIDR_EL1
+    ubfx    x1, x0, #MPIDR_EL1_AFF1_LSB, #MPIDR_EL1_AFF_WIDTH  // AFF1=CPUID
+    add x1, x1, x1                                             // two threads per CPU
+    ubfx    x0, x0, #MPIDR_EL1_AFF0_LSB, #MPIDR_EL1_AFF_WIDTH  // AFF0=affinity
+    add x0, x1, x0                                             // Thread ID
+    ret
+
+DynamIQ:                                                       // Cortex-A55, Cortex-A75 or higher
+    mrs x1, MPIDR_EL1
+    ubfx    x0, x1, #MPIDR_EL1_AFF1_LSB, #MPIDR_EL1_AFF_WIDTH
+    cmp x0, #0
+    b.ne SkipAFF2                                              // Special case for e.g. Neoverse_N2x1_Neoverse_N2x1
+    ubfx    x0, x1, #MPIDR_EL1_AFF2_LSB, #MPIDR_EL1_AFF_WIDTH
+SkipAFF2:
+    ret
+
+Others:                                                        // Cortex-A34 to A73 (excluding A55)
+    mrs x0, MPIDR_EL1
+    ubfx    x1, x0, #MPIDR_EL1_AFF0_LSB, #MPIDR_EL1_AFF_WIDTH
+    ubfx    x2, x0, #MPIDR_EL1_AFF1_LSB, #MPIDR_EL1_AFF_WIDTH
+    add     x0, x1, x2, LSL #2
+    ret
+
+AEM:                                                           // AEMvA and RevC_2xAEMvA have the same PartNum
+    mrs x0, MPIDR_EL1
+    ubfx    x1, x0, #MPIDR_EL1_AFF0_LSB, #MPIDR_EL1_AFF_WIDTH  // AEMvA ID is in Aff0
+    ubfx    x2, x0, #MPIDR_EL1_AFF1_LSB, #MPIDR_EL1_AFF_WIDTH  // RevC_2xAEMvA ID is in Aff1 (cluster 0)
+    ubfx    x3, x0, #MPIDR_EL1_AFF2_LSB, #MPIDR_EL1_AFF_WIDTH  //   and Aff2 (cluster 1)
+    add     x0, x2, x3, LSL #2                                 // For RevC_2xAEMvA, assume unused Aff0 is zero
+    add     x0, x0, x1                                         // For AEMvA, assume unused Aff1 & Aff2 are zero
     ret
     .cfi_endproc

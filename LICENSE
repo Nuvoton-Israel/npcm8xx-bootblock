@@ -21,5 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Portions of this software are derived from third-party MIT-licensed projects
-(Arm bare-metal-examples and arm-gic); see the SPDX-FileCopyrightText headers
-in the individual source files for their copyright notices.
+(Arm bare-metal-examples and arm-gic); see the headers of the
+individual source files for their copyright notices.

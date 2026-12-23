@@ -138,12 +138,15 @@ el3_vectors:
     .section InterruptHandlers, "ax"
     .balign 4
 
-// NPCM8xx: only CPU0 runs the C handler; other CPUs restart. No
-// ERET path is used, so caller-saved registers are not preserved.
+// NPCM8xx: only CPU0 runs the C handler; other CPUs restart. There is
+// no ERET path. Read the core number here and change only x0, so that
+// errHandler prints the other registers as they were at the exception
+// (GetCPUID also changes x1 and x2). x30 is changed by the vector's BL.
     .macro cpu0_dispatch name, handler
     .type \name, "function"
 \name:
-    bl  GetCPUID
+    mrs x0, MPIDR_EL1
+    and x0, x0, #0xff       // Aff0: core number
     cbz x0, \handler
     b   start64
     .endm

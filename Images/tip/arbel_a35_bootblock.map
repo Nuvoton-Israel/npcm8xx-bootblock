@@ -798,9 +798,9 @@ LOAD ./Images/tip/objects/./source/mailbox.o
                 0x00000000fffb1fd8       0x88 ./Images/tip/objects/./source/startup.o
                 0x00000000fffb1fd8                el3_secondary
 
-.text           0x00000000fffb2060    0x14020
+.text           0x00000000fffb2060    0x140a0
  *(.text*)
- .text          0x00000000fffb2060      0x168 ./Images/tip/objects/./source/v8_aarch64.o
+ .text          0x00000000fffb2060      0x1f0 ./Images/tip/objects/./source/v8_aarch64.o
                 0x00000000fffb2060                EnableCachesEL1
                 0x00000000fffb2078                DisableCachesEL1
                 0x00000000fffb2090                DisableCaches
@@ -811,420 +811,420 @@ LOAD ./Images/tip/objects/./source/mailbox.o
                 0x00000000fffb21a4                GetMPIDR
                 0x00000000fffb21ac                GetAffinity
                 0x00000000fffb21bc                GetCPUID
- .text          0x00000000fffb21c8       0xac ./Images/tip/objects/./source/v8_utils.o
-                0x00000000fffb21c8                ZeroBlock
-                0x00000000fffb21f4                ZeroRegs
- *fill*         0x00000000fffb2274        0xc 
+ .text          0x00000000fffb2250       0xac ./Images/tip/objects/./source/v8_utils.o
+                0x00000000fffb2250                ZeroBlock
+                0x00000000fffb227c                ZeroRegs
+ *fill*         0x00000000fffb22fc        0x4 
  .text.arbel_gic_set_group
-                0x00000000fffb2280       0x40 ./Images/tip/objects/./source/arbel_gic.o
-                0x00000000fffb2280                arbel_gic_set_group
+                0x00000000fffb2300       0x40 ./Images/tip/objects/./source/arbel_gic.o
+                0x00000000fffb2300                arbel_gic_set_group
  .text.arbel_gic_set_priority_mask
-                0x00000000fffb22c0       0x20 ./Images/tip/objects/./source/arbel_gic.o
-                0x00000000fffb22c0                arbel_gic_set_priority_mask
+                0x00000000fffb2340       0x20 ./Images/tip/objects/./source/arbel_gic.o
+                0x00000000fffb2340                arbel_gic_set_priority_mask
  .text.arbel_gic_enable_distributor
-                0x00000000fffb22e0       0x20 ./Images/tip/objects/./source/arbel_gic.o
-                0x00000000fffb22e0                arbel_gic_enable_distributor
+                0x00000000fffb2360       0x20 ./Images/tip/objects/./source/arbel_gic.o
+                0x00000000fffb2360                arbel_gic_enable_distributor
  .text.arbel_gic_enable_cpu_interface
-                0x00000000fffb2300       0x20 ./Images/tip/objects/./source/arbel_gic.o
-                0x00000000fffb2300                arbel_gic_enable_cpu_interface
+                0x00000000fffb2380       0x20 ./Images/tip/objects/./source/arbel_gic.o
+                0x00000000fffb2380                arbel_gic_enable_cpu_interface
  .text.mc_init_sweep_arrays
-                0x00000000fffb2320      0x150 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb23a0      0x150 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.MC_ohm_to_reg
-                0x00000000fffb2470       0xc0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb24f0       0xc0 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.MC_PrintPhy
-                0x00000000fffb2530     0x1038 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffb3568        0x8 
+                0x00000000fffb25b0     0x1038 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffb35e8        0x8 
  .text.MC_SetBankRowCol
-                0x00000000fffb3570       0x70 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb35f0       0x70 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.MC_PrintOhm
-                0x00000000fffb35e0      0x1e0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb3660      0x1e0 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.MC_mem_test_long.constprop.0
-                0x00000000fffb37c0      0x230 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb3840      0x230 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.MC_PrintTrim.constprop.0
-                0x00000000fffb39f0      0x500 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb3a70      0x500 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.FindMidBiggestEyeBitwise_l.constprop.0
-                0x00000000fffb3ef0       0xf8 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffb3fe8        0x8 
+                0x00000000fffb3f70       0xf8 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffb4068        0x8 
  .text.MC_PrintLeveling.constprop.0
-                0x00000000fffb3ff0      0x578 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffb4568        0x8 
+                0x00000000fffb4070      0x578 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffb45e8        0x8 
  .text.GetECCSyndrom.isra.0
-                0x00000000fffb4570       0x68 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffb45d8        0x8 
+                0x00000000fffb45f0       0x68 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffb4658        0x8 
  .text.mc_init_2133
-                0x00000000fffb45e0     0x21c0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb4660     0x21c0 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.CHIP_Mux_Uart
-                0x00000000fffb67a0      0x1b8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb67a0                CHIP_Mux_Uart
- *fill*         0x00000000fffb6958        0x8 
+                0x00000000fffb6820      0x1b8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6820                CHIP_Mux_Uart
+ *fill*         0x00000000fffb69d8        0x8 
  .text.CHIP_Mux_GPIO
-                0x00000000fffb6960       0xd0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6960                CHIP_Mux_GPIO
+                0x00000000fffb69e0       0xd0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb69e0                CHIP_Mux_GPIO
  .text.CHIP_Get_Version
-                0x00000000fffb6a30       0x10 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6a30                CHIP_Get_Version
+                0x00000000fffb6ab0       0x10 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6ab0                CHIP_Get_Version
  .text.CHIP_MuxESPI
-                0x00000000fffb6a40       0x20 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6a40                CHIP_MuxESPI
+                0x00000000fffb6ac0       0x20 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6ac0                CHIP_MuxESPI
  .text.CHIP_MuxLPC
-                0x00000000fffb6a60       0x3c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6a60                CHIP_MuxLPC
- *fill*         0x00000000fffb6a9c        0x4 
+                0x00000000fffb6ae0       0x3c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6ae0                CHIP_MuxLPC
+ *fill*         0x00000000fffb6b1c        0x4 
  .text.CLK_ConfigureGMACClock
-                0x00000000fffb6aa0       0xd0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6aa0                CLK_ConfigureGMACClock
+                0x00000000fffb6b20       0xd0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6b20                CLK_ConfigureGMACClock
  .text.CLK_ConfigureRootComplexClock
-                0x00000000fffb6b70       0xac ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6b70                CLK_ConfigureRootComplexClock
- *fill*         0x00000000fffb6c1c        0x4 
+                0x00000000fffb6bf0       0xac ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6bf0                CLK_ConfigureRootComplexClock
+ *fill*         0x00000000fffb6c9c        0x4 
  .text.CLK_Configure_I3C_Clock
-                0x00000000fffb6c20       0x38 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6c20                CLK_Configure_I3C_Clock
- *fill*         0x00000000fffb6c58        0x8 
+                0x00000000fffb6ca0       0x38 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6ca0                CLK_Configure_I3C_Clock
+ *fill*         0x00000000fffb6cd8        0x8 
  .text.CLK_GetADCClock
-                0x00000000fffb6c60       0xdc ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6c60                CLK_GetADCClock
- *fill*         0x00000000fffb6d3c        0x4 
+                0x00000000fffb6ce0       0xdc ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6ce0                CLK_GetADCClock
+ *fill*         0x00000000fffb6dbc        0x4 
  .text.CLK_GetUpTimeMiliseconds
-                0x00000000fffb6d40       0x4c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6d40                CLK_GetUpTimeMiliseconds
- *fill*         0x00000000fffb6d8c        0x4 
+                0x00000000fffb6dc0       0x4c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6dc0                CLK_GetUpTimeMiliseconds
+ *fill*         0x00000000fffb6e0c        0x4 
  .text.CLK_ConfigureFIUClock
-                0x00000000fffb6d90      0x130 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6d90                CLK_ConfigureFIUClock
+                0x00000000fffb6e10      0x130 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6e10                CLK_ConfigureFIUClock
  .text.CLK_GetPLL0toAPBdivisor
-                0x00000000fffb6ec0       0xf8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6ec0                CLK_GetPLL0toAPBdivisor
- *fill*         0x00000000fffb6fb8        0x8 
+                0x00000000fffb6f40       0xf8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb6f40                CLK_GetPLL0toAPBdivisor
+ *fill*         0x00000000fffb7038        0x8 
  .text.CLK_Delay_MicroSec
-                0x00000000fffb6fc0       0xd4 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb6fc0                CLK_Delay_MicroSec
- *fill*         0x00000000fffb7094        0xc 
+                0x00000000fffb7040       0xd4 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7040                CLK_Delay_MicroSec
+ *fill*         0x00000000fffb7114        0xc 
  .text.CLK_ConfigureUartClockEx
-                0x00000000fffb70a0      0x138 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb70a0                CLK_ConfigureUartClockEx
- *fill*         0x00000000fffb71d8        0x8 
+                0x00000000fffb7120      0x138 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7120                CLK_ConfigureUartClockEx
+ *fill*         0x00000000fffb7258        0x8 
  .text.CLK_ConfigureSDClock.part.0
-                0x00000000fffb71e0      0x224 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffb7404        0xc 
+                0x00000000fffb7260      0x224 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffb7484        0xc 
  .text.CLK_Delay_Sec
-                0x00000000fffb7410       0x20 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7410                CLK_Delay_Sec
+                0x00000000fffb7490       0x20 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7490                CLK_Delay_Sec
  .text.CLK_GetCPUFreq
-                0x00000000fffb7430       0xa0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7430                CLK_GetCPUFreq
+                0x00000000fffb74b0       0xa0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb74b0                CLK_GetCPUFreq
  .text.CLK_GetMCFreq
-                0x00000000fffb74d0       0x78 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb74d0                CLK_GetMCFreq
- *fill*         0x00000000fffb7548        0x8 
+                0x00000000fffb7550       0x78 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7550                CLK_GetMCFreq
+ *fill*         0x00000000fffb75c8        0x8 
  .text.CLK_GetAPBFreq
-                0x00000000fffb7550       0x3c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7550                CLK_GetAPBFreq
- *fill*         0x00000000fffb758c        0x4 
+                0x00000000fffb75d0       0x3c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb75d0                CLK_GetAPBFreq
+ *fill*         0x00000000fffb760c        0x4 
  .text.CLK_GetCPFreq
-                0x00000000fffb7590       0x30 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7590                CLK_GetCPFreq
+                0x00000000fffb7610       0x30 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7610                CLK_GetCPFreq
  .text.CLK_GetSDClock
-                0x00000000fffb75c0       0xfc ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb75c0                CLK_GetSDClock
- *fill*         0x00000000fffb76bc        0x4 
+                0x00000000fffb7640       0xfc ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7640                CLK_GetSDClock
+ *fill*         0x00000000fffb773c        0x4 
  .text.CLK_ConfigurePCIClock
-                0x00000000fffb76c0      0x104 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb76c0                CLK_ConfigurePCIClock
- *fill*         0x00000000fffb77c4        0xc 
+                0x00000000fffb7740      0x104 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7740                CLK_ConfigurePCIClock
+ *fill*         0x00000000fffb7844        0xc 
  .text.CLK_GetPCIClock
-                0x00000000fffb77d0       0xdc ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb77d0                CLK_GetPCIClock
- *fill*         0x00000000fffb78ac        0x4 
+                0x00000000fffb7850       0xdc ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7850                CLK_GetPCIClock
+ *fill*         0x00000000fffb792c        0x4 
  .text.CLK_GetGFXClock
-                0x00000000fffb78b0       0xdc ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb78b0                CLK_GetGFXClock
- *fill*         0x00000000fffb798c        0x4 
+                0x00000000fffb7930       0xdc ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7930                CLK_GetGFXClock
+ *fill*         0x00000000fffb7a0c        0x4 
  .text.CLK_GetPll0Freq
-                0x00000000fffb7990       0x40 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7990                CLK_GetPll0Freq
+                0x00000000fffb7a10       0x40 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7a10                CLK_GetPll0Freq
  .text.CLK_GetPll1Freq
-                0x00000000fffb79d0       0x40 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb79d0                CLK_GetPll1Freq
+                0x00000000fffb7a50       0x40 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7a50                CLK_GetPll1Freq
  .text.CLK_GetPll2Freq
-                0x00000000fffb7a10       0x44 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7a10                CLK_GetPll2Freq
- *fill*         0x00000000fffb7a54        0xc 
+                0x00000000fffb7a90       0x44 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7a90                CLK_GetPll2Freq
+ *fill*         0x00000000fffb7ad4        0xc 
  .text.CLK_Configure_CPU_MC_Clock
-                0x00000000fffb7a60      0x808 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb7a60                CLK_Configure_CPU_MC_Clock
- *fill*         0x00000000fffb8268        0x8 
+                0x00000000fffb7ae0      0x808 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb7ae0                CLK_Configure_CPU_MC_Clock
+ *fill*         0x00000000fffb82e8        0x8 
  .text.CLK_Verify_and_update_dividers
-                0x00000000fffb8270      0x594 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8270                CLK_Verify_and_update_dividers
- *fill*         0x00000000fffb8804        0xc 
+                0x00000000fffb82f0      0x594 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb82f0                CLK_Verify_and_update_dividers
+ *fill*         0x00000000fffb8884        0xc 
  .text.CLK_GetClkoutFreq
-                0x00000000fffb8810      0x110 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8810                CLK_GetClkoutFreq
+                0x00000000fffb8890      0x110 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8890                CLK_GetClkoutFreq
  .text.CLK_SetPixelClock
-                0x00000000fffb8920       0x18 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8920                CLK_SetPixelClock
- *fill*         0x00000000fffb8938        0x8 
+                0x00000000fffb89a0       0x18 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb89a0                CLK_SetPixelClock
+ *fill*         0x00000000fffb89b8        0x8 
  .text.CLK_GetPixelClock
-                0x00000000fffb8940       0x6c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8940                CLK_GetPixelClock
- *fill*         0x00000000fffb89ac        0x4 
+                0x00000000fffb89c0       0x6c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb89c0                CLK_GetPixelClock
+ *fill*         0x00000000fffb8a2c        0x4 
  .text.CLK_GetUSB_OHCI_Clock
-                0x00000000fffb89b0       0xf4 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb89b0                CLK_GetUSB_OHCI_Clock
- *fill*         0x00000000fffb8aa4        0xc 
+                0x00000000fffb8a30       0xf4 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8a30                CLK_GetUSB_OHCI_Clock
+ *fill*         0x00000000fffb8b24        0xc 
  .text.CLK_GetUSB_UTMI_Clock
-                0x00000000fffb8ab0       0xf4 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8ab0                CLK_GetUSB_UTMI_Clock
- *fill*         0x00000000fffb8ba4        0xc 
+                0x00000000fffb8b30       0xf4 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8b30                CLK_GetUSB_UTMI_Clock
+ *fill*         0x00000000fffb8c24        0xc 
  .text.CLK_Get_RC_Phy_and_I3C_Clock
-                0x00000000fffb8bb0       0xa4 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8bb0                CLK_Get_RC_Phy_and_I3C_Clock
- *fill*         0x00000000fffb8c54        0xc 
+                0x00000000fffb8c30       0xa4 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8c30                CLK_Get_RC_Phy_and_I3C_Clock
+ *fill*         0x00000000fffb8cd4        0xc 
  .text.CLK_GetUartClock
-                0x00000000fffb8c60       0xec ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8c60                CLK_GetUartClock
- *fill*         0x00000000fffb8d4c        0x4 
+                0x00000000fffb8ce0       0xec ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8ce0                CLK_GetUartClock
+ *fill*         0x00000000fffb8dcc        0x4 
  .text.UART_SetBaudrate.part.0
-                0x00000000fffb8d50       0xb4 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffb8e04        0xc 
+                0x00000000fffb8dd0       0xb4 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffb8e84        0xc 
  .text.CLK_GetGMACClock
-                0x00000000fffb8e10       0xa4 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8e10                CLK_GetGMACClock
- *fill*         0x00000000fffb8eb4        0xc 
+                0x00000000fffb8e90       0xa4 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8e90                CLK_GetGMACClock
+ *fill*         0x00000000fffb8f34        0xc 
  .text.ESPI_Config
-                0x00000000fffb8ec0       0x1c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8ec0                ESPI_Config
- *fill*         0x00000000fffb8edc        0x4 
+                0x00000000fffb8f40       0x1c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8f40                ESPI_Config
+ *fill*         0x00000000fffb8f5c        0x4 
  .text.ESPI_ConfigAutoHandshake
-                0x00000000fffb8ee0       0x10 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8ee0                ESPI_ConfigAutoHandshake
+                0x00000000fffb8f60       0x10 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8f60                ESPI_ConfigAutoHandshake
  .text.FUSE_Init
-                0x00000000fffb8ef0       0x90 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8ef0                FUSE_Init
+                0x00000000fffb8f70       0x90 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb8f70                FUSE_Init
  .text.CLK_ConfigureClocks
-                0x00000000fffb8f80      0x4b4 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb8f80                CLK_ConfigureClocks
- *fill*         0x00000000fffb9434        0xc 
+                0x00000000fffb9000      0x4b4 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9000                CLK_ConfigureClocks
+ *fill*         0x00000000fffb94b4        0xc 
  .text.FUSE_Read
-                0x00000000fffb9440       0xc8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9440                FUSE_Read
- *fill*         0x00000000fffb9508        0x8 
+                0x00000000fffb94c0       0xc8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb94c0                FUSE_Read
+ *fill*         0x00000000fffb9588        0x8 
  .text.FUSE_NibParEccDecode
-                0x00000000fffb9510       0xc8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9510                FUSE_NibParEccDecode
- *fill*         0x00000000fffb95d8        0x8 
+                0x00000000fffb9590       0xc8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9590                FUSE_NibParEccDecode
+ *fill*         0x00000000fffb9658        0x8 
  .text.FUSE_WRPR_get
-                0x00000000fffb95e0       0xd0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb95e0                FUSE_WRPR_get
+                0x00000000fffb9660       0xd0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9660                FUSE_WRPR_get
  .text.GPIO_ConfigDir
-                0x00000000fffb96b0       0x88 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb96b0                GPIO_ConfigDir
- *fill*         0x00000000fffb9738        0x8 
+                0x00000000fffb9730       0x88 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9730                GPIO_ConfigDir
+ *fill*         0x00000000fffb97b8        0x8 
  .text.GPIO_ConfigOutBufferType
-                0x00000000fffb9740       0x40 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9740                GPIO_ConfigOutBufferType
+                0x00000000fffb97c0       0x40 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb97c0                GPIO_ConfigOutBufferType
  .text.GPIO_ConfigPull
-                0x00000000fffb9780       0x88 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9780                GPIO_ConfigPull
- *fill*         0x00000000fffb9808        0x8 
+                0x00000000fffb9800       0x88 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9800                GPIO_ConfigPull
+ *fill*         0x00000000fffb9888        0x8 
  .text.GPIO_Init
-                0x00000000fffb9810       0x44 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9810                GPIO_Init
- *fill*         0x00000000fffb9854        0xc 
+                0x00000000fffb9890       0x44 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9890                GPIO_Init
+ *fill*         0x00000000fffb98d4        0xc 
  .text.GPIO_Write
-                0x00000000fffb9860       0x34 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9860                GPIO_Write
- *fill*         0x00000000fffb9894        0xc 
- .text.memset   0x00000000fffb98a0       0x28 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb98a0                memset
- *fill*         0x00000000fffb98c8        0x8 
- .text.memcpy   0x00000000fffb98d0       0x2c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb98d0                memcpy
- *fill*         0x00000000fffb98fc        0x4 
+                0x00000000fffb98e0       0x34 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb98e0                GPIO_Write
+ *fill*         0x00000000fffb9914        0xc 
+ .text.memset   0x00000000fffb9920       0x28 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9920                memset
+ *fill*         0x00000000fffb9948        0x8 
+ .text.memcpy   0x00000000fffb9950       0x2c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9950                memcpy
+ *fill*         0x00000000fffb997c        0x4 
  .text.arbel_mc_init
-                0x00000000fffb9900      0x3e8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9900                arbel_mc_init
- *fill*         0x00000000fffb9ce8        0x8 
+                0x00000000fffb9980      0x3e8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9980                arbel_mc_init
+ *fill*         0x00000000fffb9d68        0x8 
  .text.MC_MemStressTestLong
-                0x00000000fffb9cf0      0x5e0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffb9cf0                MC_MemStressTestLong
+                0x00000000fffb9d70      0x5e0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffb9d70                MC_MemStressTestLong
  .text.Sweep_DQn_Trim_l.part.0
-                0x00000000fffba2d0      0xa80 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffba350      0xa80 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.Sweep_DQS_Trim_l
-                0x00000000fffbad50      0xa98 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbad50                Sweep_DQS_Trim_l
- *fill*         0x00000000fffbb7e8        0x8 
+                0x00000000fffbadd0      0xa98 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbadd0                Sweep_DQS_Trim_l
+ *fill*         0x00000000fffbb868        0x8 
  .text.Sweep_adrctrl_ma_l
-                0x00000000fffbb7f0      0x4d8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbb7f0                Sweep_adrctrl_ma_l
- *fill*         0x00000000fffbbcc8        0x8 
+                0x00000000fffbb870      0x4d8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbb870                Sweep_adrctrl_ma_l
+ *fill*         0x00000000fffbbd48        0x8 
  .text.Sweep_adrctrl_l
-                0x00000000fffbbcd0      0x4e0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbbcd0                Sweep_adrctrl_l
+                0x00000000fffbbd50      0x4e0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbbd50                Sweep_adrctrl_l
  .text.Sweep_trim2_lane_l
-                0x00000000fffbc1b0      0x728 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbc1b0                Sweep_trim2_lane_l
- *fill*         0x00000000fffbc8d8        0x8 
+                0x00000000fffbc230      0x728 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbc230                Sweep_trim2_lane_l
+ *fill*         0x00000000fffbc958        0x8 
  .text.Sweep_VREF_l
-                0x00000000fffbc8e0      0x7c8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbc8e0                Sweep_VREF_l
- *fill*         0x00000000fffbd0a8        0x8 
+                0x00000000fffbc960      0x7c8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbc960                Sweep_VREF_l
+ *fill*         0x00000000fffbd128        0x8 
  .text.Sweep_IP_DQS_l
-                0x00000000fffbd0b0      0x748 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbd0b0                Sweep_IP_DQS_l
- *fill*         0x00000000fffbd7f8        0x8 
+                0x00000000fffbd130      0x748 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbd130                Sweep_IP_DQS_l
+ *fill*         0x00000000fffbd878        0x8 
  .text.Sweep_OP_DQS_l
-                0x00000000fffbd800      0x738 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbd800                Sweep_OP_DQS_l
- *fill*         0x00000000fffbdf38        0x8 
+                0x00000000fffbd880      0x738 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbd880                Sweep_OP_DQS_l
+ *fill*         0x00000000fffbdfb8        0x8 
  .text.MC_Init_DDR_Setup
-                0x00000000fffbdf40       0xe8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbdf40                MC_Init_DDR_Setup
- *fill*         0x00000000fffbe028        0x8 
+                0x00000000fffbdfc0       0xe8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbdfc0                MC_Init_DDR_Setup
+ *fill*         0x00000000fffbe0a8        0x8 
  .text.MC_Init_DDR_Setup_re_calc
-                0x00000000fffbe030      0x2a8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbe030                MC_Init_DDR_Setup_re_calc
- *fill*         0x00000000fffbe2d8        0x8 
+                0x00000000fffbe0b0      0x2a8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbe0b0                MC_Init_DDR_Setup_re_calc
+ *fill*         0x00000000fffbe358        0x8 
  .text.ddr_phy_cfg1
-                0x00000000fffbe2e0      0xce0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbe2e0                ddr_phy_cfg1
+                0x00000000fffbe360      0xce0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbe360                ddr_phy_cfg1
  .text.setup_vref_training_registers
-                0x00000000fffbefc0       0xb0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbefc0                setup_vref_training_registers
+                0x00000000fffbf040       0xb0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbf040                setup_vref_training_registers
  .text.vref_dq_training_ddr4
-                0x00000000fffbf070      0xe40 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbf070                vref_dq_training_ddr4
+                0x00000000fffbf0f0      0xe40 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbf0f0                vref_dq_training_ddr4
  .text.run_bit_leveling
-                0x00000000fffbfeb0      0x368 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffbfeb0                run_bit_leveling
- *fill*         0x00000000fffc0218        0x8 
+                0x00000000fffbff30      0x368 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffbff30                run_bit_leveling
+ *fill*         0x00000000fffc0298        0x8 
  .text.MC_ClearInterrupts
-                0x00000000fffc0220      0x4d8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc0220                MC_ClearInterrupts
- *fill*         0x00000000fffc06f8        0x8 
+                0x00000000fffc02a0      0x4d8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc02a0                MC_ClearInterrupts
+ *fill*         0x00000000fffc0778        0x8 
  .text.MC_write_mr_regs_single
-                0x00000000fffc0700       0x90 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc0780       0x90 ./Images/tip/objects/./SWC_HAL/hal.o
  .text.Sweep_DRAM_l
-                0x00000000fffc0790      0xac8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc0790                Sweep_DRAM_l
- *fill*         0x00000000fffc1258        0x8 
+                0x00000000fffc0810      0xac8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc0810                Sweep_DRAM_l
+ *fill*         0x00000000fffc12d8        0x8 
  .text.run_write_leveling
-                0x00000000fffc1260      0x6f0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc1260                run_write_leveling
+                0x00000000fffc12e0      0x6f0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc12e0                run_write_leveling
  .text.ddr_phy_cfg2
-                0x00000000fffc1950      0x350 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc1950                ddr_phy_cfg2
+                0x00000000fffc19d0      0x350 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc19d0                ddr_phy_cfg2
  .text.MC_BIST_Init_DRAM_mem.constprop.0
-                0x00000000fffc1ca0      0x4b8 ./Images/tip/objects/./SWC_HAL/hal.o
- *fill*         0x00000000fffc2158        0x8 
+                0x00000000fffc1d20      0x4b8 ./Images/tip/objects/./SWC_HAL/hal.o
+ *fill*         0x00000000fffc21d8        0x8 
  .text.MC_CheckWrapAround
-                0x00000000fffc2160      0x5a0 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc2160                MC_CheckWrapAround
+                0x00000000fffc21e0      0x5a0 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc21e0                MC_CheckWrapAround
  .text.MC_CheckDramSize
-                0x00000000fffc2700      0x2a8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc2700                MC_CheckDramSize
- *fill*         0x00000000fffc29a8        0x8 
+                0x00000000fffc2780      0x2a8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc2780                MC_CheckDramSize
+ *fill*         0x00000000fffc2a28        0x8 
  .text.MC_manual_issue_DRAM_ZQ
-                0x00000000fffc29b0      0x210 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc29b0                MC_manual_issue_DRAM_ZQ
+                0x00000000fffc2a30      0x210 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc2a30                MC_manual_issue_DRAM_ZQ
  .text.MC_UpdateDramSize
-                0x00000000fffc2bc0      0x178 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc2bc0                MC_UpdateDramSize
- *fill*         0x00000000fffc2d38        0x8 
+                0x00000000fffc2c40      0x178 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc2c40                MC_UpdateDramSize
+ *fill*         0x00000000fffc2db8        0x8 
  .text.MC_PrintRegs
-                0x00000000fffc2d40      0xda8 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc2d40                MC_PrintRegs
- *fill*         0x00000000fffc3ae8        0x8 
+                0x00000000fffc2dc0      0xda8 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc2dc0                MC_PrintRegs
+ *fill*         0x00000000fffc3b68        0x8 
  .text.MC_ConfigureDDR
-                0x00000000fffc3af0     0x1118 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc3af0                MC_ConfigureDDR
- *fill*         0x00000000fffc4c08        0x8 
+                0x00000000fffc3b70     0x1118 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc3b70                MC_ConfigureDDR
+ *fill*         0x00000000fffc4c88        0x8 
  .text.SHM_ReleaseHostWait
-                0x00000000fffc4c10       0x1c ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc4c10                SHM_ReleaseHostWait
- *fill*         0x00000000fffc4c2c        0x4 
+                0x00000000fffc4c90       0x1c ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc4c90                SHM_ReleaseHostWait
+ *fill*         0x00000000fffc4cac        0x4 
  .text.TMC_StopWatchDog
-                0x00000000fffc4c30       0x20 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc4c30                TMC_StopWatchDog
+                0x00000000fffc4cb0       0x20 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc4cb0                TMC_StopWatchDog
  .text.UART_Init
-                0x00000000fffc4c50      0x120 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc4c50                UART_Init
+                0x00000000fffc4cd0      0x120 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc4cd0                UART_Init
  .text.UART_PutC
-                0x00000000fffc4d70       0x44 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc4d70                UART_PutC
- *fill*         0x00000000fffc4db4        0xc 
+                0x00000000fffc4df0       0x44 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc4df0                UART_PutC
+ *fill*         0x00000000fffc4e34        0xc 
  .text.UART_ResetFIFOs
-                0x00000000fffc4dc0       0x58 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc4dc0                UART_ResetFIFOs
- *fill*         0x00000000fffc4e18        0x8 
+                0x00000000fffc4e40       0x58 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc4e40                UART_ResetFIFOs
+ *fill*         0x00000000fffc4e98        0x8 
  .text.UART_GetBaudrate
-                0x00000000fffc4e20       0x84 ./Images/tip/objects/./SWC_HAL/hal.o
-                0x00000000fffc4e20                UART_GetBaudrate
- *fill*         0x00000000fffc4ea4        0xc 
+                0x00000000fffc4ea0       0x84 ./Images/tip/objects/./SWC_HAL/hal.o
+                0x00000000fffc4ea0                UART_GetBaudrate
+ *fill*         0x00000000fffc4f24        0xc 
  .text.CFG_SHM_ReleaseHostWait
-                0x00000000fffc4eb0       0x1c ./Images/tip/objects/./source/cfg.o
-                0x00000000fffc4eb0                CFG_SHM_ReleaseHostWait
- *fill*         0x00000000fffc4ecc        0x4 
+                0x00000000fffc4f30       0x1c ./Images/tip/objects/./source/cfg.o
+                0x00000000fffc4f30                CFG_SHM_ReleaseHostWait
+ *fill*         0x00000000fffc4f4c        0x4 
  .text.CFG_PrintResetType
-                0x00000000fffc4ed0      0x158 ./Images/tip/objects/./source/cfg.o
-                0x00000000fffc4ed0                CFG_PrintResetType
- *fill*         0x00000000fffc5028        0x8 
+                0x00000000fffc4f50      0x158 ./Images/tip/objects/./source/cfg.o
+                0x00000000fffc4f50                CFG_PrintResetType
+ *fill*         0x00000000fffc50a8        0x8 
  .text.BOOTBLOCK_GetBoardType
-                0x00000000fffc5030        0xc ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc5030                BOOTBLOCK_GetBoardType
- *fill*         0x00000000fffc503c        0x4 
+                0x00000000fffc50b0        0xc ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc50b0                BOOTBLOCK_GetBoardType
+ *fill*         0x00000000fffc50bc        0x4 
  .text.BOOTBLOCK_Get_DDR_Setup
-                0x00000000fffc5040      0x264 ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc5040                BOOTBLOCK_Get_DDR_Setup
- *fill*         0x00000000fffc52a4        0xc 
+                0x00000000fffc50c0      0x264 ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc50c0                BOOTBLOCK_Get_DDR_Setup
+ *fill*         0x00000000fffc5324        0xc 
  .text.BOOTBLOCK_Get_host_if
-                0x00000000fffc52b0        0xc ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc52b0                BOOTBLOCK_Get_host_if
- *fill*         0x00000000fffc52bc        0x4 
+                0x00000000fffc5330        0xc ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc5330                BOOTBLOCK_Get_host_if
+ *fill*         0x00000000fffc533c        0x4 
  .text.BOOTBLOCK_GetVendorType
-                0x00000000fffc52c0        0xc ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc52c0                BOOTBLOCK_GetVendorType
- *fill*         0x00000000fffc52cc        0x4 
- .text.BOOTBLOCK_Get_MC_freq
-                0x00000000fffc52d0        0xc ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc52d0                BOOTBLOCK_Get_MC_freq
- *fill*         0x00000000fffc52dc        0x4 
- .text.BOOTBLOCK_Get_CPU_freq
-                0x00000000fffc52e0        0xc ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc52e0                BOOTBLOCK_Get_CPU_freq
- *fill*         0x00000000fffc52ec        0x4 
- .text.BOOTBLOCK_Get_FIU_DRD_CFG
-                0x00000000fffc52f0       0x28 ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc52f0                BOOTBLOCK_Get_FIU_DRD_CFG
- *fill*         0x00000000fffc5318        0x8 
- .text.BOOTBLOCK_Get_SPI_clk_divider
-                0x00000000fffc5320       0x2c ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc5320                BOOTBLOCK_Get_SPI_clk_divider
+                0x00000000fffc5340        0xc ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc5340                BOOTBLOCK_GetVendorType
  *fill*         0x00000000fffc534c        0x4 
- .text.BOOTBLOCK_Get_i3c_RC_clk_divider
+ .text.BOOTBLOCK_Get_MC_freq
                 0x00000000fffc5350        0xc ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc5350                BOOTBLOCK_Get_i3c_RC_clk_divider
+                0x00000000fffc5350                BOOTBLOCK_Get_MC_freq
  *fill*         0x00000000fffc535c        0x4 
+ .text.BOOTBLOCK_Get_CPU_freq
+                0x00000000fffc5360        0xc ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc5360                BOOTBLOCK_Get_CPU_freq
+ *fill*         0x00000000fffc536c        0x4 
+ .text.BOOTBLOCK_Get_FIU_DRD_CFG
+                0x00000000fffc5370       0x28 ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc5370                BOOTBLOCK_Get_FIU_DRD_CFG
+ *fill*         0x00000000fffc5398        0x8 
+ .text.BOOTBLOCK_Get_SPI_clk_divider
+                0x00000000fffc53a0       0x2c ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc53a0                BOOTBLOCK_Get_SPI_clk_divider
+ *fill*         0x00000000fffc53cc        0x4 
+ .text.BOOTBLOCK_Get_i3c_RC_clk_divider
+                0x00000000fffc53d0        0xc ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc53d0                BOOTBLOCK_Get_i3c_RC_clk_divider
+ *fill*         0x00000000fffc53dc        0x4 
  .text.BOOTBLOCK_Get_pll0_override
-                0x00000000fffc5360       0x14 ./Images/tip/objects/./source/bootblock_boot.o
-                0x00000000fffc5360                BOOTBLOCK_Get_pll0_override
- *fill*         0x00000000fffc5374        0xc 
- .text.number   0x00000000fffc5380      0x348 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
- *fill*         0x00000000fffc56c8        0x8 
+                0x00000000fffc53e0       0x14 ./Images/tip/objects/./source/bootblock_boot.o
+                0x00000000fffc53e0                BOOTBLOCK_Get_pll0_override
+ *fill*         0x00000000fffc53f4        0xc 
+ .text.number   0x00000000fffc5400      0x348 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
+ *fill*         0x00000000fffc5748        0x8 
  .text.serial_vsprintf
-                0x00000000fffc56d0      0x780 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x00000000fffc5750      0x780 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
  .text.serial_printf
-                0x00000000fffc5e50      0x110 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
-                0x00000000fffc5e50                serial_printf
+                0x00000000fffc5ed0      0x110 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x00000000fffc5ed0                serial_printf
  .text.serial_printf_init
-                0x00000000fffc5f60       0xf0 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
-                0x00000000fffc5f60                serial_printf_init
-                0x00000000fffc6080                . = ALIGN (0x40)
- *fill*         0x00000000fffc6050       0x30 
+                0x00000000fffc5fe0       0xf0 ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x00000000fffc5fe0                serial_printf_init
+                0x00000000fffc6100                . = ALIGN (0x40)
+ *fill*         0x00000000fffc60d0       0x30 
 
-.iplt           0x00000000fffc6080        0x0
- .iplt          0x00000000fffc6080        0x0 ./Images/tip/objects/./source/startup.o
+.iplt           0x00000000fffc6100        0x0
+ .iplt          0x00000000fffc6100        0x0 ./Images/tip/objects/./source/startup.o
 
 EL1VECTORS      0x00000000fffc6800      0x784
  EL1VECTORS     0x00000000fffc6800      0x784 ./Images/tip/objects/./source/vectors.o
@@ -1478,18 +1478,18 @@ InterruptHandlers
 OUTPUT(./Images/tip/arbel_a35_bootblock.elf elf64-littleaarch64)
 LOAD linker stubs
 
-.debug_line     0x0000000000000000    0x1c30c
+.debug_line     0x0000000000000000    0x1c32c
  .debug_line    0x0000000000000000       0xbd ./Images/tip/objects/./source/startup.o
  .debug_line    0x00000000000000bd       0xdd ./Images/tip/objects/./source/vectors.o
- .debug_line    0x000000000000019a       0xa5 ./Images/tip/objects/./source/v8_aarch64.o
- .debug_line    0x000000000000023f       0x54 ./Images/tip/objects/./source/v8_utils.o
- .debug_line    0x0000000000000293      0x1fc ./Images/tip/objects/./source/arbel_gic.o
- .debug_line    0x000000000000048f    0x193d0 ./Images/tip/objects/./SWC_HAL/hal.o
- .debug_line    0x000000000001985f      0x223 ./Images/tip/objects/./source/cfg.o
- .debug_line    0x0000000000019a82      0x598 ./Images/tip/objects/./source/bootblock_boot.o
- .debug_line    0x000000000001a01a       0x60 ./Images/tip/objects/./source/bootblock_version.o
- .debug_line    0x000000000001a07a     0x14d6 ./Images/tip/objects/./source/bootblock_main.o
- .debug_line    0x000000000001b550      0xdbc ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_line    0x000000000000019a       0xc5 ./Images/tip/objects/./source/v8_aarch64.o
+ .debug_line    0x000000000000025f       0x54 ./Images/tip/objects/./source/v8_utils.o
+ .debug_line    0x00000000000002b3      0x1fc ./Images/tip/objects/./source/arbel_gic.o
+ .debug_line    0x00000000000004af    0x193d0 ./Images/tip/objects/./SWC_HAL/hal.o
+ .debug_line    0x000000000001987f      0x223 ./Images/tip/objects/./source/cfg.o
+ .debug_line    0x0000000000019aa2      0x598 ./Images/tip/objects/./source/bootblock_boot.o
+ .debug_line    0x000000000001a03a       0x60 ./Images/tip/objects/./source/bootblock_version.o
+ .debug_line    0x000000000001a09a     0x14d6 ./Images/tip/objects/./source/bootblock_main.o
+ .debug_line    0x000000000001b570      0xdbc ./Images/tip/objects/./source/apps/serial_printf/serial_printf.o
 
 .debug_info     0x0000000000000000    0x26c20
  .debug_info    0x0000000000000000       0x22 ./Images/tip/objects/./source/startup.o

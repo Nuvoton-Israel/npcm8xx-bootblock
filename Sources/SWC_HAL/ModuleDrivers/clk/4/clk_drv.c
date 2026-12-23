@@ -1,9 +1,5 @@
-/*----------------------------------------------------------------------------*/
-/* SPDX-License-Identifier: MIT                                               */
-/*                                                                            */
-/* Copyright (c) 2010-2024 by Nuvoton Technology Corporation                  */
-/* All rights reserved                                                        */
-/*                                                                            */
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2010-2024 Nuvoton Technology Corporation
 /*----------------------------------------------------------------------------*/
 /* File Contents:                                                             */
 /*   clk_drv.c                                                                */

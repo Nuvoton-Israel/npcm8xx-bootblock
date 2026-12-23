@@ -70,14 +70,15 @@ void SetSPIGroup(irq_group group)
 
 void SetIRQTarget(unsigned int id, cpu_trg target)
 {
-    volatile uint8_t *reg = (volatile uint8_t *)((uintptr_t)__gicd + GICD_ITARGETS + (id & 511u));
-    *reg |= (uint8_t)target & 15u;
+    volatile uint32_t *reg = gicd(GICD_ITARGETS + ((id >> 2) & 127u) * 4u);
+    *reg |= ((uint32_t)target & 15u) << ((id & 3u) * 8u);
 }
 
 void SetIRQPriority(unsigned int id, unsigned int priority)
 {
-    volatile uint8_t *reg = (volatile uint8_t *)((uintptr_t)__gicd + GICD_IPRIORITY + (id & 511u));
-    *reg = (uint8_t)((priority & 31u) << 3);
+    volatile uint32_t *reg = gicd(GICD_IPRIORITY + ((id >> 2) & 127u) * 4u);
+    unsigned int shift = (id & 3u) * 8u;
+    *reg = (*reg & ~(UINT32_C(0xFF) << shift)) | (((priority & 31u) << 3) << shift);
 }
 
 void EnableIRQ(unsigned int id)

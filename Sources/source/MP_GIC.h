@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2025 The arm-gic Authors.
 // Copyright (c) 2020 The cloudbbq authors.
-// Copyright (c) 2026 Nuvoton Technology Corporation
+// Copyright (c) 2010-2024 Nuvoton Technology Corporation
 //
 // GICv2 interface for the NPCM8xx BootBlock, implemented in MP_GIC.c.
 // Ported from ArmFirmwareCrates/arm-gic, src/gicv2.rs and registers.rs.

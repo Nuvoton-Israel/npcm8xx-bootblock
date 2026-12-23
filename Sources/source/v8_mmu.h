@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2012-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
-// Copyright (c) 2026 Nuvoton Technology Corporation
+// Copyright (c) 2010-2024 Nuvoton Technology Corporation
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 // and associated documentation files (the "Software"), to deal in the Software without

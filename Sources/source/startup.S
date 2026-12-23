@@ -326,23 +326,21 @@ el3_secondary:
     bl  EnableGICC
 
     //
-    // NPCM8xx: prepare EL2 / SCR_EL3 / SPSR_EL3 for the image that is
-    // released on this core, should it later perform an exception return
+    // NPCM8xx: EL2 and EL3 state for the image released on this core.
+    // start64 already set SP_EL2 to this core's stack and CPTR_EL3 to 0.
     //
-    msr CPTR_EL3, xzr
-    mov x6, #ARBEL_SEC_CPTR_EL2
-    msr CPTR_EL2, x6
+    ldr x9, =el3_vectors
+    ldr x10, =ARBEL_SEC_SCTLR_EL2
+    ldr x11, =ARBEL_SEC_CPTR_EL2
+    msr VBAR_EL2, x9
+    msr SCTLR_EL2, x10
+    msr CPTR_EL2, x11
     msr CNTVOFF_EL2, xzr
-    ldr x6, =ARBEL_SEC_SCTLR_EL2
-    msr SCTLR_EL2, x6
-    mov x6, sp
-    msr SP_EL2, x6
-    mrs x6, VBAR_EL3
-    msr VBAR_EL2, x6
-    ldr x6, =ARBEL_SEC_SCR_EL3
-    msr SCR_EL3, x6
-    mov x6, #ARBEL_SEC_SPSR_EL3
-    msr SPSR_EL3, x6
+
+    ldr x9, =ARBEL_SEC_SPSR_EL3
+    ldr x10, =ARBEL_SEC_SCR_EL3
+    msr SPSR_EL3, x9
+    msr SCR_EL3, x10
 
     //
     // NPCM8xx mailbox: each secondary core owns one 64-bit SCRPAD slot

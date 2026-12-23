@@ -155,21 +155,20 @@
 #define ARBEL_SCRPAD_MAILBOX 0xF0800E08
 
 //
-// Values left in EL2/EL3 control registers by secondary cores before
-// they wait on the mailbox (Armv8.0 / Cortex-A35 encodings):
+// EL2 and EL3 register values that secondary cores set before they wait on
+// the mailbox. Built from the register descriptions in the Arm Architecture
+// Reference Manual (Armv8.0-A, as on Cortex-A35).
 //
-//  CPTR_EL2:   RES1 bits [13:12] and [9:0] set, no FP/SIMD trap (TFP = 0)
-//  SCTLR_EL2:  RES1 bits only - MMU, caches and alignment checks off,
-//              little-endian, WXN off
-//  SCR_EL3:    NS, IRQ and FIQ to EL3, RES1 bits [5:4], SMC disabled,
-//              HVC enabled, lower level AArch64
-//  SPSR_EL3:   D and A masked, IRQ/FIQ unmasked, AArch64 M[3:0] = 0
-//
-#define ARBEL_SEC_CPTR_EL2   ((3 << 12) | 0x3FF)
-#define ARBEL_SEC_SCTLR_EL2  ((1 << 29) | (1 << 28) | (1 << 23) | (1 << 22) | \
-                              (1 << 18) | (1 << 16) | (1 << 11) | (1 << 5) | (1 << 4))
+// CPTR_EL2: bits [13:12] and [9:0] are RES1. All trap bits are 0.
+#define ARBEL_SEC_CPTR_EL2   0x000033FF
+// SCTLR_EL2: only the RES1 bits 29, 28, 23, 22, 18, 16, 11, 5 and 4 are set,
+// so the MMU, the caches and the alignment checks are off.
+#define ARBEL_SEC_SCTLR_EL2  0x30C50830
+// SCR_EL3: AArch64 EL2, HVC enabled, SMC disabled, FIQ and IRQ taken to EL3,
+// Non-secure lower levels. Bits [5:4] are RES1.
 #define ARBEL_SEC_SCR_EL3    (SCR_EL3_RW | SCR_EL3_HCE | SCR_EL3_SMD | (3 << 4) | \
                               SCR_EL3_FIQ | SCR_EL3_IRQ | SCR_EL3_NS)
+// SPSR_EL3: debug exceptions and SError masked.
 #define ARBEL_SEC_SPSR_EL3   (AARCH64_SPSR_D | AARCH64_SPSR_A)
 
 #endif // V8_SYSTEM_H

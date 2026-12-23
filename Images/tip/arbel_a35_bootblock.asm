@@ -15,11 +15,11 @@ Idx Name          Size      VMA               LMA               File off  Algn
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
   5 EL3VECTORS    00000788  00000000fffc7800  00000000fffc7800  00017800  2**11
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  6 InterruptHandlers 00000030  00000000fffc7f88  00000000fffc7f88  00017f88  2**2
+  6 InterruptHandlers 00000040  00000000fffc7f88  00000000fffc7f88  00017f88  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  7 .rodata       00007f54  00000000fffc7fc0  00000000fffc7fc0  00017fc0  2**4
+  7 .rodata       00007f54  00000000fffc7fd0  00000000fffc7fd0  00017fd0  2**4
                   CONTENTS, ALLOC, LOAD, DATA
-  8 .ttb0_l1      000000ec  00000000fffcff14  00000000fffcff14  0001ff14  2**0
+  8 .ttb0_l1      000000dc  00000000fffcff24  00000000fffcff24  0001ff24  2**0
                   ALLOC
   9 .bss          00003e50  00000000fffd0200  00000000fffd0200  00020200  2**4
                   ALLOC
@@ -27,23 +27,23 @@ Idx Name          Size      VMA               LMA               File off  Algn
                   ALLOC
  11 .el3_stack    00000c00  00000000fffd4080  00000000fffd4080  00020200  2**0
                   ALLOC
- 12 .debug_line   0001c32c  0000000000000000  0000000000000000  0001ff14  2**0
+ 12 .debug_line   0001c3f3  0000000000000000  0000000000000000  0001ff24  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_info   00026c20  0000000000000000  0000000000000000  0003c240  2**0
+ 13 .debug_info   00026d80  0000000000000000  0000000000000000  0003c317  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_abbrev 00001769  0000000000000000  0000000000000000  00062e60  2**0
+ 14 .debug_abbrev 00001781  0000000000000000  0000000000000000  00063097  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_aranges 00001a00  0000000000000000  0000000000000000  000645d0  2**4
+ 15 .debug_aranges 00001a20  0000000000000000  0000000000000000  00064820  2**4
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_str    00007f00  0000000000000000  0000000000000000  00065fd0  2**0
+ 16 .debug_str    00007f32  0000000000000000  0000000000000000  00066240  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_ranges 0000a410  0000000000000000  0000000000000000  0006ded0  2**4
+ 17 .debug_ranges 0000a460  0000000000000000  0000000000000000  0006e180  2**4
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_frame  000037f0  0000000000000000  0000000000000000  000782e0  2**3
+ 18 .debug_frame  00003820  0000000000000000  0000000000000000  000785e0  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_loc    00037796  0000000000000000  0000000000000000  0007bad0  2**0
+ 19 .debug_loc    00037952  0000000000000000  0000000000000000  0007be00  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 20 .comment      00000044  0000000000000000  0000000000000000  000b3266  2**0
+ 20 .comment      00000044  0000000000000000  0000000000000000  000b3752  2**0
                   CONTENTS, READONLY
 
 Disassembly of section .StartUp:
@@ -444,19 +444,19 @@ static void print_die_information(UINT64 val)
     fffb04ac:	f9427400 	ldr	x0, [x0, #1256]
     fffb04b0:	14005688 	b	fffc5ed0 <serial_printf>
     fffb04b4:	d503201f 	nop
-    fffb04b8:	fffce8c8 	.word	0xfffce8c8
+    fffb04b8:	fffce8d8 	.word	0xfffce8d8
     fffb04bc:	00000000 	.word	0x00000000
-    fffb04c0:	fffce8f0 	.word	0xfffce8f0
+    fffb04c0:	fffce900 	.word	0xfffce900
     fffb04c4:	00000000 	.word	0x00000000
-    fffb04c8:	fffce908 	.word	0xfffce908
+    fffb04c8:	fffce918 	.word	0xfffce918
     fffb04cc:	00000000 	.word	0x00000000
-    fffb04d0:	fffce920 	.word	0xfffce920
+    fffb04d0:	fffce930 	.word	0xfffce930
     fffb04d4:	00000000 	.word	0x00000000
-    fffb04d8:	fffce938 	.word	0xfffce938
+    fffb04d8:	fffce948 	.word	0xfffce948
     fffb04dc:	00000000 	.word	0x00000000
-    fffb04e0:	fffce950 	.word	0xfffce950
+    fffb04e0:	fffce960 	.word	0xfffce960
     fffb04e4:	00000000 	.word	0x00000000
-    fffb04e8:	fffce968 	.word	0xfffce968
+    fffb04e8:	fffce978 	.word	0xfffce978
     fffb04ec:	00000000 	.word	0x00000000
 
 00000000fffb04f0 <print_timestamp_information>:
@@ -514,15 +514,15 @@ static void print_timestamp_information(UINT64 val)
     fffb055c:	f942c400 	ldr	x0, [x0, #1416]
     fffb0560:	1400565c 	b	fffc5ed0 <serial_printf>
     fffb0564:	d503201f 	nop
-    fffb0568:	fffce980 	.word	0xfffce980
+    fffb0568:	fffce990 	.word	0xfffce990
     fffb056c:	00000000 	.word	0x00000000
-    fffb0570:	fffce9b0 	.word	0xfffce9b0
+    fffb0570:	fffce9c0 	.word	0xfffce9c0
     fffb0574:	00000000 	.word	0x00000000
-    fffb0578:	fffce9c8 	.word	0xfffce9c8
+    fffb0578:	fffce9d8 	.word	0xfffce9d8
     fffb057c:	00000000 	.word	0x00000000
-    fffb0580:	fffce9e0 	.word	0xfffce9e0
+    fffb0580:	fffce9f0 	.word	0xfffce9f0
     fffb0584:	00000000 	.word	0x00000000
-    fffb0588:	fffce968 	.word	0xfffce968
+    fffb0588:	fffce978 	.word	0xfffce978
     fffb058c:	00000000 	.word	0x00000000
 
 00000000fffb0590 <errHandler>:
@@ -819,23 +819,23 @@ static void print_timestamp_information(UINT64 val)
 	while (1);
     fffb0898:	14000000 	b	fffb0898 <errHandler+0x308>
     fffb089c:	d503201f 	nop
-    fffb08a0:	fffce9f8 	.word	0xfffce9f8
+    fffb08a0:	fffcea08 	.word	0xfffcea08
     fffb08a4:	00000000 	.word	0x00000000
-    fffb08a8:	fffc8378 	.word	0xfffc8378
+    fffb08a8:	fffc8388 	.word	0xfffc8388
     fffb08ac:	00000000 	.word	0x00000000
-    fffb08b0:	fffcea30 	.word	0xfffcea30
+    fffb08b0:	fffcea40 	.word	0xfffcea40
     fffb08b4:	00000000 	.word	0x00000000
-    fffb08b8:	fffcea48 	.word	0xfffcea48
+    fffb08b8:	fffcea58 	.word	0xfffcea58
     fffb08bc:	00000000 	.word	0x00000000
-    fffb08c0:	fffcea60 	.word	0xfffcea60
+    fffb08c0:	fffcea70 	.word	0xfffcea70
     fffb08c4:	00000000 	.word	0x00000000
-    fffb08c8:	fffcea78 	.word	0xfffcea78
+    fffb08c8:	fffcea88 	.word	0xfffcea88
     fffb08cc:	00000000 	.word	0x00000000
-    fffb08d0:	fffcea90 	.word	0xfffcea90
+    fffb08d0:	fffceaa0 	.word	0xfffceaa0
     fffb08d4:	00000000 	.word	0x00000000
-    fffb08d8:	fffceaa8 	.word	0xfffceaa8
+    fffb08d8:	fffceab8 	.word	0xfffceab8
     fffb08dc:	00000000 	.word	0x00000000
-    fffb08e0:	fffceac0 	.word	0xfffceac0
+    fffb08e0:	fffcead0 	.word	0xfffcead0
 	...
 
 00000000fffb08f0 <irqHandler>:
@@ -865,7 +865,7 @@ static void print_timestamp_information(UINT64 val)
     fffb092c:	a94153f3 	ldp	x19, x20, [sp, #16]
     fffb0930:	a8c27bfd 	ldp	x29, x30, [sp], #32
     fffb0934:	d65f03c0 	ret
-    fffb0938:	fffceb20 	.word	0xfffceb20
+    fffb0938:	fffceb30 	.word	0xfffceb30
     fffb093c:	00000000 	.word	0x00000000
 
 00000000fffb0940 <fiqHandler>:
@@ -895,7 +895,7 @@ static void print_timestamp_information(UINT64 val)
     fffb097c:	a94153f3 	ldp	x19, x20, [sp, #16]
     fffb0980:	a8c27bfd 	ldp	x29, x30, [sp], #32
     fffb0984:	d65f03c0 	ret
-    fffb0988:	fffceb48 	.word	0xfffceb48
+    fffb0988:	fffceb58 	.word	0xfffceb58
     fffb098c:	00000000 	.word	0x00000000
 
 00000000fffb0990 <bootblock_main>:
@@ -2595,194 +2595,194 @@ __attribute__((noreturn)) void bootblock_main (void)
     fffb1ce4:	2a1303e1 	mov	w1, w19
     fffb1ce8:	9400507a 	bl	fffc5ed0 <serial_printf>
     fffb1cec:	17fffff8 	b	fffb1ccc <bootblock_main+0x133c>
-    fffb1cf0:	fffcfdb0 	.word	0xfffcfdb0
+    fffb1cf0:	fffcfdc0 	.word	0xfffcfdc0
     fffb1cf4:	00000000 	.word	0x00000000
-    fffb1cf8:	fffceb70 	.word	0xfffceb70
+    fffb1cf8:	fffceb80 	.word	0xfffceb80
     fffb1cfc:	00000000 	.word	0x00000000
-    fffb1d00:	fffcebd8 	.word	0xfffcebd8
+    fffb1d00:	fffcebe8 	.word	0xfffcebe8
     fffb1d04:	00000000 	.word	0x00000000
-    fffb1d08:	fffcec10 	.word	0xfffcec10
+    fffb1d08:	fffcec20 	.word	0xfffcec20
     fffb1d0c:	00000000 	.word	0x00000000
-    fffb1d10:	fffcec18 	.word	0xfffcec18
+    fffb1d10:	fffcec28 	.word	0xfffcec28
     fffb1d14:	00000000 	.word	0x00000000
-    fffb1d18:	fffcec20 	.word	0xfffcec20
+    fffb1d18:	fffcec30 	.word	0xfffcec30
     fffb1d1c:	00000000 	.word	0x00000000
-    fffb1d20:	fffcec88 	.word	0xfffcec88
+    fffb1d20:	fffcec98 	.word	0xfffcec98
     fffb1d24:	00000000 	.word	0x00000000
-    fffb1d28:	fffcec98 	.word	0xfffcec98
+    fffb1d28:	fffceca8 	.word	0xfffceca8
     fffb1d2c:	00000000 	.word	0x00000000
-    fffb1d30:	fffcecb8 	.word	0xfffcecb8
+    fffb1d30:	fffcecc8 	.word	0xfffcecc8
     fffb1d34:	00000000 	.word	0x00000000
-    fffb1d38:	fffcecc0 	.word	0xfffcecc0
+    fffb1d38:	fffcecd0 	.word	0xfffcecd0
     fffb1d3c:	00000000 	.word	0x00000000
-    fffb1d40:	fffcecc8 	.word	0xfffcecc8
+    fffb1d40:	fffcecd8 	.word	0xfffcecd8
     fffb1d44:	00000000 	.word	0x00000000
-    fffb1d48:	fffcecd0 	.word	0xfffcecd0
+    fffb1d48:	fffcece0 	.word	0xfffcece0
     fffb1d4c:	00000000 	.word	0x00000000
-    fffb1d50:	fffcecd8 	.word	0xfffcecd8
+    fffb1d50:	fffcece8 	.word	0xfffcece8
     fffb1d54:	00000000 	.word	0x00000000
-    fffb1d58:	fffced00 	.word	0xfffced00
+    fffb1d58:	fffced10 	.word	0xfffced10
     fffb1d5c:	00000000 	.word	0x00000000
-    fffb1d60:	fffced18 	.word	0xfffced18
+    fffb1d60:	fffced28 	.word	0xfffced28
     fffb1d64:	00000000 	.word	0x00000000
-    fffb1d68:	fffced28 	.word	0xfffced28
+    fffb1d68:	fffced38 	.word	0xfffced38
     fffb1d6c:	00000000 	.word	0x00000000
-    fffb1d70:	fffced60 	.word	0xfffced60
+    fffb1d70:	fffced70 	.word	0xfffced70
     fffb1d74:	00000000 	.word	0x00000000
-    fffb1d78:	fffced98 	.word	0xfffced98
+    fffb1d78:	fffceda8 	.word	0xfffceda8
     fffb1d7c:	00000000 	.word	0x00000000
-    fffb1d80:	fffcede0 	.word	0xfffcede0
+    fffb1d80:	fffcedf0 	.word	0xfffcedf0
     fffb1d84:	00000000 	.word	0x00000000
-    fffb1d88:	fffcee18 	.word	0xfffcee18
+    fffb1d88:	fffcee28 	.word	0xfffcee28
     fffb1d8c:	00000000 	.word	0x00000000
     fffb1d90:	fffb0200 	.word	0xfffb0200
     fffb1d94:	00000000 	.word	0x00000000
     fffb1d98:	fffd4c80 	.word	0xfffd4c80
     fffb1d9c:	00000000 	.word	0x00000000
-    fffb1da0:	fffcee50 	.word	0xfffcee50
+    fffb1da0:	fffcee60 	.word	0xfffcee60
     fffb1da4:	00000000 	.word	0x00000000
-    fffb1da8:	fffcee68 	.word	0xfffcee68
+    fffb1da8:	fffcee78 	.word	0xfffcee78
     fffb1dac:	00000000 	.word	0x00000000
-    fffb1db0:	fffcee80 	.word	0xfffcee80
+    fffb1db0:	fffcee90 	.word	0xfffcee90
     fffb1db4:	00000000 	.word	0x00000000
     fffb1db8:	fffd3760 	.word	0xfffd3760
     fffb1dbc:	00000000 	.word	0x00000000
-    fffb1dc0:	fffceea0 	.word	0xfffceea0
+    fffb1dc0:	fffceeb0 	.word	0xfffceeb0
     fffb1dc4:	00000000 	.word	0x00000000
-    fffb1dc8:	fffceeb0 	.word	0xfffceeb0
+    fffb1dc8:	fffceec0 	.word	0xfffceec0
     fffb1dcc:	00000000 	.word	0x00000000
-    fffb1dd0:	fffceee0 	.word	0xfffceee0
+    fffb1dd0:	fffceef0 	.word	0xfffceef0
     fffb1dd4:	00000000 	.word	0x00000000
-    fffb1dd8:	fffceef8 	.word	0xfffceef8
+    fffb1dd8:	fffcef08 	.word	0xfffcef08
     fffb1ddc:	00000000 	.word	0x00000000
-    fffb1de0:	fffcef10 	.word	0xfffcef10
+    fffb1de0:	fffcef20 	.word	0xfffcef20
     fffb1de4:	00000000 	.word	0x00000000
-    fffb1de8:	fffcef28 	.word	0xfffcef28
+    fffb1de8:	fffcef38 	.word	0xfffcef38
     fffb1dec:	00000000 	.word	0x00000000
-    fffb1df0:	fffcef58 	.word	0xfffcef58
+    fffb1df0:	fffcef68 	.word	0xfffcef68
     fffb1df4:	00000000 	.word	0x00000000
-    fffb1df8:	fffcef80 	.word	0xfffcef80
+    fffb1df8:	fffcef90 	.word	0xfffcef90
     fffb1dfc:	00000000 	.word	0x00000000
-    fffb1e00:	fffcefb0 	.word	0xfffcefb0
+    fffb1e00:	fffcefc0 	.word	0xfffcefc0
     fffb1e04:	00000000 	.word	0x00000000
-    fffb1e08:	fffcefd0 	.word	0xfffcefd0
+    fffb1e08:	fffcefe0 	.word	0xfffcefe0
     fffb1e0c:	00000000 	.word	0x00000000
-    fffb1e10:	fffcf020 	.word	0xfffcf020
+    fffb1e10:	fffcf030 	.word	0xfffcf030
     fffb1e14:	00000000 	.word	0x00000000
-    fffb1e18:	fffcf068 	.word	0xfffcf068
+    fffb1e18:	fffcf078 	.word	0xfffcf078
     fffb1e1c:	00000000 	.word	0x00000000
-    fffb1e20:	fffcf088 	.word	0xfffcf088
+    fffb1e20:	fffcf098 	.word	0xfffcf098
     fffb1e24:	00000000 	.word	0x00000000
-    fffb1e28:	fffcf0b0 	.word	0xfffcf0b0
+    fffb1e28:	fffcf0c0 	.word	0xfffcf0c0
     fffb1e2c:	00000000 	.word	0x00000000
-    fffb1e30:	fffcf0d0 	.word	0xfffcf0d0
+    fffb1e30:	fffcf0e0 	.word	0xfffcf0e0
     fffb1e34:	00000000 	.word	0x00000000
-    fffb1e38:	fffcf118 	.word	0xfffcf118
+    fffb1e38:	fffcf128 	.word	0xfffcf128
     fffb1e3c:	00000000 	.word	0x00000000
-    fffb1e40:	fffcf140 	.word	0xfffcf140
+    fffb1e40:	fffcf150 	.word	0xfffcf150
     fffb1e44:	00000000 	.word	0x00000000
-    fffb1e48:	fffcf168 	.word	0xfffcf168
+    fffb1e48:	fffcf178 	.word	0xfffcf178
     fffb1e4c:	00000000 	.word	0x00000000
-    fffb1e50:	fffcf198 	.word	0xfffcf198
+    fffb1e50:	fffcf1a8 	.word	0xfffcf1a8
     fffb1e54:	00000000 	.word	0x00000000
-    fffb1e58:	fffcf1c0 	.word	0xfffcf1c0
+    fffb1e58:	fffcf1d0 	.word	0xfffcf1d0
     fffb1e5c:	00000000 	.word	0x00000000
-    fffb1e60:	fffcf1d8 	.word	0xfffcf1d8
+    fffb1e60:	fffcf1e8 	.word	0xfffcf1e8
     fffb1e64:	00000000 	.word	0x00000000
-    fffb1e68:	fffcf1f0 	.word	0xfffcf1f0
+    fffb1e68:	fffcf200 	.word	0xfffcf200
     fffb1e6c:	00000000 	.word	0x00000000
-    fffb1e70:	fffcf208 	.word	0xfffcf208
+    fffb1e70:	fffcf218 	.word	0xfffcf218
     fffb1e74:	00000000 	.word	0x00000000
-    fffb1e78:	fffcf220 	.word	0xfffcf220
+    fffb1e78:	fffcf230 	.word	0xfffcf230
     fffb1e7c:	00000000 	.word	0x00000000
-    fffb1e80:	fffcf238 	.word	0xfffcf238
+    fffb1e80:	fffcf248 	.word	0xfffcf248
     fffb1e84:	00000000 	.word	0x00000000
-    fffb1e88:	fffcf250 	.word	0xfffcf250
+    fffb1e88:	fffcf260 	.word	0xfffcf260
     fffb1e8c:	00000000 	.word	0x00000000
-    fffb1e90:	fffcf268 	.word	0xfffcf268
+    fffb1e90:	fffcf278 	.word	0xfffcf278
     fffb1e94:	00000000 	.word	0x00000000
-    fffb1e98:	fffcf280 	.word	0xfffcf280
+    fffb1e98:	fffcf290 	.word	0xfffcf290
     fffb1e9c:	00000000 	.word	0x00000000
-    fffb1ea0:	fffcf298 	.word	0xfffcf298
+    fffb1ea0:	fffcf2a8 	.word	0xfffcf2a8
     fffb1ea4:	00000000 	.word	0x00000000
-    fffb1ea8:	fffcf2b0 	.word	0xfffcf2b0
+    fffb1ea8:	fffcf2c0 	.word	0xfffcf2c0
     fffb1eac:	00000000 	.word	0x00000000
-    fffb1eb0:	fffcf2c8 	.word	0xfffcf2c8
+    fffb1eb0:	fffcf2d8 	.word	0xfffcf2d8
     fffb1eb4:	00000000 	.word	0x00000000
-    fffb1eb8:	fffcf2e0 	.word	0xfffcf2e0
+    fffb1eb8:	fffcf2f0 	.word	0xfffcf2f0
     fffb1ebc:	00000000 	.word	0x00000000
-    fffb1ec0:	fffcf2f8 	.word	0xfffcf2f8
+    fffb1ec0:	fffcf308 	.word	0xfffcf308
     fffb1ec4:	00000000 	.word	0x00000000
-    fffb1ec8:	fffcf310 	.word	0xfffcf310
+    fffb1ec8:	fffcf320 	.word	0xfffcf320
     fffb1ecc:	00000000 	.word	0x00000000
-    fffb1ed0:	fffcf328 	.word	0xfffcf328
+    fffb1ed0:	fffcf338 	.word	0xfffcf338
     fffb1ed4:	00000000 	.word	0x00000000
-    fffb1ed8:	fffcf340 	.word	0xfffcf340
+    fffb1ed8:	fffcf350 	.word	0xfffcf350
     fffb1edc:	00000000 	.word	0x00000000
-    fffb1ee0:	fffcf358 	.word	0xfffcf358
+    fffb1ee0:	fffcf368 	.word	0xfffcf368
     fffb1ee4:	00000000 	.word	0x00000000
-    fffb1ee8:	fffcf370 	.word	0xfffcf370
+    fffb1ee8:	fffcf380 	.word	0xfffcf380
     fffb1eec:	00000000 	.word	0x00000000
-    fffb1ef0:	fffcf388 	.word	0xfffcf388
+    fffb1ef0:	fffcf398 	.word	0xfffcf398
     fffb1ef4:	00000000 	.word	0x00000000
-    fffb1ef8:	fffcf3a0 	.word	0xfffcf3a0
+    fffb1ef8:	fffcf3b0 	.word	0xfffcf3b0
     fffb1efc:	00000000 	.word	0x00000000
-    fffb1f00:	fffcf3b8 	.word	0xfffcf3b8
+    fffb1f00:	fffcf3c8 	.word	0xfffcf3c8
     fffb1f04:	00000000 	.word	0x00000000
-    fffb1f08:	fffcf3d0 	.word	0xfffcf3d0
+    fffb1f08:	fffcf3e0 	.word	0xfffcf3e0
     fffb1f0c:	00000000 	.word	0x00000000
-    fffb1f10:	fffcf3e8 	.word	0xfffcf3e8
+    fffb1f10:	fffcf3f8 	.word	0xfffcf3f8
     fffb1f14:	00000000 	.word	0x00000000
-    fffb1f18:	fffcf400 	.word	0xfffcf400
+    fffb1f18:	fffcf410 	.word	0xfffcf410
     fffb1f1c:	00000000 	.word	0x00000000
-    fffb1f20:	fffcf418 	.word	0xfffcf418
+    fffb1f20:	fffcf428 	.word	0xfffcf428
     fffb1f24:	00000000 	.word	0x00000000
-    fffb1f28:	fffcf430 	.word	0xfffcf430
+    fffb1f28:	fffcf440 	.word	0xfffcf440
     fffb1f2c:	00000000 	.word	0x00000000
-    fffb1f30:	fffcf448 	.word	0xfffcf448
+    fffb1f30:	fffcf458 	.word	0xfffcf458
     fffb1f34:	00000000 	.word	0x00000000
-    fffb1f38:	fffcf460 	.word	0xfffcf460
+    fffb1f38:	fffcf470 	.word	0xfffcf470
     fffb1f3c:	00000000 	.word	0x00000000
-    fffb1f40:	fffcf478 	.word	0xfffcf478
+    fffb1f40:	fffcf488 	.word	0xfffcf488
     fffb1f44:	00000000 	.word	0x00000000
-    fffb1f48:	fffcf490 	.word	0xfffcf490
+    fffb1f48:	fffcf4a0 	.word	0xfffcf4a0
     fffb1f4c:	00000000 	.word	0x00000000
-    fffb1f50:	fffcf4a8 	.word	0xfffcf4a8
+    fffb1f50:	fffcf4b8 	.word	0xfffcf4b8
     fffb1f54:	00000000 	.word	0x00000000
-    fffb1f58:	fffcf4c0 	.word	0xfffcf4c0
+    fffb1f58:	fffcf4d0 	.word	0xfffcf4d0
     fffb1f5c:	00000000 	.word	0x00000000
-    fffb1f60:	fffcf4d8 	.word	0xfffcf4d8
+    fffb1f60:	fffcf4e8 	.word	0xfffcf4e8
     fffb1f64:	00000000 	.word	0x00000000
-    fffb1f68:	fffcf4f0 	.word	0xfffcf4f0
+    fffb1f68:	fffcf500 	.word	0xfffcf500
     fffb1f6c:	00000000 	.word	0x00000000
-    fffb1f70:	fffcf508 	.word	0xfffcf508
+    fffb1f70:	fffcf518 	.word	0xfffcf518
     fffb1f74:	00000000 	.word	0x00000000
-    fffb1f78:	fffcf520 	.word	0xfffcf520
+    fffb1f78:	fffcf530 	.word	0xfffcf530
     fffb1f7c:	00000000 	.word	0x00000000
-    fffb1f80:	fffcf550 	.word	0xfffcf550
+    fffb1f80:	fffcf560 	.word	0xfffcf560
     fffb1f84:	00000000 	.word	0x00000000
-    fffb1f88:	fffcf5a0 	.word	0xfffcf5a0
+    fffb1f88:	fffcf5b0 	.word	0xfffcf5b0
     fffb1f8c:	00000000 	.word	0x00000000
-    fffb1f90:	fffcf5b8 	.word	0xfffcf5b8
+    fffb1f90:	fffcf5c8 	.word	0xfffcf5c8
     fffb1f94:	00000000 	.word	0x00000000
-    fffb1f98:	fffcf5e8 	.word	0xfffcf5e8
+    fffb1f98:	fffcf5f8 	.word	0xfffcf5f8
     fffb1f9c:	00000000 	.word	0x00000000
-    fffb1fa0:	fffcf648 	.word	0xfffcf648
+    fffb1fa0:	fffcf658 	.word	0xfffcf658
     fffb1fa4:	00000000 	.word	0x00000000
-    fffb1fa8:	fffcf670 	.word	0xfffcf670
+    fffb1fa8:	fffcf680 	.word	0xfffcf680
     fffb1fac:	00000000 	.word	0x00000000
-    fffb1fb0:	fffcf690 	.word	0xfffcf690
+    fffb1fb0:	fffcf6a0 	.word	0xfffcf6a0
     fffb1fb4:	00000000 	.word	0x00000000
-    fffb1fb8:	fffcf6b0 	.word	0xfffcf6b0
+    fffb1fb8:	fffcf6c0 	.word	0xfffcf6c0
     fffb1fbc:	00000000 	.word	0x00000000
-    fffb1fc0:	fffcf6d8 	.word	0xfffcf6d8
+    fffb1fc0:	fffcf6e8 	.word	0xfffcf6e8
     fffb1fc4:	00000000 	.word	0x00000000
-    fffb1fc8:	fffcf6f8 	.word	0xfffcf6f8
+    fffb1fc8:	fffcf708 	.word	0xfffcf708
 	...
     fffb1fd4:	00000001 	.word	0x00000001
 
 00000000fffb1fd8 <el3_secondary>:
-el3_secondary:
+#endif
 
     //
     // Enable GIC CPU interface
@@ -3359,6 +3359,8 @@ void arbel_gic_set_group(uint32_t intid, uint32_t group)
     return (volatile uint32_t *)((uintptr_t)__gicc + offset);
     fffb2340:	90000001 	adrp	x1, fffb2000 <el3_secondary+0x28>
     fffb2344:	f941ac21 	ldr	x1, [x1, #856]
+    (void)*gicd(GICD_ISENABLE + 4u);
+}
 
 void arbel_gic_set_priority_mask(uint32_t level)
 {
@@ -3632,7 +3634,7 @@ static UINT32 MC_ohm_to_reg ( UINT32 val)
     fffb259c:	52800080 	mov	w0, #0x4                   	// #4
     fffb25a0:	d65f03c0 	ret
     fffb25a4:	d503201f 	nop
-    fffb25a8:	fffc8380 	.word	0xfffc8380
+    fffb25a8:	fffc8390 	.word	0xfffc8390
     fffb25ac:	00000000 	.word	0x00000000
 
 00000000fffb25b0 <MC_PrintPhy>:
@@ -4843,145 +4845,145 @@ static void MC_PrintPhy(void)
     fffb33ac:	d503201f 	nop
     fffb33b0:	fffd3658 	.word	0xfffd3658
     fffb33b4:	00000000 	.word	0x00000000
-    fffb33b8:	fffc83a8 	.word	0xfffc83a8
+    fffb33b8:	fffc83b8 	.word	0xfffc83b8
     fffb33bc:	00000000 	.word	0x00000000
-    fffb33c0:	fffc83d8 	.word	0xfffc83d8
+    fffb33c0:	fffc83e8 	.word	0xfffc83e8
     fffb33c4:	00000000 	.word	0x00000000
-    fffb33c8:	fffc8408 	.word	0xfffc8408
+    fffb33c8:	fffc8418 	.word	0xfffc8418
     fffb33cc:	00000000 	.word	0x00000000
-    fffb33d0:	fffc8438 	.word	0xfffc8438
+    fffb33d0:	fffc8448 	.word	0xfffc8448
     fffb33d4:	00000000 	.word	0x00000000
-    fffb33d8:	fffc8468 	.word	0xfffc8468
+    fffb33d8:	fffc8478 	.word	0xfffc8478
     fffb33dc:	00000000 	.word	0x00000000
-    fffb33e0:	fffc8498 	.word	0xfffc8498
+    fffb33e0:	fffc84a8 	.word	0xfffc84a8
     fffb33e4:	00000000 	.word	0x00000000
-    fffb33e8:	fffc84c8 	.word	0xfffc84c8
+    fffb33e8:	fffc84d8 	.word	0xfffc84d8
     fffb33ec:	00000000 	.word	0x00000000
-    fffb33f0:	fffc84f8 	.word	0xfffc84f8
+    fffb33f0:	fffc8508 	.word	0xfffc8508
     fffb33f4:	00000000 	.word	0x00000000
-    fffb33f8:	fffc8528 	.word	0xfffc8528
+    fffb33f8:	fffc8538 	.word	0xfffc8538
     fffb33fc:	00000000 	.word	0x00000000
-    fffb3400:	fffc8558 	.word	0xfffc8558
+    fffb3400:	fffc8568 	.word	0xfffc8568
     fffb3404:	00000000 	.word	0x00000000
-    fffb3408:	fffc8588 	.word	0xfffc8588
+    fffb3408:	fffc8598 	.word	0xfffc8598
     fffb340c:	00000000 	.word	0x00000000
-    fffb3410:	fffc85b8 	.word	0xfffc85b8
+    fffb3410:	fffc85c8 	.word	0xfffc85c8
     fffb3414:	00000000 	.word	0x00000000
-    fffb3418:	fffc85e8 	.word	0xfffc85e8
+    fffb3418:	fffc85f8 	.word	0xfffc85f8
     fffb341c:	00000000 	.word	0x00000000
-    fffb3420:	fffc8618 	.word	0xfffc8618
+    fffb3420:	fffc8628 	.word	0xfffc8628
     fffb3424:	00000000 	.word	0x00000000
-    fffb3428:	fffc8648 	.word	0xfffc8648
+    fffb3428:	fffc8658 	.word	0xfffc8658
     fffb342c:	00000000 	.word	0x00000000
-    fffb3430:	fffc8678 	.word	0xfffc8678
+    fffb3430:	fffc8688 	.word	0xfffc8688
     fffb3434:	00000000 	.word	0x00000000
-    fffb3438:	fffc86a8 	.word	0xfffc86a8
+    fffb3438:	fffc86b8 	.word	0xfffc86b8
     fffb343c:	00000000 	.word	0x00000000
-    fffb3440:	fffc86d8 	.word	0xfffc86d8
+    fffb3440:	fffc86e8 	.word	0xfffc86e8
     fffb3444:	00000000 	.word	0x00000000
-    fffb3448:	fffc8708 	.word	0xfffc8708
+    fffb3448:	fffc8718 	.word	0xfffc8718
     fffb344c:	00000000 	.word	0x00000000
-    fffb3450:	fffc8738 	.word	0xfffc8738
+    fffb3450:	fffc8748 	.word	0xfffc8748
     fffb3454:	00000000 	.word	0x00000000
-    fffb3458:	fffc8768 	.word	0xfffc8768
+    fffb3458:	fffc8778 	.word	0xfffc8778
     fffb345c:	00000000 	.word	0x00000000
-    fffb3460:	fffc8798 	.word	0xfffc8798
+    fffb3460:	fffc87a8 	.word	0xfffc87a8
     fffb3464:	00000000 	.word	0x00000000
-    fffb3468:	fffc87c8 	.word	0xfffc87c8
+    fffb3468:	fffc87d8 	.word	0xfffc87d8
     fffb346c:	00000000 	.word	0x00000000
-    fffb3470:	fffc87f8 	.word	0xfffc87f8
+    fffb3470:	fffc8808 	.word	0xfffc8808
     fffb3474:	00000000 	.word	0x00000000
-    fffb3478:	fffc8828 	.word	0xfffc8828
+    fffb3478:	fffc8838 	.word	0xfffc8838
     fffb347c:	00000000 	.word	0x00000000
-    fffb3480:	fffc8858 	.word	0xfffc8858
+    fffb3480:	fffc8868 	.word	0xfffc8868
     fffb3484:	00000000 	.word	0x00000000
-    fffb3488:	fffc8888 	.word	0xfffc8888
+    fffb3488:	fffc8898 	.word	0xfffc8898
     fffb348c:	00000000 	.word	0x00000000
-    fffb3490:	fffc88b8 	.word	0xfffc88b8
+    fffb3490:	fffc88c8 	.word	0xfffc88c8
     fffb3494:	00000000 	.word	0x00000000
-    fffb3498:	fffc88e8 	.word	0xfffc88e8
+    fffb3498:	fffc88f8 	.word	0xfffc88f8
     fffb349c:	00000000 	.word	0x00000000
-    fffb34a0:	fffc8918 	.word	0xfffc8918
+    fffb34a0:	fffc8928 	.word	0xfffc8928
     fffb34a4:	00000000 	.word	0x00000000
-    fffb34a8:	fffc8948 	.word	0xfffc8948
+    fffb34a8:	fffc8958 	.word	0xfffc8958
     fffb34ac:	00000000 	.word	0x00000000
-    fffb34b0:	fffc8978 	.word	0xfffc8978
+    fffb34b0:	fffc8988 	.word	0xfffc8988
     fffb34b4:	00000000 	.word	0x00000000
-    fffb34b8:	fffc89a8 	.word	0xfffc89a8
+    fffb34b8:	fffc89b8 	.word	0xfffc89b8
     fffb34bc:	00000000 	.word	0x00000000
-    fffb34c0:	fffc89d8 	.word	0xfffc89d8
+    fffb34c0:	fffc89e8 	.word	0xfffc89e8
     fffb34c4:	00000000 	.word	0x00000000
-    fffb34c8:	fffc8a08 	.word	0xfffc8a08
+    fffb34c8:	fffc8a18 	.word	0xfffc8a18
     fffb34cc:	00000000 	.word	0x00000000
-    fffb34d0:	fffc8a38 	.word	0xfffc8a38
+    fffb34d0:	fffc8a48 	.word	0xfffc8a48
     fffb34d4:	00000000 	.word	0x00000000
-    fffb34d8:	fffc8a68 	.word	0xfffc8a68
+    fffb34d8:	fffc8a78 	.word	0xfffc8a78
     fffb34dc:	00000000 	.word	0x00000000
-    fffb34e0:	fffc8a98 	.word	0xfffc8a98
+    fffb34e0:	fffc8aa8 	.word	0xfffc8aa8
     fffb34e4:	00000000 	.word	0x00000000
-    fffb34e8:	fffc8ac8 	.word	0xfffc8ac8
+    fffb34e8:	fffc8ad8 	.word	0xfffc8ad8
     fffb34ec:	00000000 	.word	0x00000000
-    fffb34f0:	fffc8af8 	.word	0xfffc8af8
+    fffb34f0:	fffc8b08 	.word	0xfffc8b08
     fffb34f4:	00000000 	.word	0x00000000
-    fffb34f8:	fffc8b28 	.word	0xfffc8b28
+    fffb34f8:	fffc8b38 	.word	0xfffc8b38
     fffb34fc:	00000000 	.word	0x00000000
-    fffb3500:	fffc8b58 	.word	0xfffc8b58
+    fffb3500:	fffc8b68 	.word	0xfffc8b68
     fffb3504:	00000000 	.word	0x00000000
-    fffb3508:	fffc8b88 	.word	0xfffc8b88
+    fffb3508:	fffc8b98 	.word	0xfffc8b98
     fffb350c:	00000000 	.word	0x00000000
-    fffb3510:	fffc8bb8 	.word	0xfffc8bb8
+    fffb3510:	fffc8bc8 	.word	0xfffc8bc8
     fffb3514:	00000000 	.word	0x00000000
-    fffb3518:	fffc8be8 	.word	0xfffc8be8
+    fffb3518:	fffc8bf8 	.word	0xfffc8bf8
     fffb351c:	00000000 	.word	0x00000000
-    fffb3520:	fffc8c18 	.word	0xfffc8c18
+    fffb3520:	fffc8c28 	.word	0xfffc8c28
     fffb3524:	00000000 	.word	0x00000000
-    fffb3528:	fffc8c48 	.word	0xfffc8c48
+    fffb3528:	fffc8c58 	.word	0xfffc8c58
     fffb352c:	00000000 	.word	0x00000000
-    fffb3530:	fffc8c78 	.word	0xfffc8c78
+    fffb3530:	fffc8c88 	.word	0xfffc8c88
     fffb3534:	00000000 	.word	0x00000000
-    fffb3538:	fffc8ca8 	.word	0xfffc8ca8
+    fffb3538:	fffc8cb8 	.word	0xfffc8cb8
     fffb353c:	00000000 	.word	0x00000000
-    fffb3540:	fffc8cd8 	.word	0xfffc8cd8
+    fffb3540:	fffc8ce8 	.word	0xfffc8ce8
     fffb3544:	00000000 	.word	0x00000000
-    fffb3548:	fffc8d08 	.word	0xfffc8d08
+    fffb3548:	fffc8d18 	.word	0xfffc8d18
     fffb354c:	00000000 	.word	0x00000000
-    fffb3550:	fffc8d38 	.word	0xfffc8d38
+    fffb3550:	fffc8d48 	.word	0xfffc8d48
     fffb3554:	00000000 	.word	0x00000000
-    fffb3558:	fffc8d68 	.word	0xfffc8d68
+    fffb3558:	fffc8d78 	.word	0xfffc8d78
     fffb355c:	00000000 	.word	0x00000000
-    fffb3560:	fffc8d98 	.word	0xfffc8d98
+    fffb3560:	fffc8da8 	.word	0xfffc8da8
     fffb3564:	00000000 	.word	0x00000000
-    fffb3568:	fffc8dc8 	.word	0xfffc8dc8
+    fffb3568:	fffc8dd8 	.word	0xfffc8dd8
     fffb356c:	00000000 	.word	0x00000000
-    fffb3570:	fffc8df8 	.word	0xfffc8df8
+    fffb3570:	fffc8e08 	.word	0xfffc8e08
     fffb3574:	00000000 	.word	0x00000000
-    fffb3578:	fffc8e28 	.word	0xfffc8e28
+    fffb3578:	fffc8e38 	.word	0xfffc8e38
     fffb357c:	00000000 	.word	0x00000000
-    fffb3580:	fffc8e58 	.word	0xfffc8e58
+    fffb3580:	fffc8e68 	.word	0xfffc8e68
     fffb3584:	00000000 	.word	0x00000000
-    fffb3588:	fffc8e88 	.word	0xfffc8e88
+    fffb3588:	fffc8e98 	.word	0xfffc8e98
     fffb358c:	00000000 	.word	0x00000000
-    fffb3590:	fffc8eb8 	.word	0xfffc8eb8
+    fffb3590:	fffc8ec8 	.word	0xfffc8ec8
     fffb3594:	00000000 	.word	0x00000000
-    fffb3598:	fffc8ee8 	.word	0xfffc8ee8
+    fffb3598:	fffc8ef8 	.word	0xfffc8ef8
     fffb359c:	00000000 	.word	0x00000000
-    fffb35a0:	fffc8f18 	.word	0xfffc8f18
+    fffb35a0:	fffc8f28 	.word	0xfffc8f28
     fffb35a4:	00000000 	.word	0x00000000
-    fffb35a8:	fffc8f48 	.word	0xfffc8f48
+    fffb35a8:	fffc8f58 	.word	0xfffc8f58
     fffb35ac:	00000000 	.word	0x00000000
-    fffb35b0:	fffc8f78 	.word	0xfffc8f78
+    fffb35b0:	fffc8f88 	.word	0xfffc8f88
     fffb35b4:	00000000 	.word	0x00000000
-    fffb35b8:	fffc8fa8 	.word	0xfffc8fa8
+    fffb35b8:	fffc8fb8 	.word	0xfffc8fb8
     fffb35bc:	00000000 	.word	0x00000000
-    fffb35c0:	fffc8fd8 	.word	0xfffc8fd8
+    fffb35c0:	fffc8fe8 	.word	0xfffc8fe8
     fffb35c4:	00000000 	.word	0x00000000
-    fffb35c8:	fffc9008 	.word	0xfffc9008
+    fffb35c8:	fffc9018 	.word	0xfffc9018
     fffb35cc:	00000000 	.word	0x00000000
-    fffb35d0:	fffc9038 	.word	0xfffc9038
+    fffb35d0:	fffc9048 	.word	0xfffc9048
     fffb35d4:	00000000 	.word	0x00000000
-    fffb35d8:	fffc9068 	.word	0xfffc9068
+    fffb35d8:	fffc9078 	.word	0xfffc9078
     fffb35dc:	00000000 	.word	0x00000000
-    fffb35e0:	fffc9098 	.word	0xfffc9098
+    fffb35e0:	fffc90a8 	.word	0xfffc90a8
 	...
 
 00000000fffb35f0 <MC_SetBankRowCol>:
@@ -5020,7 +5022,7 @@ static void MC_PrintPhy(void)
     fffb364c:	d503201f 	nop
     fffb3650:	fffd3658 	.word	0xfffd3658
     fffb3654:	00000000 	.word	0x00000000
-    fffb3658:	fffc90c8 	.word	0xfffc90c8
+    fffb3658:	fffc90d8 	.word	0xfffc90d8
     fffb365c:	00000000 	.word	0x00000000
 
 00000000fffb3660 <MC_PrintOhm>:
@@ -5149,29 +5151,29 @@ static void MC_PrintPhy(void)
     fffb37d4:	d503201f 	nop
     fffb37d8:	fffd3658 	.word	0xfffd3658
     fffb37dc:	00000000 	.word	0x00000000
-    fffb37e0:	fffc90e0 	.word	0xfffc90e0
+    fffb37e0:	fffc90f0 	.word	0xfffc90f0
     fffb37e4:	00000000 	.word	0x00000000
-    fffb37e8:	fffc90f8 	.word	0xfffc90f8
+    fffb37e8:	fffc9108 	.word	0xfffc9108
     fffb37ec:	00000000 	.word	0x00000000
-    fffb37f0:	fffc9100 	.word	0xfffc9100
+    fffb37f0:	fffc9110 	.word	0xfffc9110
     fffb37f4:	00000000 	.word	0x00000000
-    fffb37f8:	fffc9108 	.word	0xfffc9108
+    fffb37f8:	fffc9118 	.word	0xfffc9118
     fffb37fc:	00000000 	.word	0x00000000
-    fffb3800:	fffc9110 	.word	0xfffc9110
+    fffb3800:	fffc9120 	.word	0xfffc9120
     fffb3804:	00000000 	.word	0x00000000
-    fffb3808:	fffc9118 	.word	0xfffc9118
+    fffb3808:	fffc9128 	.word	0xfffc9128
     fffb380c:	00000000 	.word	0x00000000
-    fffb3810:	fffc9120 	.word	0xfffc9120
+    fffb3810:	fffc9130 	.word	0xfffc9130
     fffb3814:	00000000 	.word	0x00000000
-    fffb3818:	fffc9128 	.word	0xfffc9128
+    fffb3818:	fffc9138 	.word	0xfffc9138
     fffb381c:	00000000 	.word	0x00000000
-    fffb3820:	fffc9130 	.word	0xfffc9130
+    fffb3820:	fffc9140 	.word	0xfffc9140
     fffb3824:	00000000 	.word	0x00000000
-    fffb3828:	fffc9138 	.word	0xfffc9138
+    fffb3828:	fffc9148 	.word	0xfffc9148
     fffb382c:	00000000 	.word	0x00000000
-    fffb3830:	fffc9140 	.word	0xfffc9140
+    fffb3830:	fffc9150 	.word	0xfffc9150
     fffb3834:	00000000 	.word	0x00000000
-    fffb3838:	fffc9150 	.word	0xfffc9150
+    fffb3838:	fffc9160 	.word	0xfffc9160
     fffb383c:	00000000 	.word	0x00000000
 
 00000000fffb3840 <MC_mem_test_long.constprop.0>:
@@ -5412,19 +5414,19 @@ static int MC_mem_test_long (UINT32 itr, UINT32 mem_start, UINT32 mem_stop, BOOL
     fffb3a2c:	f9453000 	ldr	x0, [x0, #2656]
     fffb3a30:	94004928 	bl	fffc5ed0 <serial_printf>
     fffb3a34:	17ffffec 	b	fffb39e4 <MC_mem_test_long.constprop.0+0x1a4>
-    fffb3a38:	fffc8378 	.word	0xfffc8378
+    fffb3a38:	fffc8388 	.word	0xfffc8388
     fffb3a3c:	00000000 	.word	0x00000000
     fffb3a40:	fffd3658 	.word	0xfffd3658
     fffb3a44:	00000000 	.word	0x00000000
-    fffb3a48:	fffc9158 	.word	0xfffc9158
+    fffb3a48:	fffc9168 	.word	0xfffc9168
     fffb3a4c:	00000000 	.word	0x00000000
-    fffb3a50:	fffcf830 	.word	0xfffcf830
+    fffb3a50:	fffcf840 	.word	0xfffcf840
     fffb3a54:	00000000 	.word	0x00000000
-    fffb3a58:	fffc9170 	.word	0xfffc9170
+    fffb3a58:	fffc9180 	.word	0xfffc9180
     fffb3a5c:	00000000 	.word	0x00000000
-    fffb3a60:	fffc91b8 	.word	0xfffc91b8
+    fffb3a60:	fffc91c8 	.word	0xfffc91c8
     fffb3a64:	00000000 	.word	0x00000000
-    fffb3a68:	fffc91d8 	.word	0xfffc91d8
+    fffb3a68:	fffc91e8 	.word	0xfffc91e8
     fffb3a6c:	00000000 	.word	0x00000000
 
 00000000fffb3a70 <MC_PrintTrim.constprop.0>:
@@ -5831,39 +5833,39 @@ static void MC_PrintTrim(BOOLEAN bIn, BOOLEAN bOut)
     fffb3edc:	b9000375 	str	w21, [x27]
     fffb3ee0:	17ffff08 	b	fffb3b00 <MC_PrintTrim.constprop.0+0x90>
     fffb3ee4:	d503201f 	nop
-    fffb3ee8:	fffcfc90 	.word	0xfffcfc90
+    fffb3ee8:	fffcfca0 	.word	0xfffcfca0
     fffb3eec:	00000000 	.word	0x00000000
     fffb3ef0:	fffd3658 	.word	0xfffd3658
     fffb3ef4:	00000000 	.word	0x00000000
-    fffb3ef8:	fffc91e8 	.word	0xfffc91e8
+    fffb3ef8:	fffc91f8 	.word	0xfffc91f8
     fffb3efc:	00000000 	.word	0x00000000
-    fffb3f00:	fffc91f8 	.word	0xfffc91f8
+    fffb3f00:	fffc9208 	.word	0xfffc9208
     fffb3f04:	00000000 	.word	0x00000000
-    fffb3f08:	fffc9218 	.word	0xfffc9218
+    fffb3f08:	fffc9228 	.word	0xfffc9228
     fffb3f0c:	00000000 	.word	0x00000000
-    fffb3f10:	fffc9230 	.word	0xfffc9230
+    fffb3f10:	fffc9240 	.word	0xfffc9240
     fffb3f14:	00000000 	.word	0x00000000
-    fffb3f18:	fffc9248 	.word	0xfffc9248
+    fffb3f18:	fffc9258 	.word	0xfffc9258
     fffb3f1c:	00000000 	.word	0x00000000
-    fffb3f20:	fffc8378 	.word	0xfffc8378
+    fffb3f20:	fffc8388 	.word	0xfffc8388
     fffb3f24:	00000000 	.word	0x00000000
-    fffb3f28:	fffc9260 	.word	0xfffc9260
+    fffb3f28:	fffc9270 	.word	0xfffc9270
     fffb3f2c:	00000000 	.word	0x00000000
-    fffb3f30:	fffc9278 	.word	0xfffc9278
+    fffb3f30:	fffc9288 	.word	0xfffc9288
     fffb3f34:	00000000 	.word	0x00000000
-    fffb3f38:	fffc9290 	.word	0xfffc9290
+    fffb3f38:	fffc92a0 	.word	0xfffc92a0
     fffb3f3c:	00000000 	.word	0x00000000
-    fffb3f40:	fffc92b0 	.word	0xfffc92b0
+    fffb3f40:	fffc92c0 	.word	0xfffc92c0
     fffb3f44:	00000000 	.word	0x00000000
-    fffb3f48:	fffc92d0 	.word	0xfffc92d0
+    fffb3f48:	fffc92e0 	.word	0xfffc92e0
     fffb3f4c:	00000000 	.word	0x00000000
-    fffb3f50:	fffc92e8 	.word	0xfffc92e8
+    fffb3f50:	fffc92f8 	.word	0xfffc92f8
     fffb3f54:	00000000 	.word	0x00000000
-    fffb3f58:	fffc9300 	.word	0xfffc9300
+    fffb3f58:	fffc9310 	.word	0xfffc9310
     fffb3f5c:	00000000 	.word	0x00000000
-    fffb3f60:	fffc9318 	.word	0xfffc9318
+    fffb3f60:	fffc9328 	.word	0xfffc9328
     fffb3f64:	00000000 	.word	0x00000000
-    fffb3f68:	fffc9360 	.word	0xfffc9360
+    fffb3f68:	fffc9370 	.word	0xfffc9370
     fffb3f6c:	00000000 	.word	0x00000000
 
 00000000fffb3f70 <FindMidBiggestEyeBitwise_l.constprop.0>:
@@ -6379,47 +6381,47 @@ static void MC_PrintLeveling(BOOLEAN bIn, BOOLEAN bOut)
     fffb4534:	d503201f 	nop
     fffb4538:	fffd3658 	.word	0xfffd3658
     fffb453c:	00000000 	.word	0x00000000
-    fffb4540:	fffcfc90 	.word	0xfffcfc90
+    fffb4540:	fffcfca0 	.word	0xfffcfca0
     fffb4544:	00000000 	.word	0x00000000
-    fffb4548:	fffc9378 	.word	0xfffc9378
+    fffb4548:	fffc9388 	.word	0xfffc9388
     fffb454c:	00000000 	.word	0x00000000
-    fffb4550:	fffc91e8 	.word	0xfffc91e8
+    fffb4550:	fffc91f8 	.word	0xfffc91f8
     fffb4554:	00000000 	.word	0x00000000
-    fffb4558:	fffc9390 	.word	0xfffc9390
+    fffb4558:	fffc93a0 	.word	0xfffc93a0
     fffb455c:	00000000 	.word	0x00000000
-    fffb4560:	fffc93b8 	.word	0xfffc93b8
+    fffb4560:	fffc93c8 	.word	0xfffc93c8
     fffb4564:	00000000 	.word	0x00000000
-    fffb4568:	fffc93c8 	.word	0xfffc93c8
+    fffb4568:	fffc93d8 	.word	0xfffc93d8
     fffb456c:	00000000 	.word	0x00000000
-    fffb4570:	fffc93d8 	.word	0xfffc93d8
+    fffb4570:	fffc93e8 	.word	0xfffc93e8
     fffb4574:	00000000 	.word	0x00000000
-    fffb4578:	fffc91f8 	.word	0xfffc91f8
+    fffb4578:	fffc9208 	.word	0xfffc9208
     fffb457c:	00000000 	.word	0x00000000
-    fffb4580:	fffc9218 	.word	0xfffc9218
+    fffb4580:	fffc9228 	.word	0xfffc9228
     fffb4584:	00000000 	.word	0x00000000
-    fffb4588:	fffc93e8 	.word	0xfffc93e8
+    fffb4588:	fffc93f8 	.word	0xfffc93f8
     fffb458c:	00000000 	.word	0x00000000
-    fffb4590:	fffc9400 	.word	0xfffc9400
+    fffb4590:	fffc9410 	.word	0xfffc9410
     fffb4594:	00000000 	.word	0x00000000
-    fffb4598:	fffc8378 	.word	0xfffc8378
+    fffb4598:	fffc8388 	.word	0xfffc8388
     fffb459c:	00000000 	.word	0x00000000
-    fffb45a0:	fffc9418 	.word	0xfffc9418
+    fffb45a0:	fffc9428 	.word	0xfffc9428
     fffb45a4:	00000000 	.word	0x00000000
-    fffb45a8:	fffc9430 	.word	0xfffc9430
+    fffb45a8:	fffc9440 	.word	0xfffc9440
     fffb45ac:	00000000 	.word	0x00000000
-    fffb45b0:	fffc9458 	.word	0xfffc9458
+    fffb45b0:	fffc9468 	.word	0xfffc9468
     fffb45b4:	00000000 	.word	0x00000000
-    fffb45b8:	fffc9468 	.word	0xfffc9468
+    fffb45b8:	fffc9478 	.word	0xfffc9478
     fffb45bc:	00000000 	.word	0x00000000
-    fffb45c0:	fffc9260 	.word	0xfffc9260
+    fffb45c0:	fffc9270 	.word	0xfffc9270
     fffb45c4:	00000000 	.word	0x00000000
-    fffb45c8:	fffc9278 	.word	0xfffc9278
+    fffb45c8:	fffc9288 	.word	0xfffc9288
     fffb45cc:	00000000 	.word	0x00000000
-    fffb45d0:	fffc9290 	.word	0xfffc9290
+    fffb45d0:	fffc92a0 	.word	0xfffc92a0
     fffb45d4:	00000000 	.word	0x00000000
-    fffb45d8:	fffc92b0 	.word	0xfffc92b0
+    fffb45d8:	fffc92c0 	.word	0xfffc92c0
     fffb45dc:	00000000 	.word	0x00000000
-    fffb45e0:	fffc92d0 	.word	0xfffc92d0
+    fffb45e0:	fffc92e0 	.word	0xfffc92e0
 	...
 
 00000000fffb45f0 <GetECCSyndrom.isra.0>:
@@ -9449,55 +9451,55 @@ static void mc_configure_security (void)
     fffb674c:	d503201f 	nop
     fffb6750:	fffd3658 	.word	0xfffd3658
     fffb6754:	00000000 	.word	0x00000000
-    fffb6758:	fffc9488 	.word	0xfffc9488
+    fffb6758:	fffc9498 	.word	0xfffc9498
     fffb675c:	00000000 	.word	0x00000000
-    fffb6760:	fffc94a0 	.word	0xfffc94a0
+    fffb6760:	fffc94b0 	.word	0xfffc94b0
     fffb6764:	00000000 	.word	0x00000000
-    fffb6768:	fffcfc70 	.word	0xfffcfc70
+    fffb6768:	fffcfc80 	.word	0xfffcfc80
     fffb676c:	00000000 	.word	0x00000000
-    fffb6770:	fffc94b0 	.word	0xfffc94b0
+    fffb6770:	fffc94c0 	.word	0xfffc94c0
     fffb6774:	00000000 	.word	0x00000000
-    fffb6778:	fffc94c0 	.word	0xfffc94c0
+    fffb6778:	fffc94d0 	.word	0xfffc94d0
     fffb677c:	00000000 	.word	0x00000000
-    fffb6780:	fffc94d0 	.word	0xfffc94d0
+    fffb6780:	fffc94e0 	.word	0xfffc94e0
     fffb6784:	00000000 	.word	0x00000000
-    fffb6788:	fffc94e0 	.word	0xfffc94e0
+    fffb6788:	fffc94f0 	.word	0xfffc94f0
     fffb678c:	00000000 	.word	0x00000000
-    fffb6790:	fffc94f0 	.word	0xfffc94f0
+    fffb6790:	fffc9500 	.word	0xfffc9500
     fffb6794:	00000000 	.word	0x00000000
-    fffb6798:	fffc9500 	.word	0xfffc9500
+    fffb6798:	fffc9510 	.word	0xfffc9510
     fffb679c:	00000000 	.word	0x00000000
-    fffb67a0:	fffc9510 	.word	0xfffc9510
+    fffb67a0:	fffc9520 	.word	0xfffc9520
     fffb67a4:	00000000 	.word	0x00000000
-    fffb67a8:	fffc9520 	.word	0xfffc9520
+    fffb67a8:	fffc9530 	.word	0xfffc9530
     fffb67ac:	00000000 	.word	0x00000000
-    fffb67b0:	fffcfc30 	.word	0xfffcfc30
+    fffb67b0:	fffcfc40 	.word	0xfffcfc40
     fffb67b4:	00000000 	.word	0x00000000
-    fffb67b8:	fffc9528 	.word	0xfffc9528
+    fffb67b8:	fffc9538 	.word	0xfffc9538
     fffb67bc:	00000000 	.word	0x00000000
-    fffb67c0:	fffc9538 	.word	0xfffc9538
+    fffb67c0:	fffc9548 	.word	0xfffc9548
     fffb67c4:	00000000 	.word	0x00000000
-    fffb67c8:	fffc9550 	.word	0xfffc9550
+    fffb67c8:	fffc9560 	.word	0xfffc9560
     fffb67cc:	00000000 	.word	0x00000000
-    fffb67d0:	fffc9568 	.word	0xfffc9568
+    fffb67d0:	fffc9578 	.word	0xfffc9578
     fffb67d4:	00000000 	.word	0x00000000
-    fffb67d8:	fffc9580 	.word	0xfffc9580
+    fffb67d8:	fffc9590 	.word	0xfffc9590
     fffb67dc:	00000000 	.word	0x00000000
-    fffb67e0:	fffc9598 	.word	0xfffc9598
+    fffb67e0:	fffc95a8 	.word	0xfffc95a8
     fffb67e4:	00000000 	.word	0x00000000
-    fffb67e8:	fffc95b0 	.word	0xfffc95b0
+    fffb67e8:	fffc95c0 	.word	0xfffc95c0
     fffb67ec:	00000000 	.word	0x00000000
-    fffb67f0:	fffc95c8 	.word	0xfffc95c8
+    fffb67f0:	fffc95d8 	.word	0xfffc95d8
     fffb67f4:	00000000 	.word	0x00000000
-    fffb67f8:	fffc95e0 	.word	0xfffc95e0
+    fffb67f8:	fffc95f0 	.word	0xfffc95f0
     fffb67fc:	00000000 	.word	0x00000000
-    fffb6800:	fffc95f8 	.word	0xfffc95f8
+    fffb6800:	fffc9608 	.word	0xfffc9608
     fffb6804:	00000000 	.word	0x00000000
-    fffb6808:	fffc9608 	.word	0xfffc9608
+    fffb6808:	fffc9618 	.word	0xfffc9618
     fffb680c:	00000000 	.word	0x00000000
-    fffb6810:	fffc9628 	.word	0xfffc9628
+    fffb6810:	fffc9638 	.word	0xfffc9638
     fffb6814:	00000000 	.word	0x00000000
-    fffb6818:	fffc9648 	.word	0xfffc9648
+    fffb6818:	fffc9658 	.word	0xfffc9658
     fffb681c:	00000000 	.word	0x00000000
 
 00000000fffb6820 <CHIP_Mux_Uart>:
@@ -12307,7 +12309,7 @@ UINT32 CLK_ConfigureSDClock (UINT32 sdNum)
     fffb82d4:	72a0200b 	movk	w11, #0x100, lsl #16
     fffb82d8:	17fffedd 	b	fffb7e4c <CLK_Configure_CPU_MC_Clock+0x36c>
     fffb82dc:	d503201f 	nop
-    fffb82e0:	fffc9678 	.word	0xfffc9678
+    fffb82e0:	fffc9688 	.word	0xfffc9688
 	...
 
 00000000fffb82f0 <CLK_Verify_and_update_dividers>:
@@ -13790,7 +13792,7 @@ DEFS_STATUS FUSE_Init (void)
     fffb8fec:	a8c17bfd 	ldp	x29, x30, [sp], #16
     fffb8ff0:	d65f03c0 	ret
     fffb8ff4:	d503201f 	nop
-    fffb8ff8:	fffc96c8 	.word	0xfffc96c8
+    fffb8ff8:	fffc96d8 	.word	0xfffc96d8
     fffb8ffc:	00000000 	.word	0x00000000
 
 00000000fffb9000 <CLK_ConfigureClocks>:
@@ -14444,7 +14446,7 @@ DEFS_STATUS FUSE_NibParEccDecode (
     fffb9644:	a8d37bfd 	ldp	x29, x30, [sp], #304
     fffb9648:	d65f03c0 	ret
     fffb964c:	d503201f 	nop
-    fffb9650:	fffcfc98 	.word	0xfffcfc98
+    fffb9650:	fffcfca8 	.word	0xfffcfca8
 	...
 
 00000000fffb9660 <FUSE_WRPR_get>:
@@ -15073,45 +15075,45 @@ static void mc_print_priority_AXI (void)
     fffb9cbc:	f94013f5 	ldr	x21, [sp, #32]
     fffb9cc0:	17fffff4 	b	fffb9c90 <arbel_mc_init+0x310>
     fffb9cc4:	d503201f 	nop
-    fffb9cc8:	fffc96f0 	.word	0xfffc96f0
+    fffb9cc8:	fffc9700 	.word	0xfffc9700
     fffb9ccc:	00000000 	.word	0x00000000
-    fffb9cd0:	fffc9708 	.word	0xfffc9708
+    fffb9cd0:	fffc9718 	.word	0xfffc9718
     fffb9cd4:	00000000 	.word	0x00000000
-    fffb9cd8:	fffc9720 	.word	0xfffc9720
+    fffb9cd8:	fffc9730 	.word	0xfffc9730
     fffb9cdc:	00000000 	.word	0x00000000
     fffb9ce0:	fffd3658 	.word	0xfffd3658
     fffb9ce4:	00000000 	.word	0x00000000
-    fffb9ce8:	fffc9778 	.word	0xfffc9778
+    fffb9ce8:	fffc9788 	.word	0xfffc9788
     fffb9cec:	00000000 	.word	0x00000000
-    fffb9cf0:	fffc9790 	.word	0xfffc9790
+    fffb9cf0:	fffc97a0 	.word	0xfffc97a0
     fffb9cf4:	00000000 	.word	0x00000000
-    fffb9cf8:	fffc97d0 	.word	0xfffc97d0
+    fffb9cf8:	fffc97e0 	.word	0xfffc97e0
     fffb9cfc:	00000000 	.word	0x00000000
-    fffb9d00:	fffc9810 	.word	0xfffc9810
+    fffb9d00:	fffc9820 	.word	0xfffc9820
     fffb9d04:	00000000 	.word	0x00000000
-    fffb9d08:	fffc9850 	.word	0xfffc9850
+    fffb9d08:	fffc9860 	.word	0xfffc9860
     fffb9d0c:	00000000 	.word	0x00000000
-    fffb9d10:	fffc9890 	.word	0xfffc9890
+    fffb9d10:	fffc98a0 	.word	0xfffc98a0
     fffb9d14:	00000000 	.word	0x00000000
-    fffb9d18:	fffc98d0 	.word	0xfffc98d0
+    fffb9d18:	fffc98e0 	.word	0xfffc98e0
     fffb9d1c:	00000000 	.word	0x00000000
-    fffb9d20:	fffc9910 	.word	0xfffc9910
+    fffb9d20:	fffc9920 	.word	0xfffc9920
     fffb9d24:	00000000 	.word	0x00000000
-    fffb9d28:	fffc9950 	.word	0xfffc9950
+    fffb9d28:	fffc9960 	.word	0xfffc9960
     fffb9d2c:	00000000 	.word	0x00000000
-    fffb9d30:	fffc9990 	.word	0xfffc9990
+    fffb9d30:	fffc99a0 	.word	0xfffc99a0
     fffb9d34:	00000000 	.word	0x00000000
-    fffb9d38:	fffc99d0 	.word	0xfffc99d0
+    fffb9d38:	fffc99e0 	.word	0xfffc99e0
     fffb9d3c:	00000000 	.word	0x00000000
-    fffb9d40:	fffc9a10 	.word	0xfffc9a10
+    fffb9d40:	fffc9a20 	.word	0xfffc9a20
     fffb9d44:	00000000 	.word	0x00000000
-    fffb9d48:	fffc9a50 	.word	0xfffc9a50
+    fffb9d48:	fffc9a60 	.word	0xfffc9a60
     fffb9d4c:	00000000 	.word	0x00000000
-    fffb9d50:	fffc9a90 	.word	0xfffc9a90
+    fffb9d50:	fffc9aa0 	.word	0xfffc9aa0
     fffb9d54:	00000000 	.word	0x00000000
-    fffb9d58:	fffc9ad0 	.word	0xfffc9ad0
+    fffb9d58:	fffc9ae0 	.word	0xfffc9ae0
     fffb9d5c:	00000000 	.word	0x00000000
-    fffb9d60:	fffc9b10 	.word	0xfffc9b10
+    fffb9d60:	fffc9b20 	.word	0xfffc9b20
 	...
 
 00000000fffb9d70 <MC_MemStressTestLong>:
@@ -16694,17 +16696,17 @@ DEFS_STATUS Sweep_DQn_Trim_l (DDR_Setup *ddr_setup, int SweepType, BOOLEAN DoCen
     fffbace4:	2a1903e1 	mov	w1, w25
     fffbace8:	94002c7a 	bl	fffc5ed0 <serial_printf>
     fffbacec:	17fffe8a 	b	fffba714 <Sweep_DQn_Trim_l.part.0+0x3c4>
-    fffbacf0:	fffc9b50 	.word	0xfffc9b50
+    fffbacf0:	fffc9b60 	.word	0xfffc9b60
     fffbacf4:	00000000 	.word	0x00000000
-    fffbacf8:	fffc9b60 	.word	0xfffc9b60
+    fffbacf8:	fffc9b70 	.word	0xfffc9b70
     fffbacfc:	00000000 	.word	0x00000000
-    fffbad00:	fffc9b70 	.word	0xfffc9b70
+    fffbad00:	fffc9b80 	.word	0xfffc9b80
     fffbad04:	00000000 	.word	0x00000000
     fffbad08:	fffd3658 	.word	0xfffd3658
     fffbad0c:	00000000 	.word	0x00000000
-    fffbad10:	fffc9b80 	.word	0xfffc9b80
+    fffbad10:	fffc9b90 	.word	0xfffc9b90
     fffbad14:	00000000 	.word	0x00000000
-    fffbad18:	fffc9bc8 	.word	0xfffc9bc8
+    fffbad18:	fffc9bd8 	.word	0xfffc9bd8
     fffbad1c:	00000000 	.word	0x00000000
     fffbad20:	fffd3410 	.word	0xfffd3410
     fffbad24:	00000000 	.word	0x00000000
@@ -16714,41 +16716,41 @@ DEFS_STATUS Sweep_DQn_Trim_l (DDR_Setup *ddr_setup, int SweepType, BOOLEAN DoCen
     fffbad34:	00000000 	.word	0x00000000
     fffbad38:	fffd35cc 	.word	0xfffd35cc
     fffbad3c:	00000000 	.word	0x00000000
-    fffbad40:	fffc9be0 	.word	0xfffc9be0
+    fffbad40:	fffc9bf0 	.word	0xfffc9bf0
     fffbad44:	00000000 	.word	0x00000000
-    fffbad48:	fffc9c18 	.word	0xfffc9c18
+    fffbad48:	fffc9c28 	.word	0xfffc9c28
     fffbad4c:	00000000 	.word	0x00000000
-    fffbad50:	fffc9c50 	.word	0xfffc9c50
+    fffbad50:	fffc9c60 	.word	0xfffc9c60
     fffbad54:	00000000 	.word	0x00000000
-    fffbad58:	fffc9ca0 	.word	0xfffc9ca0
+    fffbad58:	fffc9cb0 	.word	0xfffc9cb0
     fffbad5c:	00000000 	.word	0x00000000
     fffbad60:	fffd3550 	.word	0xfffd3550
     fffbad64:	00000000 	.word	0x00000000
     fffbad68:	fffd33d0 	.word	0xfffd33d0
     fffbad6c:	00000000 	.word	0x00000000
-    fffbad70:	fffc8378 	.word	0xfffc8378
+    fffbad70:	fffc8388 	.word	0xfffc8388
     fffbad74:	00000000 	.word	0x00000000
     fffbad78:	fffd3390 	.word	0xfffd3390
     fffbad7c:	00000000 	.word	0x00000000
-    fffbad80:	fffc9cc0 	.word	0xfffc9cc0
+    fffbad80:	fffc9cd0 	.word	0xfffc9cd0
     fffbad84:	00000000 	.word	0x00000000
-    fffbad88:	fffc9ce8 	.word	0xfffc9ce8
+    fffbad88:	fffc9cf8 	.word	0xfffc9cf8
     fffbad8c:	00000000 	.word	0x00000000
-    fffbad90:	fffc9d58 	.word	0xfffc9d58
+    fffbad90:	fffc9d68 	.word	0xfffc9d68
     fffbad94:	00000000 	.word	0x00000000
-    fffbad98:	fffc9d88 	.word	0xfffc9d88
+    fffbad98:	fffc9d98 	.word	0xfffc9d98
     fffbad9c:	00000000 	.word	0x00000000
-    fffbada0:	fffc9dc8 	.word	0xfffc9dc8
+    fffbada0:	fffc9dd8 	.word	0xfffc9dd8
     fffbada4:	00000000 	.word	0x00000000
-    fffbada8:	fffc9e08 	.word	0xfffc9e08
+    fffbada8:	fffc9e18 	.word	0xfffc9e18
     fffbadac:	00000000 	.word	0x00000000
-    fffbadb0:	fffc9e48 	.word	0xfffc9e48
+    fffbadb0:	fffc9e58 	.word	0xfffc9e58
     fffbadb4:	00000000 	.word	0x00000000
-    fffbadb8:	fffc9e90 	.word	0xfffc9e90
+    fffbadb8:	fffc9ea0 	.word	0xfffc9ea0
     fffbadbc:	00000000 	.word	0x00000000
-    fffbadc0:	fffc9ed8 	.word	0xfffc9ed8
+    fffbadc0:	fffc9ee8 	.word	0xfffc9ee8
     fffbadc4:	00000000 	.word	0x00000000
-    fffbadc8:	fffc9f20 	.word	0xfffc9f20
+    fffbadc8:	fffc9f30 	.word	0xfffc9f30
     fffbadcc:	00000000 	.word	0x00000000
 
 00000000fffbadd0 <Sweep_DQS_Trim_l>:
@@ -17605,17 +17607,17 @@ DEFS_STATUS Sweep_DQn_Trim_l (DDR_Setup *ddr_setup, int SweepType, BOOLEAN DoCen
     fffbb784:	17ffff97 	b	fffbb5e0 <Sweep_DQS_Trim_l+0x810>
     fffbb788:	fffd3658 	.word	0xfffd3658
     fffbb78c:	00000000 	.word	0x00000000
-    fffbb790:	fffc9f70 	.word	0xfffc9f70
+    fffbb790:	fffc9f80 	.word	0xfffc9f80
     fffbb794:	00000000 	.word	0x00000000
-    fffbb798:	fffc9f80 	.word	0xfffc9f80
+    fffbb798:	fffc9f90 	.word	0xfffc9f90
     fffbb79c:	00000000 	.word	0x00000000
-    fffbb7a0:	fffc9f90 	.word	0xfffc9f90
+    fffbb7a0:	fffc9fa0 	.word	0xfffc9fa0
     fffbb7a4:	00000000 	.word	0x00000000
-    fffbb7a8:	fffc9fa0 	.word	0xfffc9fa0
+    fffbb7a8:	fffc9fb0 	.word	0xfffc9fb0
     fffbb7ac:	00000000 	.word	0x00000000
-    fffbb7b0:	fffc9fb8 	.word	0xfffc9fb8
+    fffbb7b0:	fffc9fc8 	.word	0xfffc9fc8
     fffbb7b4:	00000000 	.word	0x00000000
-    fffbb7b8:	fffc9fe8 	.word	0xfffc9fe8
+    fffbb7b8:	fffc9ff8 	.word	0xfffc9ff8
     fffbb7bc:	00000000 	.word	0x00000000
     fffbb7c0:	fffd3410 	.word	0xfffd3410
     fffbb7c4:	00000000 	.word	0x00000000
@@ -17627,37 +17629,37 @@ DEFS_STATUS Sweep_DQn_Trim_l (DDR_Setup *ddr_setup, int SweepType, BOOLEAN DoCen
     fffbb7dc:	00000000 	.word	0x00000000
     fffbb7e0:	fffd3650 	.word	0xfffd3650
     fffbb7e4:	00000000 	.word	0x00000000
-    fffbb7e8:	fffc9be0 	.word	0xfffc9be0
+    fffbb7e8:	fffc9bf0 	.word	0xfffc9bf0
     fffbb7ec:	00000000 	.word	0x00000000
-    fffbb7f0:	fffc9c18 	.word	0xfffc9c18
+    fffbb7f0:	fffc9c28 	.word	0xfffc9c28
     fffbb7f4:	00000000 	.word	0x00000000
-    fffbb7f8:	fffc9c50 	.word	0xfffc9c50
+    fffbb7f8:	fffc9c60 	.word	0xfffc9c60
     fffbb7fc:	00000000 	.word	0x00000000
-    fffbb800:	fffc9ca0 	.word	0xfffc9ca0
+    fffbb800:	fffc9cb0 	.word	0xfffc9cb0
     fffbb804:	00000000 	.word	0x00000000
     fffbb808:	fffd33d0 	.word	0xfffd33d0
     fffbb80c:	00000000 	.word	0x00000000
-    fffbb810:	fffc8378 	.word	0xfffc8378
+    fffbb810:	fffc8388 	.word	0xfffc8388
     fffbb814:	00000000 	.word	0x00000000
     fffbb818:	fffd3390 	.word	0xfffd3390
     fffbb81c:	00000000 	.word	0x00000000
-    fffbb820:	fffca000 	.word	0xfffca000
+    fffbb820:	fffca010 	.word	0xfffca010
     fffbb824:	00000000 	.word	0x00000000
-    fffbb828:	fffca020 	.word	0xfffca020
+    fffbb828:	fffca030 	.word	0xfffca030
     fffbb82c:	00000000 	.word	0x00000000
-    fffbb830:	fffc9d58 	.word	0xfffc9d58
+    fffbb830:	fffc9d68 	.word	0xfffc9d68
     fffbb834:	00000000 	.word	0x00000000
-    fffbb838:	fffca090 	.word	0xfffca090
+    fffbb838:	fffca0a0 	.word	0xfffca0a0
     fffbb83c:	00000000 	.word	0x00000000
-    fffbb840:	fffca0c8 	.word	0xfffca0c8
+    fffbb840:	fffca0d8 	.word	0xfffca0d8
     fffbb844:	00000000 	.word	0x00000000
-    fffbb848:	fffca100 	.word	0xfffca100
+    fffbb848:	fffca110 	.word	0xfffca110
     fffbb84c:	00000000 	.word	0x00000000
-    fffbb850:	fffca138 	.word	0xfffca138
+    fffbb850:	fffca148 	.word	0xfffca148
     fffbb854:	00000000 	.word	0x00000000
-    fffbb858:	fffca170 	.word	0xfffca170
+    fffbb858:	fffca180 	.word	0xfffca180
     fffbb85c:	00000000 	.word	0x00000000
-    fffbb860:	fffca1a8 	.word	0xfffca1a8
+    fffbb860:	fffca1b8 	.word	0xfffca1b8
 	...
 
 00000000fffbb870 <Sweep_adrctrl_ma_l>:
@@ -18135,13 +18137,13 @@ DEFS_STATUS Sweep_adrctrl_ma_l (void)
     fffbbccc:	f9468c00 	ldr	x0, [x0, #3352]
     fffbbcd0:	94002880 	bl	fffc5ed0 <serial_printf>
     fffbbcd4:	17ffffaa 	b	fffbbb7c <Sweep_adrctrl_ma_l+0x30c>
-    fffbbcd8:	fffc8378 	.word	0xfffc8378
+    fffbbcd8:	fffc8388 	.word	0xfffc8388
     fffbbcdc:	00000000 	.word	0x00000000
-    fffbbce0:	fffca1e0 	.word	0xfffca1e0
+    fffbbce0:	fffca1f0 	.word	0xfffca1f0
     fffbbce4:	00000000 	.word	0x00000000
-    fffbbce8:	fffca210 	.word	0xfffca210
+    fffbbce8:	fffca220 	.word	0xfffca220
     fffbbcec:	00000000 	.word	0x00000000
-    fffbbcf0:	fffca240 	.word	0xfffca240
+    fffbbcf0:	fffca250 	.word	0xfffca250
     fffbbcf4:	00000000 	.word	0x00000000
     fffbbcf8:	fffd3654 	.word	0xfffd3654
     fffbbcfc:	00000000 	.word	0x00000000
@@ -18149,19 +18151,19 @@ DEFS_STATUS Sweep_adrctrl_ma_l (void)
     fffbbd04:	00000000 	.word	0x00000000
     fffbbd08:	fffd3658 	.word	0xfffd3658
     fffbbd0c:	00000000 	.word	0x00000000
-    fffbbd10:	fffca270 	.word	0xfffca270
+    fffbbd10:	fffca280 	.word	0xfffca280
     fffbbd14:	00000000 	.word	0x00000000
-    fffbbd18:	fffca2e8 	.word	0xfffca2e8
+    fffbbd18:	fffca2f8 	.word	0xfffca2f8
     fffbbd1c:	00000000 	.word	0x00000000
-    fffbbd20:	fffca340 	.word	0xfffca340
+    fffbbd20:	fffca350 	.word	0xfffca350
     fffbbd24:	00000000 	.word	0x00000000
-    fffbbd28:	fffca360 	.word	0xfffca360
+    fffbbd28:	fffca370 	.word	0xfffca370
     fffbbd2c:	00000000 	.word	0x00000000
-    fffbbd30:	fffca398 	.word	0xfffca398
+    fffbbd30:	fffca3a8 	.word	0xfffca3a8
     fffbbd34:	00000000 	.word	0x00000000
-    fffbbd38:	fffca410 	.word	0xfffca410
+    fffbbd38:	fffca420 	.word	0xfffca420
     fffbbd3c:	00000000 	.word	0x00000000
-    fffbbd40:	fffca438 	.word	0xfffca438
+    fffbbd40:	fffca448 	.word	0xfffca448
 	...
 
 00000000fffbbd50 <Sweep_adrctrl_l>:
@@ -18636,13 +18638,13 @@ DEFS_STATUS Sweep_adrctrl_l (void)
     fffbc1ac:	f9410800 	ldr	x0, [x0, #528]
     fffbc1b0:	94002748 	bl	fffc5ed0 <serial_printf>
     fffbc1b4:	17ffffdd 	b	fffbc128 <Sweep_adrctrl_l+0x3d8>
-    fffbc1b8:	fffc8378 	.word	0xfffc8378
+    fffbc1b8:	fffc8388 	.word	0xfffc8388
     fffbc1bc:	00000000 	.word	0x00000000
-    fffbc1c0:	fffca1e0 	.word	0xfffca1e0
+    fffbc1c0:	fffca1f0 	.word	0xfffca1f0
     fffbc1c4:	00000000 	.word	0x00000000
-    fffbc1c8:	fffca460 	.word	0xfffca460
+    fffbc1c8:	fffca470 	.word	0xfffca470
     fffbc1cc:	00000000 	.word	0x00000000
-    fffbc1d0:	fffca240 	.word	0xfffca240
+    fffbc1d0:	fffca250 	.word	0xfffca250
     fffbc1d4:	00000000 	.word	0x00000000
     fffbc1d8:	fffd3654 	.word	0xfffd3654
     fffbc1dc:	00000000 	.word	0x00000000
@@ -18650,21 +18652,21 @@ DEFS_STATUS Sweep_adrctrl_l (void)
     fffbc1e4:	00000000 	.word	0x00000000
     fffbc1e8:	fffd3658 	.word	0xfffd3658
     fffbc1ec:	00000000 	.word	0x00000000
-    fffbc1f0:	fffca490 	.word	0xfffca490
+    fffbc1f0:	fffca4a0 	.word	0xfffca4a0
     fffbc1f4:	00000000 	.word	0x00000000
-    fffbc1f8:	fffca508 	.word	0xfffca508
+    fffbc1f8:	fffca518 	.word	0xfffca518
     fffbc1fc:	00000000 	.word	0x00000000
-    fffbc200:	fffca560 	.word	0xfffca560
+    fffbc200:	fffca570 	.word	0xfffca570
     fffbc204:	00000000 	.word	0x00000000
-    fffbc208:	fffca360 	.word	0xfffca360
+    fffbc208:	fffca370 	.word	0xfffca370
     fffbc20c:	00000000 	.word	0x00000000
-    fffbc210:	fffca580 	.word	0xfffca580
+    fffbc210:	fffca590 	.word	0xfffca590
     fffbc214:	00000000 	.word	0x00000000
-    fffbc218:	fffca5a8 	.word	0xfffca5a8
+    fffbc218:	fffca5b8 	.word	0xfffca5b8
     fffbc21c:	00000000 	.word	0x00000000
-    fffbc220:	fffca5d0 	.word	0xfffca5d0
+    fffbc220:	fffca5e0 	.word	0xfffca5e0
     fffbc224:	00000000 	.word	0x00000000
-    fffbc228:	fffca410 	.word	0xfffca410
+    fffbc228:	fffca420 	.word	0xfffca420
     fffbc22c:	00000000 	.word	0x00000000
 
 00000000fffbc230 <Sweep_trim2_lane_l>:
@@ -19312,15 +19314,15 @@ DEFS_STATUS Sweep_trim2_lane_l (UINT16 TRIM2_ilane)
                 HAL_PRINT_DBG(KRED " DRAM state is not functional at this point. Restart boot-block. \n" KNRM);
     fffbc840:	140025a4 	b	fffc5ed0 <serial_printf>
     fffbc844:	d503201f 	nop
-    fffbc848:	fffc8378 	.word	0xfffc8378
+    fffbc848:	fffc8388 	.word	0xfffc8388
     fffbc84c:	00000000 	.word	0x00000000
-    fffbc850:	fffca1e0 	.word	0xfffca1e0
+    fffbc850:	fffca1f0 	.word	0xfffca1f0
     fffbc854:	00000000 	.word	0x00000000
-    fffbc858:	fffca648 	.word	0xfffca648
+    fffbc858:	fffca658 	.word	0xfffca658
     fffbc85c:	00000000 	.word	0x00000000
-    fffbc860:	fffca240 	.word	0xfffca240
+    fffbc860:	fffca250 	.word	0xfffca250
     fffbc864:	00000000 	.word	0x00000000
-    fffbc868:	fffca678 	.word	0xfffca678
+    fffbc868:	fffca688 	.word	0xfffca688
     fffbc86c:	00000000 	.word	0x00000000
     fffbc870:	fffd3654 	.word	0xfffd3654
     fffbc874:	00000000 	.word	0x00000000
@@ -19328,15 +19330,15 @@ DEFS_STATUS Sweep_trim2_lane_l (UINT16 TRIM2_ilane)
     fffbc87c:	00000000 	.word	0x00000000
     fffbc880:	fffd3658 	.word	0xfffd3658
     fffbc884:	00000000 	.word	0x00000000
-    fffbc888:	fffca6c0 	.word	0xfffca6c0
+    fffbc888:	fffca6d0 	.word	0xfffca6d0
     fffbc88c:	00000000 	.word	0x00000000
-    fffbc890:	fffca508 	.word	0xfffca508
+    fffbc890:	fffca518 	.word	0xfffca518
     fffbc894:	00000000 	.word	0x00000000
-    fffbc898:	fffca740 	.word	0xfffca740
+    fffbc898:	fffca750 	.word	0xfffca750
     fffbc89c:	00000000 	.word	0x00000000
     fffbc8a0:	fffd3390 	.word	0xfffd3390
     fffbc8a4:	00000000 	.word	0x00000000
-    fffbc8a8:	fffca788 	.word	0xfffca788
+    fffbc8a8:	fffca798 	.word	0xfffca798
     fffbc8ac:	00000000 	.word	0x00000000
     fffbc8b0:	fffd35a4 	.word	0xfffd35a4
     fffbc8b4:	00000000 	.word	0x00000000
@@ -19344,41 +19346,41 @@ DEFS_STATUS Sweep_trim2_lane_l (UINT16 TRIM2_ilane)
     fffbc8bc:	00000000 	.word	0x00000000
     fffbc8c0:	fffd0300 	.word	0xfffd0300
     fffbc8c4:	00000000 	.word	0x00000000
-    fffbc8c8:	fffca7d0 	.word	0xfffca7d0
+    fffbc8c8:	fffca7e0 	.word	0xfffca7e0
     fffbc8cc:	00000000 	.word	0x00000000
-    fffbc8d0:	fffca800 	.word	0xfffca800
+    fffbc8d0:	fffca810 	.word	0xfffca810
     fffbc8d4:	00000000 	.word	0x00000000
-    fffbc8d8:	fffca858 	.word	0xfffca858
+    fffbc8d8:	fffca868 	.word	0xfffca868
     fffbc8dc:	00000000 	.word	0x00000000
-    fffbc8e0:	fffca8a8 	.word	0xfffca8a8
+    fffbc8e0:	fffca8b8 	.word	0xfffca8b8
     fffbc8e4:	00000000 	.word	0x00000000
-    fffbc8e8:	fffca8c8 	.word	0xfffca8c8
+    fffbc8e8:	fffca8d8 	.word	0xfffca8d8
     fffbc8ec:	00000000 	.word	0x00000000
-    fffbc8f0:	fffca8d8 	.word	0xfffca8d8
+    fffbc8f0:	fffca8e8 	.word	0xfffca8e8
     fffbc8f4:	00000000 	.word	0x00000000
-    fffbc8f8:	fffca8e8 	.word	0xfffca8e8
+    fffbc8f8:	fffca8f8 	.word	0xfffca8f8
     fffbc8fc:	00000000 	.word	0x00000000
-    fffbc900:	fffca8f8 	.word	0xfffca8f8
+    fffbc900:	fffca908 	.word	0xfffca908
     fffbc904:	00000000 	.word	0x00000000
-    fffbc908:	fffca908 	.word	0xfffca908
+    fffbc908:	fffca918 	.word	0xfffca918
     fffbc90c:	00000000 	.word	0x00000000
-    fffbc910:	fffca920 	.word	0xfffca920
+    fffbc910:	fffca930 	.word	0xfffca930
     fffbc914:	00000000 	.word	0x00000000
-    fffbc918:	fffca930 	.word	0xfffca930
+    fffbc918:	fffca940 	.word	0xfffca940
     fffbc91c:	00000000 	.word	0x00000000
-    fffbc920:	fffca998 	.word	0xfffca998
+    fffbc920:	fffca9a8 	.word	0xfffca9a8
     fffbc924:	00000000 	.word	0x00000000
-    fffbc928:	fffcaa18 	.word	0xfffcaa18
+    fffbc928:	fffcaa28 	.word	0xfffcaa28
     fffbc92c:	00000000 	.word	0x00000000
-    fffbc930:	fffcaa28 	.word	0xfffcaa28
+    fffbc930:	fffcaa38 	.word	0xfffcaa38
     fffbc934:	00000000 	.word	0x00000000
-    fffbc938:	fffcaa38 	.word	0xfffcaa38
+    fffbc938:	fffcaa48 	.word	0xfffcaa48
     fffbc93c:	00000000 	.word	0x00000000
-    fffbc940:	fffcaa48 	.word	0xfffcaa48
+    fffbc940:	fffcaa58 	.word	0xfffcaa58
     fffbc944:	00000000 	.word	0x00000000
-    fffbc948:	fffcaa58 	.word	0xfffcaa58
+    fffbc948:	fffcaa68 	.word	0xfffcaa68
     fffbc94c:	00000000 	.word	0x00000000
-    fffbc950:	fffcaa68 	.word	0xfffcaa68
+    fffbc950:	fffcaa78 	.word	0xfffcaa78
 	...
 
 00000000fffbc960 <Sweep_VREF_l>:
@@ -20073,29 +20075,29 @@ DEFS_STATUS Sweep_VREF_l (void)
         HAL_PRINT_DBG(KNRM "\n");
     fffbd020:	140023ac 	b	fffc5ed0 <serial_printf>
     fffbd024:	d503201f 	nop
-    fffbd028:	fffc8378 	.word	0xfffc8378
+    fffbd028:	fffc8388 	.word	0xfffc8388
     fffbd02c:	00000000 	.word	0x00000000
-    fffbd030:	fffca1e0 	.word	0xfffca1e0
+    fffbd030:	fffca1f0 	.word	0xfffca1f0
     fffbd034:	00000000 	.word	0x00000000
-    fffbd038:	fffcaae8 	.word	0xfffcaae8
+    fffbd038:	fffcaaf8 	.word	0xfffcaaf8
     fffbd03c:	00000000 	.word	0x00000000
-    fffbd040:	fffca240 	.word	0xfffca240
+    fffbd040:	fffca250 	.word	0xfffca250
     fffbd044:	00000000 	.word	0x00000000
-    fffbd048:	fffcab18 	.word	0xfffcab18
+    fffbd048:	fffcab28 	.word	0xfffcab28
     fffbd04c:	00000000 	.word	0x00000000
-    fffbd050:	fffcab68 	.word	0xfffcab68
+    fffbd050:	fffcab78 	.word	0xfffcab78
     fffbd054:	00000000 	.word	0x00000000
-    fffbd058:	fffcaba0 	.word	0xfffcaba0
+    fffbd058:	fffcabb0 	.word	0xfffcabb0
     fffbd05c:	00000000 	.word	0x00000000
-    fffbd060:	fffcabf0 	.word	0xfffcabf0
+    fffbd060:	fffcac00 	.word	0xfffcac00
     fffbd064:	00000000 	.word	0x00000000
-    fffbd068:	fffcabf8 	.word	0xfffcabf8
+    fffbd068:	fffcac08 	.word	0xfffcac08
     fffbd06c:	00000000 	.word	0x00000000
     fffbd070:	fffd3390 	.word	0xfffd3390
     fffbd074:	00000000 	.word	0x00000000
     fffbd078:	fffd3658 	.word	0xfffd3658
     fffbd07c:	00000000 	.word	0x00000000
-    fffbd080:	fffcac38 	.word	0xfffcac38
+    fffbd080:	fffcac48 	.word	0xfffcac48
     fffbd084:	00000000 	.word	0x00000000
     fffbd088:	fffd35a4 	.word	0xfffd35a4
     fffbd08c:	00000000 	.word	0x00000000
@@ -20103,39 +20105,39 @@ DEFS_STATUS Sweep_VREF_l (void)
     fffbd094:	00000000 	.word	0x00000000
     fffbd098:	fffd0300 	.word	0xfffd0300
     fffbd09c:	00000000 	.word	0x00000000
-    fffbd0a0:	fffcac98 	.word	0xfffcac98
+    fffbd0a0:	fffcaca8 	.word	0xfffcaca8
     fffbd0a4:	00000000 	.word	0x00000000
-    fffbd0a8:	fffcace0 	.word	0xfffcace0
+    fffbd0a8:	fffcacf0 	.word	0xfffcacf0
     fffbd0ac:	00000000 	.word	0x00000000
-    fffbd0b0:	fffcad38 	.word	0xfffcad38
+    fffbd0b0:	fffcad48 	.word	0xfffcad48
     fffbd0b4:	00000000 	.word	0x00000000
-    fffbd0b8:	fffcad88 	.word	0xfffcad88
+    fffbd0b8:	fffcad98 	.word	0xfffcad98
     fffbd0bc:	00000000 	.word	0x00000000
-    fffbd0c0:	fffca8c8 	.word	0xfffca8c8
+    fffbd0c0:	fffca8d8 	.word	0xfffca8d8
     fffbd0c4:	00000000 	.word	0x00000000
-    fffbd0c8:	fffca8d8 	.word	0xfffca8d8
+    fffbd0c8:	fffca8e8 	.word	0xfffca8e8
     fffbd0cc:	00000000 	.word	0x00000000
-    fffbd0d0:	fffca8e8 	.word	0xfffca8e8
+    fffbd0d0:	fffca8f8 	.word	0xfffca8f8
     fffbd0d4:	00000000 	.word	0x00000000
-    fffbd0d8:	fffca8f8 	.word	0xfffca8f8
+    fffbd0d8:	fffca908 	.word	0xfffca908
     fffbd0dc:	00000000 	.word	0x00000000
-    fffbd0e0:	fffcada8 	.word	0xfffcada8
+    fffbd0e0:	fffcadb8 	.word	0xfffcadb8
     fffbd0e4:	00000000 	.word	0x00000000
-    fffbd0e8:	fffca920 	.word	0xfffca920
+    fffbd0e8:	fffca930 	.word	0xfffca930
     fffbd0ec:	00000000 	.word	0x00000000
-    fffbd0f0:	fffcadc0 	.word	0xfffcadc0
+    fffbd0f0:	fffcadd0 	.word	0xfffcadd0
     fffbd0f4:	00000000 	.word	0x00000000
-    fffbd0f8:	fffcae18 	.word	0xfffcae18
+    fffbd0f8:	fffcae28 	.word	0xfffcae28
     fffbd0fc:	00000000 	.word	0x00000000
-    fffbd100:	fffcaea0 	.word	0xfffcaea0
+    fffbd100:	fffcaeb0 	.word	0xfffcaeb0
     fffbd104:	00000000 	.word	0x00000000
-    fffbd108:	fffcaa28 	.word	0xfffcaa28
+    fffbd108:	fffcaa38 	.word	0xfffcaa38
     fffbd10c:	00000000 	.word	0x00000000
-    fffbd110:	fffcaa38 	.word	0xfffcaa38
+    fffbd110:	fffcaa48 	.word	0xfffcaa48
     fffbd114:	00000000 	.word	0x00000000
-    fffbd118:	fffcaa48 	.word	0xfffcaa48
+    fffbd118:	fffcaa58 	.word	0xfffcaa58
     fffbd11c:	00000000 	.word	0x00000000
-    fffbd120:	fffcaa58 	.word	0xfffcaa58
+    fffbd120:	fffcaa68 	.word	0xfffcaa68
 	...
 
 00000000fffbd130 <Sweep_IP_DQS_l>:
@@ -20791,15 +20793,15 @@ DEFS_STATUS Sweep_IP_DQS_l (void)
     fffbd75c:	f9441800 	ldr	x0, [x0, #2096]
     fffbd760:	940021dc 	bl	fffc5ed0 <serial_printf>
     fffbd764:	17ffff7b 	b	fffbd550 <Sweep_IP_DQS_l+0x420>
-    fffbd768:	fffc8378 	.word	0xfffc8378
+    fffbd768:	fffc8388 	.word	0xfffc8388
     fffbd76c:	00000000 	.word	0x00000000
-    fffbd770:	fffca1e0 	.word	0xfffca1e0
+    fffbd770:	fffca1f0 	.word	0xfffca1f0
     fffbd774:	00000000 	.word	0x00000000
-    fffbd778:	fffcaec0 	.word	0xfffcaec0
+    fffbd778:	fffcaed0 	.word	0xfffcaed0
     fffbd77c:	00000000 	.word	0x00000000
-    fffbd780:	fffca240 	.word	0xfffca240
+    fffbd780:	fffca250 	.word	0xfffca250
     fffbd784:	00000000 	.word	0x00000000
-    fffbd788:	fffcaef0 	.word	0xfffcaef0
+    fffbd788:	fffcaf00 	.word	0xfffcaf00
     fffbd78c:	00000000 	.word	0x00000000
     fffbd790:	fffd3654 	.word	0xfffd3654
     fffbd794:	00000000 	.word	0x00000000
@@ -20807,15 +20809,15 @@ DEFS_STATUS Sweep_IP_DQS_l (void)
     fffbd79c:	00000000 	.word	0x00000000
     fffbd7a0:	fffd3658 	.word	0xfffd3658
     fffbd7a4:	00000000 	.word	0x00000000
-    fffbd7a8:	fffcaf38 	.word	0xfffcaf38
+    fffbd7a8:	fffcaf48 	.word	0xfffcaf48
     fffbd7ac:	00000000 	.word	0x00000000
-    fffbd7b0:	fffca508 	.word	0xfffca508
+    fffbd7b0:	fffca518 	.word	0xfffca518
     fffbd7b4:	00000000 	.word	0x00000000
-    fffbd7b8:	fffcafa8 	.word	0xfffcafa8
+    fffbd7b8:	fffcafb8 	.word	0xfffcafb8
     fffbd7bc:	00000000 	.word	0x00000000
     fffbd7c0:	fffd3390 	.word	0xfffd3390
     fffbd7c4:	00000000 	.word	0x00000000
-    fffbd7c8:	fffcafe8 	.word	0xfffcafe8
+    fffbd7c8:	fffcaff8 	.word	0xfffcaff8
     fffbd7cc:	00000000 	.word	0x00000000
     fffbd7d0:	fffd35a4 	.word	0xfffd35a4
     fffbd7d4:	00000000 	.word	0x00000000
@@ -20823,41 +20825,41 @@ DEFS_STATUS Sweep_IP_DQS_l (void)
     fffbd7dc:	00000000 	.word	0x00000000
     fffbd7e0:	fffd0300 	.word	0xfffd0300
     fffbd7e4:	00000000 	.word	0x00000000
-    fffbd7e8:	fffcb030 	.word	0xfffcb030
+    fffbd7e8:	fffcb040 	.word	0xfffcb040
     fffbd7ec:	00000000 	.word	0x00000000
-    fffbd7f0:	fffcb060 	.word	0xfffcb060
+    fffbd7f0:	fffcb070 	.word	0xfffcb070
     fffbd7f4:	00000000 	.word	0x00000000
-    fffbd7f8:	fffcb0b8 	.word	0xfffcb0b8
+    fffbd7f8:	fffcb0c8 	.word	0xfffcb0c8
     fffbd7fc:	00000000 	.word	0x00000000
-    fffbd800:	fffcb110 	.word	0xfffcb110
+    fffbd800:	fffcb120 	.word	0xfffcb120
     fffbd804:	00000000 	.word	0x00000000
-    fffbd808:	fffca8c8 	.word	0xfffca8c8
+    fffbd808:	fffca8d8 	.word	0xfffca8d8
     fffbd80c:	00000000 	.word	0x00000000
-    fffbd810:	fffca8d8 	.word	0xfffca8d8
+    fffbd810:	fffca8e8 	.word	0xfffca8e8
     fffbd814:	00000000 	.word	0x00000000
-    fffbd818:	fffca8e8 	.word	0xfffca8e8
+    fffbd818:	fffca8f8 	.word	0xfffca8f8
     fffbd81c:	00000000 	.word	0x00000000
-    fffbd820:	fffca8f8 	.word	0xfffca8f8
+    fffbd820:	fffca908 	.word	0xfffca908
     fffbd824:	00000000 	.word	0x00000000
-    fffbd828:	fffcb130 	.word	0xfffcb130
+    fffbd828:	fffcb140 	.word	0xfffcb140
     fffbd82c:	00000000 	.word	0x00000000
-    fffbd830:	fffca920 	.word	0xfffca920
+    fffbd830:	fffca930 	.word	0xfffca930
     fffbd834:	00000000 	.word	0x00000000
-    fffbd838:	fffcb150 	.word	0xfffcb150
+    fffbd838:	fffcb160 	.word	0xfffcb160
     fffbd83c:	00000000 	.word	0x00000000
-    fffbd840:	fffca998 	.word	0xfffca998
+    fffbd840:	fffca9a8 	.word	0xfffca9a8
     fffbd844:	00000000 	.word	0x00000000
-    fffbd848:	fffcaa18 	.word	0xfffcaa18
+    fffbd848:	fffcaa28 	.word	0xfffcaa28
     fffbd84c:	00000000 	.word	0x00000000
-    fffbd850:	fffcaa28 	.word	0xfffcaa28
+    fffbd850:	fffcaa38 	.word	0xfffcaa38
     fffbd854:	00000000 	.word	0x00000000
-    fffbd858:	fffcaa38 	.word	0xfffcaa38
+    fffbd858:	fffcaa48 	.word	0xfffcaa48
     fffbd85c:	00000000 	.word	0x00000000
-    fffbd860:	fffcaa48 	.word	0xfffcaa48
+    fffbd860:	fffcaa58 	.word	0xfffcaa58
     fffbd864:	00000000 	.word	0x00000000
-    fffbd868:	fffcaa58 	.word	0xfffcaa58
+    fffbd868:	fffcaa68 	.word	0xfffcaa68
     fffbd86c:	00000000 	.word	0x00000000
-    fffbd870:	fffcb1b8 	.word	0xfffcb1b8
+    fffbd870:	fffcb1c8 	.word	0xfffcb1c8
 	...
 
 00000000fffbd880 <Sweep_OP_DQS_l>:
@@ -21504,15 +21506,15 @@ DEFS_STATUS Sweep_OP_DQS_l (void)
     fffbde9c:	9400200d 	bl	fffc5ed0 <serial_printf>
     fffbdea0:	17ffff7c 	b	fffbdc90 <Sweep_OP_DQS_l+0x410>
     fffbdea4:	d503201f 	nop
-    fffbdea8:	fffc8378 	.word	0xfffc8378
+    fffbdea8:	fffc8388 	.word	0xfffc8388
     fffbdeac:	00000000 	.word	0x00000000
-    fffbdeb0:	fffca1e0 	.word	0xfffca1e0
+    fffbdeb0:	fffca1f0 	.word	0xfffca1f0
     fffbdeb4:	00000000 	.word	0x00000000
-    fffbdeb8:	fffcb230 	.word	0xfffcb230
+    fffbdeb8:	fffcb240 	.word	0xfffcb240
     fffbdebc:	00000000 	.word	0x00000000
-    fffbdec0:	fffca240 	.word	0xfffca240
+    fffbdec0:	fffca250 	.word	0xfffca250
     fffbdec4:	00000000 	.word	0x00000000
-    fffbdec8:	fffcb260 	.word	0xfffcb260
+    fffbdec8:	fffcb270 	.word	0xfffcb270
     fffbdecc:	00000000 	.word	0x00000000
     fffbded0:	fffd3654 	.word	0xfffd3654
     fffbded4:	00000000 	.word	0x00000000
@@ -21520,15 +21522,15 @@ DEFS_STATUS Sweep_OP_DQS_l (void)
     fffbdedc:	00000000 	.word	0x00000000
     fffbdee0:	fffd3658 	.word	0xfffd3658
     fffbdee4:	00000000 	.word	0x00000000
-    fffbdee8:	fffcb2a8 	.word	0xfffcb2a8
+    fffbdee8:	fffcb2b8 	.word	0xfffcb2b8
     fffbdeec:	00000000 	.word	0x00000000
-    fffbdef0:	fffca508 	.word	0xfffca508
+    fffbdef0:	fffca518 	.word	0xfffca518
     fffbdef4:	00000000 	.word	0x00000000
-    fffbdef8:	fffcb318 	.word	0xfffcb318
+    fffbdef8:	fffcb328 	.word	0xfffcb328
     fffbdefc:	00000000 	.word	0x00000000
     fffbdf00:	fffd3390 	.word	0xfffd3390
     fffbdf04:	00000000 	.word	0x00000000
-    fffbdf08:	fffcb358 	.word	0xfffcb358
+    fffbdf08:	fffcb368 	.word	0xfffcb368
     fffbdf0c:	00000000 	.word	0x00000000
     fffbdf10:	fffd35a4 	.word	0xfffd35a4
     fffbdf14:	00000000 	.word	0x00000000
@@ -21536,41 +21538,41 @@ DEFS_STATUS Sweep_OP_DQS_l (void)
     fffbdf1c:	00000000 	.word	0x00000000
     fffbdf20:	fffd0300 	.word	0xfffd0300
     fffbdf24:	00000000 	.word	0x00000000
-    fffbdf28:	fffcb3a0 	.word	0xfffcb3a0
+    fffbdf28:	fffcb3b0 	.word	0xfffcb3b0
     fffbdf2c:	00000000 	.word	0x00000000
-    fffbdf30:	fffcb3d0 	.word	0xfffcb3d0
+    fffbdf30:	fffcb3e0 	.word	0xfffcb3e0
     fffbdf34:	00000000 	.word	0x00000000
-    fffbdf38:	fffcb428 	.word	0xfffcb428
+    fffbdf38:	fffcb438 	.word	0xfffcb438
     fffbdf3c:	00000000 	.word	0x00000000
-    fffbdf40:	fffcb478 	.word	0xfffcb478
+    fffbdf40:	fffcb488 	.word	0xfffcb488
     fffbdf44:	00000000 	.word	0x00000000
-    fffbdf48:	fffca8c8 	.word	0xfffca8c8
+    fffbdf48:	fffca8d8 	.word	0xfffca8d8
     fffbdf4c:	00000000 	.word	0x00000000
-    fffbdf50:	fffca8d8 	.word	0xfffca8d8
+    fffbdf50:	fffca8e8 	.word	0xfffca8e8
     fffbdf54:	00000000 	.word	0x00000000
-    fffbdf58:	fffca8e8 	.word	0xfffca8e8
+    fffbdf58:	fffca8f8 	.word	0xfffca8f8
     fffbdf5c:	00000000 	.word	0x00000000
-    fffbdf60:	fffca8f8 	.word	0xfffca8f8
+    fffbdf60:	fffca908 	.word	0xfffca908
     fffbdf64:	00000000 	.word	0x00000000
-    fffbdf68:	fffcb130 	.word	0xfffcb130
+    fffbdf68:	fffcb140 	.word	0xfffcb140
     fffbdf6c:	00000000 	.word	0x00000000
-    fffbdf70:	fffca920 	.word	0xfffca920
+    fffbdf70:	fffca930 	.word	0xfffca930
     fffbdf74:	00000000 	.word	0x00000000
-    fffbdf78:	fffcb498 	.word	0xfffcb498
+    fffbdf78:	fffcb4a8 	.word	0xfffcb4a8
     fffbdf7c:	00000000 	.word	0x00000000
-    fffbdf80:	fffca998 	.word	0xfffca998
+    fffbdf80:	fffca9a8 	.word	0xfffca9a8
     fffbdf84:	00000000 	.word	0x00000000
-    fffbdf88:	fffcaa18 	.word	0xfffcaa18
+    fffbdf88:	fffcaa28 	.word	0xfffcaa28
     fffbdf8c:	00000000 	.word	0x00000000
-    fffbdf90:	fffcaa28 	.word	0xfffcaa28
+    fffbdf90:	fffcaa38 	.word	0xfffcaa38
     fffbdf94:	00000000 	.word	0x00000000
-    fffbdf98:	fffcaa38 	.word	0xfffcaa38
+    fffbdf98:	fffcaa48 	.word	0xfffcaa48
     fffbdf9c:	00000000 	.word	0x00000000
-    fffbdfa0:	fffcaa48 	.word	0xfffcaa48
+    fffbdfa0:	fffcaa58 	.word	0xfffcaa58
     fffbdfa4:	00000000 	.word	0x00000000
-    fffbdfa8:	fffcaa58 	.word	0xfffcaa58
+    fffbdfa8:	fffcaa68 	.word	0xfffcaa68
     fffbdfac:	00000000 	.word	0x00000000
-    fffbdfb0:	fffcb500 	.word	0xfffcb500
+    fffbdfb0:	fffcb510 	.word	0xfffcb510
 	...
 
 00000000fffbdfc0 <MC_Init_DDR_Setup>:
@@ -21664,7 +21666,7 @@ DEFS_STATUS Sweep_OP_DQS_l (void)
     fffbe098:	b9000a60 	str	w0, [x19, #8]
                 ddr_setup->phy_tCCD_L = 6;
     fffbe09c:	17ffffd8 	b	fffbdffc <MC_Init_DDR_Setup+0x3c>
-    fffbe0a0:	fffcb578 	.word	0xfffcb578
+    fffbe0a0:	fffcb588 	.word	0xfffcb588
 	...
 
 00000000fffbe0b0 <MC_Init_DDR_Setup_re_calc>:
@@ -21908,17 +21910,17 @@ DEFS_STATUS Sweep_OP_DQS_l (void)
     fffbe31c:	17ffffaf 	b	fffbe1d8 <MC_Init_DDR_Setup_re_calc+0x128>
     fffbe320:	fffd3658 	.word	0xfffd3658
     fffbe324:	00000000 	.word	0x00000000
-    fffbe328:	fffcb5b8 	.word	0xfffcb5b8
+    fffbe328:	fffcb5c8 	.word	0xfffcb5c8
     fffbe32c:	00000000 	.word	0x00000000
-    fffbe330:	fffcb5d8 	.word	0xfffcb5d8
+    fffbe330:	fffcb5e8 	.word	0xfffcb5e8
     fffbe334:	00000000 	.word	0x00000000
-    fffbe338:	fffcb5f8 	.word	0xfffcb5f8
+    fffbe338:	fffcb608 	.word	0xfffcb608
     fffbe33c:	00000000 	.word	0x00000000
-    fffbe340:	fffcb618 	.word	0xfffcb618
+    fffbe340:	fffcb628 	.word	0xfffcb628
     fffbe344:	00000000 	.word	0x00000000
-    fffbe348:	fffcb640 	.word	0xfffcb640
+    fffbe348:	fffcb650 	.word	0xfffcb650
     fffbe34c:	00000000 	.word	0x00000000
-    fffbe350:	fffcb660 	.word	0xfffcb660
+    fffbe350:	fffcb670 	.word	0xfffcb670
 	...
 
 00000000fffbe360 <ddr_phy_cfg1>:
@@ -23210,77 +23212,77 @@ DEFS_STATUS ddr_phy_cfg1 (DDR_Setup  *ddr_setup)
     fffbef14:	94001bef 	bl	fffc5ed0 <serial_printf>
     fffbef18:	17ffff72 	b	fffbece0 <ddr_phy_cfg1+0x980>
     fffbef1c:	d503201f 	nop
-    fffbef20:	fffcb678 	.word	0xfffcb678
+    fffbef20:	fffcb688 	.word	0xfffcb688
     fffbef24:	00000000 	.word	0x00000000
     fffbef28:	fffd3658 	.word	0xfffd3658
     fffbef2c:	00000000 	.word	0x00000000
-    fffbef30:	fffcb688 	.word	0xfffcb688
+    fffbef30:	fffcb698 	.word	0xfffcb698
     fffbef34:	00000000 	.word	0x00000000
-    fffbef38:	fffcb6a8 	.word	0xfffcb6a8
+    fffbef38:	fffcb6b8 	.word	0xfffcb6b8
     fffbef3c:	00000000 	.word	0x00000000
-    fffbef40:	fffcb6c0 	.word	0xfffcb6c0
+    fffbef40:	fffcb6d0 	.word	0xfffcb6d0
     fffbef44:	00000000 	.word	0x00000000
-    fffbef48:	fffcb6e0 	.word	0xfffcb6e0
+    fffbef48:	fffcb6f0 	.word	0xfffcb6f0
     fffbef4c:	00000000 	.word	0x00000000
-    fffbef50:	fffcb740 	.word	0xfffcb740
+    fffbef50:	fffcb750 	.word	0xfffcb750
     fffbef54:	00000000 	.word	0x00000000
-    fffbef58:	fffcb7a0 	.word	0xfffcb7a0
+    fffbef58:	fffcb7b0 	.word	0xfffcb7b0
     fffbef5c:	00000000 	.word	0x00000000
-    fffbef60:	fffcb7d8 	.word	0xfffcb7d8
+    fffbef60:	fffcb7e8 	.word	0xfffcb7e8
     fffbef64:	00000000 	.word	0x00000000
-    fffbef68:	fffcb7f0 	.word	0xfffcb7f0
+    fffbef68:	fffcb800 	.word	0xfffcb800
     fffbef6c:	00000000 	.word	0x00000000
-    fffbef70:	fffcb808 	.word	0xfffcb808
+    fffbef70:	fffcb818 	.word	0xfffcb818
     fffbef74:	00000000 	.word	0x00000000
-    fffbef78:	fffcb848 	.word	0xfffcb848
+    fffbef78:	fffcb858 	.word	0xfffcb858
     fffbef7c:	00000000 	.word	0x00000000
-    fffbef80:	fffcb880 	.word	0xfffcb880
+    fffbef80:	fffcb890 	.word	0xfffcb890
     fffbef84:	00000000 	.word	0x00000000
-    fffbef88:	fffcb8b8 	.word	0xfffcb8b8
+    fffbef88:	fffcb8c8 	.word	0xfffcb8c8
     fffbef8c:	00000000 	.word	0x00000000
-    fffbef90:	fffcb8e8 	.word	0xfffcb8e8
+    fffbef90:	fffcb8f8 	.word	0xfffcb8f8
     fffbef94:	00000000 	.word	0x00000000
-    fffbef98:	fffcb928 	.word	0xfffcb928
+    fffbef98:	fffcb938 	.word	0xfffcb938
     fffbef9c:	00000000 	.word	0x00000000
-    fffbefa0:	fffcb960 	.word	0xfffcb960
+    fffbefa0:	fffcb970 	.word	0xfffcb970
     fffbefa4:	00000000 	.word	0x00000000
-    fffbefa8:	fffcb998 	.word	0xfffcb998
+    fffbefa8:	fffcb9a8 	.word	0xfffcb9a8
     fffbefac:	00000000 	.word	0x00000000
-    fffbefb0:	fffcb9c8 	.word	0xfffcb9c8
+    fffbefb0:	fffcb9d8 	.word	0xfffcb9d8
     fffbefb4:	00000000 	.word	0x00000000
-    fffbefb8:	fffcb9d8 	.word	0xfffcb9d8
+    fffbefb8:	fffcb9e8 	.word	0xfffcb9e8
     fffbefbc:	00000000 	.word	0x00000000
-    fffbefc0:	fffcba20 	.word	0xfffcba20
+    fffbefc0:	fffcba30 	.word	0xfffcba30
     fffbefc4:	00000000 	.word	0x00000000
-    fffbefc8:	fffcba30 	.word	0xfffcba30
+    fffbefc8:	fffcba40 	.word	0xfffcba40
     fffbefcc:	00000000 	.word	0x00000000
-    fffbefd0:	fffcba60 	.word	0xfffcba60
+    fffbefd0:	fffcba70 	.word	0xfffcba70
     fffbefd4:	00000000 	.word	0x00000000
-    fffbefd8:	fffcba98 	.word	0xfffcba98
+    fffbefd8:	fffcbaa8 	.word	0xfffcbaa8
     fffbefdc:	00000000 	.word	0x00000000
-    fffbefe0:	fffcbad0 	.word	0xfffcbad0
+    fffbefe0:	fffcbae0 	.word	0xfffcbae0
     fffbefe4:	00000000 	.word	0x00000000
-    fffbefe8:	fffcbb08 	.word	0xfffcbb08
+    fffbefe8:	fffcbb18 	.word	0xfffcbb18
     fffbefec:	00000000 	.word	0x00000000
-    fffbeff0:	fffcbb40 	.word	0xfffcbb40
+    fffbeff0:	fffcbb50 	.word	0xfffcbb50
     fffbeff4:	00000000 	.word	0x00000000
-    fffbeff8:	fffcbb90 	.word	0xfffcbb90
+    fffbeff8:	fffcbba0 	.word	0xfffcbba0
     fffbeffc:	00000000 	.word	0x00000000
-    fffbf000:	fffcbbb8 	.word	0xfffcbbb8
+    fffbf000:	fffcbbc8 	.word	0xfffcbbc8
     fffbf004:	00000000 	.word	0x00000000
-    fffbf008:	fffcbbe0 	.word	0xfffcbbe0
+    fffbf008:	fffcbbf0 	.word	0xfffcbbf0
     fffbf00c:	00000000 	.word	0x00000000
-    fffbf010:	fffcbc08 	.word	0xfffcbc08
+    fffbf010:	fffcbc18 	.word	0xfffcbc18
     fffbf014:	00000000 	.word	0x00000000
-    fffbf018:	fffcbc30 	.word	0xfffcbc30
+    fffbf018:	fffcbc40 	.word	0xfffcbc40
     fffbf01c:	00000000 	.word	0x00000000
-    fffbf020:	fffcbc60 	.word	0xfffcbc60
+    fffbf020:	fffcbc70 	.word	0xfffcbc70
     fffbf024:	00000000 	.word	0x00000000
-    fffbf028:	fffcbc90 	.word	0xfffcbc90
+    fffbf028:	fffcbca0 	.word	0xfffcbca0
     fffbf02c:	00000000 	.word	0x00000000
-    fffbf030:	fffcbca8 	.word	0xfffcbca8
+    fffbf030:	fffcbcb8 	.word	0xfffcbcb8
     fffbf034:	00000000 	.word	0x00000000
-    fffbf038:	fffcbce0 	.word	0xfffcbce0
+    fffbf038:	fffcbcf0 	.word	0xfffcbcf0
     fffbf03c:	00000000 	.word	0x00000000
 
 00000000fffbf040 <setup_vref_training_registers>:
@@ -23375,7 +23377,7 @@ void setup_vref_training_registers (
         BUSY_WAIT_TIMEOUT_MC(READ_REG_FIELD(SCL_START, SCL_START_set_ddr_scl_go_done) != 0, MC_TIMEOUT);
     fffbf0e0:	52800c80 	mov	w0, #0x64                  	// #100
     fffbf0e4:	17ffdfd7 	b	fffb7040 <CLK_Delay_MicroSec>
-    fffbf0e8:	fffcbd40 	.word	0xfffcbd40
+    fffbf0e8:	fffcbd50 	.word	0xfffcbd50
     fffbf0ec:	00000000 	.word	0x00000000
 
 00000000fffbf0f0 <vref_dq_training_ddr4>:
@@ -24832,59 +24834,59 @@ void vref_dq_training_ddr4 (DDR_Setup *ddr_setup)
     fffbfe4c:	94001821 	bl	fffc5ed0 <serial_printf>
     fffbfe50:	17fffe47 	b	fffbf76c <vref_dq_training_ddr4+0x67c>
     fffbfe54:	d503201f 	nop
-    fffbfe58:	fffcbd50 	.word	0xfffcbd50
+    fffbfe58:	fffcbd60 	.word	0xfffcbd60
     fffbfe5c:	00000000 	.word	0x00000000
     fffbfe60:	fffd0200 	.word	0xfffd0200
     fffbfe64:	00000000 	.word	0x00000000
     fffbfe68:	fffd3658 	.word	0xfffd3658
     fffbfe6c:	00000000 	.word	0x00000000
-    fffbfe70:	fffcbd68 	.word	0xfffcbd68
+    fffbfe70:	fffcbd78 	.word	0xfffcbd78
     fffbfe74:	00000000 	.word	0x00000000
-    fffbfe78:	fffcbd98 	.word	0xfffcbd98
+    fffbfe78:	fffcbda8 	.word	0xfffcbda8
     fffbfe7c:	00000000 	.word	0x00000000
-    fffbfe80:	fffc8378 	.word	0xfffc8378
+    fffbfe80:	fffc8388 	.word	0xfffc8388
     fffbfe84:	00000000 	.word	0x00000000
-    fffbfe88:	fffcbd40 	.word	0xfffcbd40
+    fffbfe88:	fffcbd50 	.word	0xfffcbd50
     fffbfe8c:	00000000 	.word	0x00000000
-    fffbfe90:	fffcbde8 	.word	0xfffcbde8
+    fffbfe90:	fffcbdf8 	.word	0xfffcbdf8
     fffbfe94:	00000000 	.word	0x00000000
-    fffbfe98:	fffcbdf0 	.word	0xfffcbdf0
+    fffbfe98:	fffcbe00 	.word	0xfffcbe00
     fffbfe9c:	00000000 	.word	0x00000000
-    fffbfea0:	fffcbe18 	.word	0xfffcbe18
+    fffbfea0:	fffcbe28 	.word	0xfffcbe28
     fffbfea4:	00000000 	.word	0x00000000
-    fffbfea8:	fffcbe60 	.word	0xfffcbe60
+    fffbfea8:	fffcbe70 	.word	0xfffcbe70
     fffbfeac:	00000000 	.word	0x00000000
-    fffbfeb0:	fffcbea8 	.word	0xfffcbea8
+    fffbfeb0:	fffcbeb8 	.word	0xfffcbeb8
     fffbfeb4:	00000000 	.word	0x00000000
-    fffbfeb8:	fffcbed8 	.word	0xfffcbed8
+    fffbfeb8:	fffcbee8 	.word	0xfffcbee8
     fffbfebc:	00000000 	.word	0x00000000
-    fffbfec0:	fffcbf20 	.word	0xfffcbf20
+    fffbfec0:	fffcbf30 	.word	0xfffcbf30
     fffbfec4:	00000000 	.word	0x00000000
-    fffbfec8:	fffcbf58 	.word	0xfffcbf58
+    fffbfec8:	fffcbf68 	.word	0xfffcbf68
     fffbfecc:	00000000 	.word	0x00000000
-    fffbfed0:	fffcbf90 	.word	0xfffcbf90
+    fffbfed0:	fffcbfa0 	.word	0xfffcbfa0
     fffbfed4:	00000000 	.word	0x00000000
-    fffbfed8:	fffcbfc8 	.word	0xfffcbfc8
+    fffbfed8:	fffcbfd8 	.word	0xfffcbfd8
     fffbfedc:	00000000 	.word	0x00000000
-    fffbfee0:	fffcc030 	.word	0xfffcc030
+    fffbfee0:	fffcc040 	.word	0xfffcc040
     fffbfee4:	00000000 	.word	0x00000000
-    fffbfee8:	fffcc088 	.word	0xfffcc088
+    fffbfee8:	fffcc098 	.word	0xfffcc098
     fffbfeec:	00000000 	.word	0x00000000
-    fffbfef0:	fffcc0c0 	.word	0xfffcc0c0
+    fffbfef0:	fffcc0d0 	.word	0xfffcc0d0
     fffbfef4:	00000000 	.word	0x00000000
-    fffbfef8:	fffcc120 	.word	0xfffcc120
+    fffbfef8:	fffcc130 	.word	0xfffcc130
     fffbfefc:	00000000 	.word	0x00000000
-    fffbff00:	fffcc128 	.word	0xfffcc128
+    fffbff00:	fffcc138 	.word	0xfffcc138
     fffbff04:	00000000 	.word	0x00000000
-    fffbff08:	fffcc150 	.word	0xfffcc150
+    fffbff08:	fffcc160 	.word	0xfffcc160
     fffbff0c:	00000000 	.word	0x00000000
-    fffbff10:	fffcc1a0 	.word	0xfffcc1a0
+    fffbff10:	fffcc1b0 	.word	0xfffcc1b0
     fffbff14:	00000000 	.word	0x00000000
-    fffbff18:	fffcc1e8 	.word	0xfffcc1e8
+    fffbff18:	fffcc1f8 	.word	0xfffcc1f8
     fffbff1c:	00000000 	.word	0x00000000
-    fffbff20:	fffcc230 	.word	0xfffcc230
+    fffbff20:	fffcc240 	.word	0xfffcc240
     fffbff24:	00000000 	.word	0x00000000
-    fffbff28:	fffcc268 	.word	0xfffcc268
+    fffbff28:	fffcc278 	.word	0xfffcc278
     fffbff2c:	00000000 	.word	0x00000000
 
 00000000fffbff30 <run_bit_leveling>:
@@ -25210,27 +25212,27 @@ void run_bit_leveling (void)
     fffc0234:	d503201f 	nop
     fffc0238:	fffd3658 	.word	0xfffd3658
     fffc023c:	00000000 	.word	0x00000000
-    fffc0240:	fffcc298 	.word	0xfffcc298
+    fffc0240:	fffcc2a8 	.word	0xfffcc2a8
     fffc0244:	00000000 	.word	0x00000000
-    fffc0248:	fffcc2d0 	.word	0xfffcc2d0
+    fffc0248:	fffcc2e0 	.word	0xfffcc2e0
     fffc024c:	00000000 	.word	0x00000000
-    fffc0250:	fffcc308 	.word	0xfffcc308
+    fffc0250:	fffcc318 	.word	0xfffcc318
     fffc0254:	00000000 	.word	0x00000000
-    fffc0258:	fffcc340 	.word	0xfffcc340
+    fffc0258:	fffcc350 	.word	0xfffcc350
     fffc025c:	00000000 	.word	0x00000000
-    fffc0260:	fffcbd40 	.word	0xfffcbd40
+    fffc0260:	fffcbd50 	.word	0xfffcbd50
     fffc0264:	00000000 	.word	0x00000000
-    fffc0268:	fffcc368 	.word	0xfffcc368
+    fffc0268:	fffcc378 	.word	0xfffcc378
     fffc026c:	00000000 	.word	0x00000000
-    fffc0270:	fffcc3c0 	.word	0xfffcc3c0
+    fffc0270:	fffcc3d0 	.word	0xfffcc3d0
     fffc0274:	00000000 	.word	0x00000000
-    fffc0278:	fffcc420 	.word	0xfffcc420
+    fffc0278:	fffcc430 	.word	0xfffcc430
     fffc027c:	00000000 	.word	0x00000000
-    fffc0280:	fffcc460 	.word	0xfffcc460
+    fffc0280:	fffcc470 	.word	0xfffcc470
     fffc0284:	00000000 	.word	0x00000000
-    fffc0288:	fffcc498 	.word	0xfffcc498
+    fffc0288:	fffcc4a8 	.word	0xfffcc4a8
     fffc028c:	00000000 	.word	0x00000000
-    fffc0290:	fffcc4d8 	.word	0xfffcc4d8
+    fffc0290:	fffcc4e8 	.word	0xfffcc4e8
 	...
 
 00000000fffc02a0 <MC_ClearInterrupts>:
@@ -25549,57 +25551,57 @@ void run_bit_leveling (void)
     fffc069c:	1400160d 	b	fffc5ed0 <serial_printf>
     fffc06a0:	fffd3658 	.word	0xfffd3658
     fffc06a4:	00000000 	.word	0x00000000
-    fffc06a8:	fffcc570 	.word	0xfffcc570
+    fffc06a8:	fffcc580 	.word	0xfffcc580
     fffc06ac:	00000000 	.word	0x00000000
-    fffc06b0:	fffcc590 	.word	0xfffcc590
+    fffc06b0:	fffcc5a0 	.word	0xfffcc5a0
     fffc06b4:	00000000 	.word	0x00000000
-    fffc06b8:	fffcc5a0 	.word	0xfffcc5a0
+    fffc06b8:	fffcc5b0 	.word	0xfffcc5b0
     fffc06bc:	00000000 	.word	0x00000000
-    fffc06c0:	fffcc5b0 	.word	0xfffcc5b0
+    fffc06c0:	fffcc5c0 	.word	0xfffcc5c0
     fffc06c4:	00000000 	.word	0x00000000
-    fffc06c8:	fffcc5c0 	.word	0xfffcc5c0
+    fffc06c8:	fffcc5d0 	.word	0xfffcc5d0
     fffc06cc:	00000000 	.word	0x00000000
-    fffc06d0:	fffcc5d0 	.word	0xfffcc5d0
+    fffc06d0:	fffcc5e0 	.word	0xfffcc5e0
     fffc06d4:	00000000 	.word	0x00000000
-    fffc06d8:	fffcc5e0 	.word	0xfffcc5e0
+    fffc06d8:	fffcc5f0 	.word	0xfffcc5f0
     fffc06dc:	00000000 	.word	0x00000000
-    fffc06e0:	fffcc5f0 	.word	0xfffcc5f0
+    fffc06e0:	fffcc600 	.word	0xfffcc600
     fffc06e4:	00000000 	.word	0x00000000
-    fffc06e8:	fffcc600 	.word	0xfffcc600
+    fffc06e8:	fffcc610 	.word	0xfffcc610
     fffc06ec:	00000000 	.word	0x00000000
-    fffc06f0:	fffcc610 	.word	0xfffcc610
+    fffc06f0:	fffcc620 	.word	0xfffcc620
     fffc06f4:	00000000 	.word	0x00000000
-    fffc06f8:	fffcc620 	.word	0xfffcc620
+    fffc06f8:	fffcc630 	.word	0xfffcc630
     fffc06fc:	00000000 	.word	0x00000000
-    fffc0700:	fffcc630 	.word	0xfffcc630
+    fffc0700:	fffcc640 	.word	0xfffcc640
     fffc0704:	00000000 	.word	0x00000000
-    fffc0708:	fffcc640 	.word	0xfffcc640
+    fffc0708:	fffcc650 	.word	0xfffcc650
     fffc070c:	00000000 	.word	0x00000000
-    fffc0710:	fffcc650 	.word	0xfffcc650
+    fffc0710:	fffcc660 	.word	0xfffcc660
     fffc0714:	00000000 	.word	0x00000000
-    fffc0718:	fffcc660 	.word	0xfffcc660
+    fffc0718:	fffcc670 	.word	0xfffcc670
     fffc071c:	00000000 	.word	0x00000000
-    fffc0720:	fffcc670 	.word	0xfffcc670
+    fffc0720:	fffcc680 	.word	0xfffcc680
     fffc0724:	00000000 	.word	0x00000000
-    fffc0728:	fffcc680 	.word	0xfffcc680
+    fffc0728:	fffcc690 	.word	0xfffcc690
     fffc072c:	00000000 	.word	0x00000000
-    fffc0730:	fffcc690 	.word	0xfffcc690
+    fffc0730:	fffcc6a0 	.word	0xfffcc6a0
     fffc0734:	00000000 	.word	0x00000000
-    fffc0738:	fffcc6a0 	.word	0xfffcc6a0
+    fffc0738:	fffcc6b0 	.word	0xfffcc6b0
     fffc073c:	00000000 	.word	0x00000000
-    fffc0740:	fffcc6c0 	.word	0xfffcc6c0
+    fffc0740:	fffcc6d0 	.word	0xfffcc6d0
     fffc0744:	00000000 	.word	0x00000000
-    fffc0748:	fffcc6e0 	.word	0xfffcc6e0
+    fffc0748:	fffcc6f0 	.word	0xfffcc6f0
     fffc074c:	00000000 	.word	0x00000000
-    fffc0750:	fffcc6f0 	.word	0xfffcc6f0
+    fffc0750:	fffcc700 	.word	0xfffcc700
     fffc0754:	00000000 	.word	0x00000000
-    fffc0758:	fffcc700 	.word	0xfffcc700
+    fffc0758:	fffcc710 	.word	0xfffcc710
     fffc075c:	00000000 	.word	0x00000000
-    fffc0760:	fffcc710 	.word	0xfffcc710
+    fffc0760:	fffcc720 	.word	0xfffcc720
     fffc0764:	00000000 	.word	0x00000000
-    fffc0768:	fffcc720 	.word	0xfffcc720
+    fffc0768:	fffcc730 	.word	0xfffcc730
     fffc076c:	00000000 	.word	0x00000000
-    fffc0770:	fffcc730 	.word	0xfffcc730
+    fffc0770:	fffcc740 	.word	0xfffcc740
 	...
 
 00000000fffc0780 <MC_write_mr_regs_single>:
@@ -25651,7 +25653,7 @@ void run_bit_leveling (void)
     fffc07fc:	d503201f 	nop
     fffc0800:	fffd3658 	.word	0xfffd3658
     fffc0804:	00000000 	.word	0x00000000
-    fffc0808:	fffcc740 	.word	0xfffcc740
+    fffc0808:	fffcc750 	.word	0xfffcc750
     fffc080c:	00000000 	.word	0x00000000
 
 00000000fffc0810 <Sweep_DRAM_l>:
@@ -26511,33 +26513,33 @@ void run_bit_leveling (void)
                 HAL_PRINT_DBG(KCYN "\n\n *** DM%u write side eye mask (X: DM delay; Y: DRAM VREF) **** \n\n" KNRM, ilane);
     fffc1190:	b940026b 	ldr	w11, [x19]
     fffc1194:	17ffff01 	b	fffc0d98 <Sweep_DRAM_l+0x588>
-    fffc1198:	fffc8378 	.word	0xfffc8378
+    fffc1198:	fffc8388 	.word	0xfffc8388
     fffc119c:	00000000 	.word	0x00000000
-    fffc11a0:	fffca1e0 	.word	0xfffca1e0
+    fffc11a0:	fffca1f0 	.word	0xfffca1f0
     fffc11a4:	00000000 	.word	0x00000000
-    fffc11a8:	fffcc760 	.word	0xfffcc760
+    fffc11a8:	fffcc770 	.word	0xfffcc770
     fffc11ac:	00000000 	.word	0x00000000
-    fffc11b0:	fffca240 	.word	0xfffca240
+    fffc11b0:	fffca250 	.word	0xfffca250
     fffc11b4:	00000000 	.word	0x00000000
-    fffc11b8:	fffcc790 	.word	0xfffcc790
+    fffc11b8:	fffcc7a0 	.word	0xfffcc7a0
     fffc11bc:	00000000 	.word	0x00000000
-    fffc11c0:	fffcc7b8 	.word	0xfffcc7b8
+    fffc11c0:	fffcc7c8 	.word	0xfffcc7c8
     fffc11c4:	00000000 	.word	0x00000000
-    fffc11c8:	fffcc800 	.word	0xfffcc800
+    fffc11c8:	fffcc810 	.word	0xfffcc810
     fffc11cc:	00000000 	.word	0x00000000
-    fffc11d0:	fffcc848 	.word	0xfffcc848
+    fffc11d0:	fffcc858 	.word	0xfffcc858
     fffc11d4:	00000000 	.word	0x00000000
-    fffc11d8:	fffcc8b0 	.word	0xfffcc8b0
+    fffc11d8:	fffcc8c0 	.word	0xfffcc8c0
     fffc11dc:	00000000 	.word	0x00000000
-    fffc11e0:	fffcabf0 	.word	0xfffcabf0
+    fffc11e0:	fffcac00 	.word	0xfffcac00
     fffc11e4:	00000000 	.word	0x00000000
     fffc11e8:	fffd3658 	.word	0xfffd3658
     fffc11ec:	00000000 	.word	0x00000000
-    fffc11f0:	fffcc8f8 	.word	0xfffcc8f8
+    fffc11f0:	fffcc908 	.word	0xfffcc908
     fffc11f4:	00000000 	.word	0x00000000
-    fffc11f8:	fffcc928 	.word	0xfffcc928
+    fffc11f8:	fffcc938 	.word	0xfffcc938
     fffc11fc:	00000000 	.word	0x00000000
-    fffc1200:	fffcc978 	.word	0xfffcc978
+    fffc1200:	fffcc988 	.word	0xfffcc988
     fffc1204:	00000000 	.word	0x00000000
     fffc1208:	fffd3390 	.word	0xfffd3390
     fffc120c:	00000000 	.word	0x00000000
@@ -26545,51 +26547,51 @@ void run_bit_leveling (void)
     fffc1214:	00000000 	.word	0x00000000
     fffc1218:	fffd0550 	.word	0xfffd0550
     fffc121c:	00000000 	.word	0x00000000
-    fffc1220:	fffcc9b8 	.word	0xfffcc9b8
+    fffc1220:	fffcc9c8 	.word	0xfffcc9c8
     fffc1224:	00000000 	.word	0x00000000
     fffc1228:	fffd1c70 	.word	0xfffd1c70
     fffc122c:	00000000 	.word	0x00000000
     fffc1230:	fffd0300 	.word	0xfffd0300
     fffc1234:	00000000 	.word	0x00000000
-    fffc1238:	fffcca48 	.word	0xfffcca48
+    fffc1238:	fffcca58 	.word	0xfffcca58
     fffc123c:	00000000 	.word	0x00000000
-    fffc1240:	fffcca88 	.word	0xfffcca88
+    fffc1240:	fffcca98 	.word	0xfffcca98
     fffc1244:	00000000 	.word	0x00000000
-    fffc1248:	fffccaf0 	.word	0xfffccaf0
+    fffc1248:	fffccb00 	.word	0xfffccb00
     fffc124c:	00000000 	.word	0x00000000
-    fffc1250:	fffccb40 	.word	0xfffccb40
+    fffc1250:	fffccb50 	.word	0xfffccb50
     fffc1254:	00000000 	.word	0x00000000
-    fffc1258:	fffca8c8 	.word	0xfffca8c8
+    fffc1258:	fffca8d8 	.word	0xfffca8d8
     fffc125c:	00000000 	.word	0x00000000
-    fffc1260:	fffca8d8 	.word	0xfffca8d8
+    fffc1260:	fffca8e8 	.word	0xfffca8e8
     fffc1264:	00000000 	.word	0x00000000
-    fffc1268:	fffca8e8 	.word	0xfffca8e8
+    fffc1268:	fffca8f8 	.word	0xfffca8f8
     fffc126c:	00000000 	.word	0x00000000
-    fffc1270:	fffca8f8 	.word	0xfffca8f8
+    fffc1270:	fffca908 	.word	0xfffca908
     fffc1274:	00000000 	.word	0x00000000
-    fffc1278:	fffcada8 	.word	0xfffcada8
+    fffc1278:	fffcadb8 	.word	0xfffcadb8
     fffc127c:	00000000 	.word	0x00000000
-    fffc1280:	fffca920 	.word	0xfffca920
+    fffc1280:	fffca930 	.word	0xfffca930
     fffc1284:	00000000 	.word	0x00000000
-    fffc1288:	fffccb60 	.word	0xfffccb60
+    fffc1288:	fffccb70 	.word	0xfffccb70
     fffc128c:	00000000 	.word	0x00000000
-    fffc1290:	fffccbc0 	.word	0xfffccbc0
+    fffc1290:	fffccbd0 	.word	0xfffccbd0
     fffc1294:	00000000 	.word	0x00000000
-    fffc1298:	fffccc48 	.word	0xfffccc48
+    fffc1298:	fffccc58 	.word	0xfffccc58
     fffc129c:	00000000 	.word	0x00000000
-    fffc12a0:	fffcaa28 	.word	0xfffcaa28
+    fffc12a0:	fffcaa38 	.word	0xfffcaa38
     fffc12a4:	00000000 	.word	0x00000000
-    fffc12a8:	fffcaa38 	.word	0xfffcaa38
+    fffc12a8:	fffcaa48 	.word	0xfffcaa48
     fffc12ac:	00000000 	.word	0x00000000
-    fffc12b0:	fffcaa48 	.word	0xfffcaa48
+    fffc12b0:	fffcaa58 	.word	0xfffcaa58
     fffc12b4:	00000000 	.word	0x00000000
-    fffc12b8:	fffcaa58 	.word	0xfffcaa58
+    fffc12b8:	fffcaa68 	.word	0xfffcaa68
     fffc12bc:	00000000 	.word	0x00000000
-    fffc12c0:	fffccc68 	.word	0xfffccc68
+    fffc12c0:	fffccc78 	.word	0xfffccc78
     fffc12c4:	00000000 	.word	0x00000000
-    fffc12c8:	fffcccc0 	.word	0xfffcccc0
+    fffc12c8:	fffcccd0 	.word	0xfffcccd0
     fffc12cc:	00000000 	.word	0x00000000
-    fffc12d0:	fffca508 	.word	0xfffca508
+    fffc12d0:	fffca518 	.word	0xfffca518
 	...
 
 00000000fffc12e0 <run_write_leveling>:
@@ -27173,57 +27175,57 @@ void run_bit_leveling (void)
     fffc18f4:	d65f03c0 	ret
     fffc18f8:	fffd3658 	.word	0xfffd3658
     fffc18fc:	00000000 	.word	0x00000000
-    fffc1900:	fffcccf8 	.word	0xfffcccf8
+    fffc1900:	fffccd08 	.word	0xfffccd08
     fffc1904:	00000000 	.word	0x00000000
-    fffc1908:	fffccd28 	.word	0xfffccd28
+    fffc1908:	fffccd38 	.word	0xfffccd38
     fffc190c:	00000000 	.word	0x00000000
-    fffc1910:	fffccd58 	.word	0xfffccd58
+    fffc1910:	fffccd68 	.word	0xfffccd68
     fffc1914:	00000000 	.word	0x00000000
-    fffc1918:	fffcbd40 	.word	0xfffcbd40
+    fffc1918:	fffcbd50 	.word	0xfffcbd50
     fffc191c:	00000000 	.word	0x00000000
-    fffc1920:	fffccd88 	.word	0xfffccd88
+    fffc1920:	fffccd98 	.word	0xfffccd98
     fffc1924:	00000000 	.word	0x00000000
-    fffc1928:	fffcbd18 	.word	0xfffcbd18
+    fffc1928:	fffcbd28 	.word	0xfffcbd28
     fffc192c:	00000000 	.word	0x00000000
-    fffc1930:	fffccdb8 	.word	0xfffccdb8
+    fffc1930:	fffccdc8 	.word	0xfffccdc8
     fffc1934:	00000000 	.word	0x00000000
-    fffc1938:	fffccdf8 	.word	0xfffccdf8
+    fffc1938:	fffcce08 	.word	0xfffcce08
     fffc193c:	00000000 	.word	0x00000000
-    fffc1940:	fffc8378 	.word	0xfffc8378
+    fffc1940:	fffc8388 	.word	0xfffc8388
     fffc1944:	00000000 	.word	0x00000000
-    fffc1948:	fffcce48 	.word	0xfffcce48
+    fffc1948:	fffcce58 	.word	0xfffcce58
     fffc194c:	00000000 	.word	0x00000000
-    fffc1950:	fffcce78 	.word	0xfffcce78
+    fffc1950:	fffcce88 	.word	0xfffcce88
     fffc1954:	00000000 	.word	0x00000000
-    fffc1958:	fffcceb0 	.word	0xfffcceb0
+    fffc1958:	fffccec0 	.word	0xfffccec0
     fffc195c:	00000000 	.word	0x00000000
-    fffc1960:	fffccef8 	.word	0xfffccef8
+    fffc1960:	fffccf08 	.word	0xfffccf08
     fffc1964:	00000000 	.word	0x00000000
-    fffc1968:	fffccf00 	.word	0xfffccf00
+    fffc1968:	fffccf10 	.word	0xfffccf10
     fffc196c:	00000000 	.word	0x00000000
-    fffc1970:	fffccf08 	.word	0xfffccf08
+    fffc1970:	fffccf18 	.word	0xfffccf18
     fffc1974:	00000000 	.word	0x00000000
-    fffc1978:	fffccf28 	.word	0xfffccf28
+    fffc1978:	fffccf38 	.word	0xfffccf38
     fffc197c:	00000000 	.word	0x00000000
-    fffc1980:	fffccf48 	.word	0xfffccf48
+    fffc1980:	fffccf58 	.word	0xfffccf58
     fffc1984:	00000000 	.word	0x00000000
-    fffc1988:	fffccf58 	.word	0xfffccf58
+    fffc1988:	fffccf68 	.word	0xfffccf68
     fffc198c:	00000000 	.word	0x00000000
-    fffc1990:	fffccfa0 	.word	0xfffccfa0
+    fffc1990:	fffccfb0 	.word	0xfffccfb0
     fffc1994:	00000000 	.word	0x00000000
-    fffc1998:	fffccfd0 	.word	0xfffccfd0
+    fffc1998:	fffccfe0 	.word	0xfffccfe0
     fffc199c:	00000000 	.word	0x00000000
-    fffc19a0:	fffcd008 	.word	0xfffcd008
+    fffc19a0:	fffcd018 	.word	0xfffcd018
     fffc19a4:	00000000 	.word	0x00000000
-    fffc19a8:	fffcd058 	.word	0xfffcd058
+    fffc19a8:	fffcd068 	.word	0xfffcd068
     fffc19ac:	00000000 	.word	0x00000000
-    fffc19b0:	fffcd078 	.word	0xfffcd078
+    fffc19b0:	fffcd088 	.word	0xfffcd088
     fffc19b4:	00000000 	.word	0x00000000
-    fffc19b8:	fffcd0d0 	.word	0xfffcd0d0
+    fffc19b8:	fffcd0e0 	.word	0xfffcd0e0
     fffc19bc:	00000000 	.word	0x00000000
-    fffc19c0:	fffcfc90 	.word	0xfffcfc90
+    fffc19c0:	fffcfca0 	.word	0xfffcfca0
     fffc19c4:	00000000 	.word	0x00000000
-    fffc19c8:	fffcd120 	.word	0xfffcd120
+    fffc19c8:	fffcd130 	.word	0xfffcd130
     fffc19cc:	00000000 	.word	0x00000000
 
 00000000fffc19d0 <ddr_phy_cfg2>:
@@ -27496,31 +27498,31 @@ DEFS_STATUS ddr_phy_cfg2 (DDR_Setup *ddr_setup)
     fffc1cac:	94001089 	bl	fffc5ed0 <serial_printf>
     fffc1cb0:	17ffff88 	b	fffc1ad0 <ddr_phy_cfg2+0x100>
     fffc1cb4:	d503201f 	nop
-    fffc1cb8:	fffcbd40 	.word	0xfffcbd40
+    fffc1cb8:	fffcbd50 	.word	0xfffcbd50
     fffc1cbc:	00000000 	.word	0x00000000
-    fffc1cc0:	fffcd140 	.word	0xfffcd140
+    fffc1cc0:	fffcd150 	.word	0xfffcd150
     fffc1cc4:	00000000 	.word	0x00000000
     fffc1cc8:	fffd3658 	.word	0xfffd3658
     fffc1ccc:	00000000 	.word	0x00000000
-    fffc1cd0:	fffcd150 	.word	0xfffcd150
+    fffc1cd0:	fffcd160 	.word	0xfffcd160
     fffc1cd4:	00000000 	.word	0x00000000
-    fffc1cd8:	fffcd190 	.word	0xfffcd190
+    fffc1cd8:	fffcd1a0 	.word	0xfffcd1a0
     fffc1cdc:	00000000 	.word	0x00000000
-    fffc1ce0:	fffcd1d0 	.word	0xfffcd1d0
+    fffc1ce0:	fffcd1e0 	.word	0xfffcd1e0
     fffc1ce4:	00000000 	.word	0x00000000
-    fffc1ce8:	fffcd210 	.word	0xfffcd210
+    fffc1ce8:	fffcd220 	.word	0xfffcd220
     fffc1cec:	00000000 	.word	0x00000000
-    fffc1cf0:	fffcd228 	.word	0xfffcd228
+    fffc1cf0:	fffcd238 	.word	0xfffcd238
     fffc1cf4:	00000000 	.word	0x00000000
-    fffc1cf8:	fffcd250 	.word	0xfffcd250
+    fffc1cf8:	fffcd260 	.word	0xfffcd260
     fffc1cfc:	00000000 	.word	0x00000000
-    fffc1d00:	fffcd278 	.word	0xfffcd278
+    fffc1d00:	fffcd288 	.word	0xfffcd288
     fffc1d04:	00000000 	.word	0x00000000
-    fffc1d08:	fffcd2b0 	.word	0xfffcd2b0
+    fffc1d08:	fffcd2c0 	.word	0xfffcd2c0
     fffc1d0c:	00000000 	.word	0x00000000
-    fffc1d10:	fffcd2c0 	.word	0xfffcd2c0
+    fffc1d10:	fffcd2d0 	.word	0xfffcd2d0
     fffc1d14:	00000000 	.word	0x00000000
-    fffc1d18:	fffcd2d8 	.word	0xfffcd2d8
+    fffc1d18:	fffcd2e8 	.word	0xfffcd2e8
     fffc1d1c:	00000000 	.word	0x00000000
 
 00000000fffc1d20 <MC_BIST_Init_DRAM_mem.constprop.0>:
@@ -27938,19 +27940,19 @@ static void MC_BIST_Init_DRAM_mem(UINT32 start_address, UINT64 size, UINT32 data
     fffc2194:	a9425bf5 	ldp	x21, x22, [sp, #32]
     fffc2198:	52840013 	mov	w19, #0x2000                	// #8192
     fffc219c:	17ffff7b 	b	fffc1f88 <MC_BIST_Init_DRAM_mem.constprop.0+0x268>
-    fffc21a0:	fffcd300 	.word	0xfffcd300
+    fffc21a0:	fffcd310 	.word	0xfffcd310
     fffc21a4:	00000000 	.word	0x00000000
-    fffc21a8:	fffcd320 	.word	0xfffcd320
+    fffc21a8:	fffcd330 	.word	0xfffcd330
     fffc21ac:	00000000 	.word	0x00000000
-    fffc21b0:	fffcd328 	.word	0xfffcd328
+    fffc21b0:	fffcd338 	.word	0xfffcd338
     fffc21b4:	00000000 	.word	0x00000000
-    fffc21b8:	fffc8378 	.word	0xfffc8378
+    fffc21b8:	fffc8388 	.word	0xfffc8388
     fffc21bc:	00000000 	.word	0x00000000
     fffc21c0:	fffd3658 	.word	0xfffd3658
     fffc21c4:	00000000 	.word	0x00000000
-    fffc21c8:	fffcd368 	.word	0xfffcd368
+    fffc21c8:	fffcd378 	.word	0xfffcd378
     fffc21cc:	00000000 	.word	0x00000000
-    fffc21d0:	fffcd390 	.word	0xfffcd390
+    fffc21d0:	fffcd3a0 	.word	0xfffcd3a0
 	...
 
 00000000fffc21e0 <MC_CheckWrapAround>:
@@ -28388,19 +28390,19 @@ static void MC_BIST_Init_DRAM_mem(UINT32 start_address, UINT64 size, UINT32 data
     fffc273c:	d503201f 	nop
     fffc2740:	fffd3658 	.word	0xfffd3658
     fffc2744:	00000000 	.word	0x00000000
-    fffc2748:	fffcd3b8 	.word	0xfffcd3b8
+    fffc2748:	fffcd3c8 	.word	0xfffcd3c8
     fffc274c:	00000000 	.word	0x00000000
-    fffc2750:	fffcd430 	.word	0xfffcd430
+    fffc2750:	fffcd440 	.word	0xfffcd440
     fffc2754:	00000000 	.word	0x00000000
-    fffc2758:	fffcd460 	.word	0xfffcd460
+    fffc2758:	fffcd470 	.word	0xfffcd470
     fffc275c:	00000000 	.word	0x00000000
-    fffc2760:	fffcd488 	.word	0xfffcd488
+    fffc2760:	fffcd498 	.word	0xfffcd498
     fffc2764:	00000000 	.word	0x00000000
-    fffc2768:	fffcd4d0 	.word	0xfffcd4d0
+    fffc2768:	fffcd4e0 	.word	0xfffcd4e0
     fffc276c:	00000000 	.word	0x00000000
-    fffc2770:	fffcd528 	.word	0xfffcd528
+    fffc2770:	fffcd538 	.word	0xfffcd538
     fffc2774:	00000000 	.word	0x00000000
-    fffc2778:	fffcd578 	.word	0xfffcd578
+    fffc2778:	fffcd588 	.word	0xfffcd588
     fffc277c:	00000000 	.word	0x00000000
 
 00000000fffc2780 <MC_CheckDramSize>:
@@ -28626,15 +28628,15 @@ static void MC_BIST_Init_DRAM_mem(UINT32 start_address, UINT64 size, UINT32 data
     fffc29f4:	17ffff91 	b	fffc2838 <MC_CheckDramSize+0xb8>
     fffc29f8:	fffd3658 	.word	0xfffd3658
     fffc29fc:	00000000 	.word	0x00000000
-    fffc2a00:	fffcd5b0 	.word	0xfffcd5b0
+    fffc2a00:	fffcd5c0 	.word	0xfffcd5c0
     fffc2a04:	00000000 	.word	0x00000000
-    fffc2a08:	fffcd5d0 	.word	0xfffcd5d0
+    fffc2a08:	fffcd5e0 	.word	0xfffcd5e0
     fffc2a0c:	00000000 	.word	0x00000000
-    fffc2a10:	fffcd628 	.word	0xfffcd628
+    fffc2a10:	fffcd638 	.word	0xfffcd638
     fffc2a14:	00000000 	.word	0x00000000
-    fffc2a18:	fffcd680 	.word	0xfffcd680
+    fffc2a18:	fffcd690 	.word	0xfffcd690
     fffc2a1c:	00000000 	.word	0x00000000
-    fffc2a20:	fffcd6c0 	.word	0xfffcd6c0
+    fffc2a20:	fffcd6d0 	.word	0xfffcd6d0
 	...
 
 00000000fffc2a30 <MC_manual_issue_DRAM_ZQ>:
@@ -28791,15 +28793,15 @@ static void MC_BIST_Init_DRAM_mem(UINT32 start_address, UINT64 size, UINT32 data
     fffc2c0c:	d503201f 	nop
     fffc2c10:	fffd3658 	.word	0xfffd3658
     fffc2c14:	00000000 	.word	0x00000000
-    fffc2c18:	fffcd6e0 	.word	0xfffcd6e0
+    fffc2c18:	fffcd6f0 	.word	0xfffcd6f0
     fffc2c1c:	00000000 	.word	0x00000000
-    fffc2c20:	fffcbd40 	.word	0xfffcbd40
+    fffc2c20:	fffcbd50 	.word	0xfffcbd50
     fffc2c24:	00000000 	.word	0x00000000
-    fffc2c28:	fffcd710 	.word	0xfffcd710
+    fffc2c28:	fffcd720 	.word	0xfffcd720
     fffc2c2c:	00000000 	.word	0x00000000
-    fffc2c30:	fffcd740 	.word	0xfffcd740
+    fffc2c30:	fffcd750 	.word	0xfffcd750
     fffc2c34:	00000000 	.word	0x00000000
-    fffc2c38:	fffcd778 	.word	0xfffcd778
+    fffc2c38:	fffcd788 	.word	0xfffcd788
     fffc2c3c:	00000000 	.word	0x00000000
 
 00000000fffc2c40 <MC_UpdateDramSize>:
@@ -28918,17 +28920,17 @@ static void MC_BIST_Init_DRAM_mem(UINT32 start_address, UINT64 size, UINT32 data
     fffc2d7c:	f946cc00 	ldr	x0, [x0, #3480]
     fffc2d80:	14000c54 	b	fffc5ed0 <serial_printf>
     fffc2d84:	d503201f 	nop
-    fffc2d88:	fffcd7b0 	.word	0xfffcd7b0
+    fffc2d88:	fffcd7c0 	.word	0xfffcd7c0
     fffc2d8c:	00000000 	.word	0x00000000
-    fffc2d90:	fffcd7b8 	.word	0xfffcd7b8
+    fffc2d90:	fffcd7c8 	.word	0xfffcd7c8
     fffc2d94:	00000000 	.word	0x00000000
-    fffc2d98:	fffcd7c8 	.word	0xfffcd7c8
+    fffc2d98:	fffcd7d8 	.word	0xfffcd7d8
     fffc2d9c:	00000000 	.word	0x00000000
-    fffc2da0:	fffcd818 	.word	0xfffcd818
+    fffc2da0:	fffcd828 	.word	0xfffcd828
     fffc2da4:	00000000 	.word	0x00000000
     fffc2da8:	fffd3658 	.word	0xfffd3658
     fffc2dac:	00000000 	.word	0x00000000
-    fffc2db0:	fffcd890 	.word	0xfffcd890
+    fffc2db0:	fffcd8a0 	.word	0xfffcd8a0
 	...
 
 00000000fffc2dc0 <MC_PrintRegs>:
@@ -29971,123 +29973,123 @@ static void MC_BIST_Init_DRAM_mem(UINT32 start_address, UINT64 size, UINT32 data
     fffc3984:	17fffdb5 	b	fffc3058 <MC_PrintRegs+0x298>
     fffc3988:	fffd3658 	.word	0xfffd3658
     fffc398c:	00000000 	.word	0x00000000
-    fffc3990:	fffcd8c8 	.word	0xfffcd8c8
+    fffc3990:	fffcd8d8 	.word	0xfffcd8d8
     fffc3994:	00000000 	.word	0x00000000
-    fffc3998:	fffcd8d8 	.word	0xfffcd8d8
+    fffc3998:	fffcd8e8 	.word	0xfffcd8e8
     fffc399c:	00000000 	.word	0x00000000
-    fffc39a0:	fffcd8f0 	.word	0xfffcd8f0
+    fffc39a0:	fffcd900 	.word	0xfffcd900
     fffc39a4:	00000000 	.word	0x00000000
-    fffc39a8:	fffcfc90 	.word	0xfffcfc90
+    fffc39a8:	fffcfca0 	.word	0xfffcfca0
     fffc39ac:	00000000 	.word	0x00000000
-    fffc39b0:	fffcd900 	.word	0xfffcd900
+    fffc39b0:	fffcd910 	.word	0xfffcd910
     fffc39b4:	00000000 	.word	0x00000000
-    fffc39b8:	fffcd930 	.word	0xfffcd930
+    fffc39b8:	fffcd940 	.word	0xfffcd940
     fffc39bc:	00000000 	.word	0x00000000
-    fffc39c0:	fffcd940 	.word	0xfffcd940
+    fffc39c0:	fffcd950 	.word	0xfffcd950
     fffc39c4:	00000000 	.word	0x00000000
-    fffc39c8:	fffcd950 	.word	0xfffcd950
+    fffc39c8:	fffcd960 	.word	0xfffcd960
     fffc39cc:	00000000 	.word	0x00000000
-    fffc39d0:	fffcd978 	.word	0xfffcd978
+    fffc39d0:	fffcd988 	.word	0xfffcd988
     fffc39d4:	00000000 	.word	0x00000000
-    fffc39d8:	fffcd9a0 	.word	0xfffcd9a0
+    fffc39d8:	fffcd9b0 	.word	0xfffcd9b0
     fffc39dc:	00000000 	.word	0x00000000
-    fffc39e0:	fffcd9e8 	.word	0xfffcd9e8
+    fffc39e0:	fffcd9f8 	.word	0xfffcd9f8
     fffc39e4:	00000000 	.word	0x00000000
-    fffc39e8:	fffcda28 	.word	0xfffcda28
+    fffc39e8:	fffcda38 	.word	0xfffcda38
     fffc39ec:	00000000 	.word	0x00000000
-    fffc39f0:	fffcda60 	.word	0xfffcda60
+    fffc39f0:	fffcda70 	.word	0xfffcda70
     fffc39f4:	00000000 	.word	0x00000000
-    fffc39f8:	fffcda70 	.word	0xfffcda70
+    fffc39f8:	fffcda80 	.word	0xfffcda80
     fffc39fc:	00000000 	.word	0x00000000
-    fffc3a00:	fffcda90 	.word	0xfffcda90
+    fffc3a00:	fffcdaa0 	.word	0xfffcdaa0
     fffc3a04:	00000000 	.word	0x00000000
-    fffc3a08:	fffcdae0 	.word	0xfffcdae0
+    fffc3a08:	fffcdaf0 	.word	0xfffcdaf0
     fffc3a0c:	00000000 	.word	0x00000000
-    fffc3a10:	fffcdb38 	.word	0xfffcdb38
+    fffc3a10:	fffcdb48 	.word	0xfffcdb48
     fffc3a14:	00000000 	.word	0x00000000
-    fffc3a18:	fffcdb50 	.word	0xfffcdb50
+    fffc3a18:	fffcdb60 	.word	0xfffcdb60
     fffc3a1c:	00000000 	.word	0x00000000
-    fffc3a20:	fffcdb68 	.word	0xfffcdb68
+    fffc3a20:	fffcdb78 	.word	0xfffcdb78
     fffc3a24:	00000000 	.word	0x00000000
-    fffc3a28:	fffcdb88 	.word	0xfffcdb88
+    fffc3a28:	fffcdb98 	.word	0xfffcdb98
     fffc3a2c:	00000000 	.word	0x00000000
-    fffc3a30:	fffcdba8 	.word	0xfffcdba8
+    fffc3a30:	fffcdbb8 	.word	0xfffcdbb8
     fffc3a34:	00000000 	.word	0x00000000
-    fffc3a38:	fffcdbc0 	.word	0xfffcdbc0
+    fffc3a38:	fffcdbd0 	.word	0xfffcdbd0
     fffc3a3c:	00000000 	.word	0x00000000
-    fffc3a40:	fffcdbf8 	.word	0xfffcdbf8
+    fffc3a40:	fffcdc08 	.word	0xfffcdc08
     fffc3a44:	00000000 	.word	0x00000000
-    fffc3a48:	fffcdc38 	.word	0xfffcdc38
+    fffc3a48:	fffcdc48 	.word	0xfffcdc48
     fffc3a4c:	00000000 	.word	0x00000000
-    fffc3a50:	fffcdc58 	.word	0xfffcdc58
+    fffc3a50:	fffcdc68 	.word	0xfffcdc68
     fffc3a54:	00000000 	.word	0x00000000
-    fffc3a58:	fffcdc80 	.word	0xfffcdc80
+    fffc3a58:	fffcdc90 	.word	0xfffcdc90
     fffc3a5c:	00000000 	.word	0x00000000
-    fffc3a60:	fffcdcb0 	.word	0xfffcdcb0
+    fffc3a60:	fffcdcc0 	.word	0xfffcdcc0
     fffc3a64:	00000000 	.word	0x00000000
-    fffc3a68:	fffcdcd8 	.word	0xfffcdcd8
+    fffc3a68:	fffcdce8 	.word	0xfffcdce8
     fffc3a6c:	00000000 	.word	0x00000000
-    fffc3a70:	fffcdcf8 	.word	0xfffcdcf8
+    fffc3a70:	fffcdd08 	.word	0xfffcdd08
     fffc3a74:	00000000 	.word	0x00000000
-    fffc3a78:	fffcdd18 	.word	0xfffcdd18
+    fffc3a78:	fffcdd28 	.word	0xfffcdd28
     fffc3a7c:	00000000 	.word	0x00000000
-    fffc3a80:	fffcdd40 	.word	0xfffcdd40
+    fffc3a80:	fffcdd50 	.word	0xfffcdd50
     fffc3a84:	00000000 	.word	0x00000000
-    fffc3a88:	fffcdd68 	.word	0xfffcdd68
+    fffc3a88:	fffcdd78 	.word	0xfffcdd78
     fffc3a8c:	00000000 	.word	0x00000000
-    fffc3a90:	fffcdd90 	.word	0xfffcdd90
+    fffc3a90:	fffcdda0 	.word	0xfffcdda0
     fffc3a94:	00000000 	.word	0x00000000
-    fffc3a98:	fffcddb8 	.word	0xfffcddb8
+    fffc3a98:	fffcddc8 	.word	0xfffcddc8
     fffc3a9c:	00000000 	.word	0x00000000
-    fffc3aa0:	fffcddd0 	.word	0xfffcddd0
+    fffc3aa0:	fffcdde0 	.word	0xfffcdde0
     fffc3aa4:	00000000 	.word	0x00000000
-    fffc3aa8:	fffcddd8 	.word	0xfffcddd8
+    fffc3aa8:	fffcdde8 	.word	0xfffcdde8
     fffc3aac:	00000000 	.word	0x00000000
-    fffc3ab0:	fffcdde0 	.word	0xfffcdde0
+    fffc3ab0:	fffcddf0 	.word	0xfffcddf0
     fffc3ab4:	00000000 	.word	0x00000000
-    fffc3ab8:	fffcdde8 	.word	0xfffcdde8
+    fffc3ab8:	fffcddf8 	.word	0xfffcddf8
     fffc3abc:	00000000 	.word	0x00000000
-    fffc3ac0:	fffcddf0 	.word	0xfffcddf0
+    fffc3ac0:	fffcde00 	.word	0xfffcde00
     fffc3ac4:	00000000 	.word	0x00000000
-    fffc3ac8:	fffcde18 	.word	0xfffcde18
+    fffc3ac8:	fffcde28 	.word	0xfffcde28
     fffc3acc:	00000000 	.word	0x00000000
-    fffc3ad0:	fffcde38 	.word	0xfffcde38
+    fffc3ad0:	fffcde48 	.word	0xfffcde48
     fffc3ad4:	00000000 	.word	0x00000000
-    fffc3ad8:	fffcde58 	.word	0xfffcde58
+    fffc3ad8:	fffcde68 	.word	0xfffcde68
     fffc3adc:	00000000 	.word	0x00000000
-    fffc3ae0:	fffcde68 	.word	0xfffcde68
+    fffc3ae0:	fffcde78 	.word	0xfffcde78
     fffc3ae4:	00000000 	.word	0x00000000
-    fffc3ae8:	fffcde78 	.word	0xfffcde78
+    fffc3ae8:	fffcde88 	.word	0xfffcde88
     fffc3aec:	00000000 	.word	0x00000000
-    fffc3af0:	fffcde88 	.word	0xfffcde88
+    fffc3af0:	fffcde98 	.word	0xfffcde98
     fffc3af4:	00000000 	.word	0x00000000
-    fffc3af8:	fffcdea8 	.word	0xfffcdea8
+    fffc3af8:	fffcdeb8 	.word	0xfffcdeb8
     fffc3afc:	00000000 	.word	0x00000000
-    fffc3b00:	fffcdec8 	.word	0xfffcdec8
+    fffc3b00:	fffcded8 	.word	0xfffcded8
     fffc3b04:	00000000 	.word	0x00000000
-    fffc3b08:	fffcdee8 	.word	0xfffcdee8
+    fffc3b08:	fffcdef8 	.word	0xfffcdef8
     fffc3b0c:	00000000 	.word	0x00000000
-    fffc3b10:	fffcdf08 	.word	0xfffcdf08
+    fffc3b10:	fffcdf18 	.word	0xfffcdf18
     fffc3b14:	00000000 	.word	0x00000000
-    fffc3b18:	fffcdf28 	.word	0xfffcdf28
+    fffc3b18:	fffcdf38 	.word	0xfffcdf38
     fffc3b1c:	00000000 	.word	0x00000000
-    fffc3b20:	fffcdf38 	.word	0xfffcdf38
+    fffc3b20:	fffcdf48 	.word	0xfffcdf48
     fffc3b24:	00000000 	.word	0x00000000
-    fffc3b28:	fffcdf70 	.word	0xfffcdf70
+    fffc3b28:	fffcdf80 	.word	0xfffcdf80
     fffc3b2c:	00000000 	.word	0x00000000
-    fffc3b30:	fffcdf60 	.word	0xfffcdf60
+    fffc3b30:	fffcdf70 	.word	0xfffcdf70
     fffc3b34:	00000000 	.word	0x00000000
-    fffc3b38:	fffcdf80 	.word	0xfffcdf80
+    fffc3b38:	fffcdf90 	.word	0xfffcdf90
     fffc3b3c:	00000000 	.word	0x00000000
-    fffc3b40:	fffcdf90 	.word	0xfffcdf90
+    fffc3b40:	fffcdfa0 	.word	0xfffcdfa0
     fffc3b44:	00000000 	.word	0x00000000
-    fffc3b48:	fffcdfa0 	.word	0xfffcdfa0
+    fffc3b48:	fffcdfb0 	.word	0xfffcdfb0
     fffc3b4c:	00000000 	.word	0x00000000
-    fffc3b50:	fffcdfb0 	.word	0xfffcdfb0
+    fffc3b50:	fffcdfc0 	.word	0xfffcdfc0
     fffc3b54:	00000000 	.word	0x00000000
-    fffc3b58:	fffcdfc0 	.word	0xfffcdfc0
+    fffc3b58:	fffcdfd0 	.word	0xfffcdfd0
     fffc3b5c:	00000000 	.word	0x00000000
-    fffc3b60:	fffcdfe0 	.word	0xfffcdfe0
+    fffc3b60:	fffcdff0 	.word	0xfffcdff0
 	...
 
 00000000fffc3b70 <MC_ConfigureDDR>:
@@ -31464,129 +31466,129 @@ DEFS_STATUS TMC_StopWatchDog (TMC_MODULE_T wd)
     fffc4a90:	94000510 	bl	fffc5ed0 <serial_printf>
         if (status_out_sweep != DEFS_STATUS_OK)
     fffc4a94:	17fffe37 	b	fffc4370 <MC_ConfigureDDR+0x800>
-    fffc4a98:	fffcdff0 	.word	0xfffcdff0
+    fffc4a98:	fffce000 	.word	0xfffce000
     fffc4a9c:	00000000 	.word	0x00000000
-    fffc4aa0:	fffcdff8 	.word	0xfffcdff8
+    fffc4aa0:	fffce008 	.word	0xfffce008
     fffc4aa4:	00000000 	.word	0x00000000
-    fffc4aa8:	fffce000 	.word	0xfffce000
+    fffc4aa8:	fffce010 	.word	0xfffce010
     fffc4aac:	00000000 	.word	0x00000000
-    fffc4ab0:	fffce008 	.word	0xfffce008
+    fffc4ab0:	fffce018 	.word	0xfffce018
     fffc4ab4:	00000000 	.word	0x00000000
     fffc4ab8:	fffd3658 	.word	0xfffd3658
     fffc4abc:	00000000 	.word	0x00000000
-    fffc4ac0:	fffce010 	.word	0xfffce010
+    fffc4ac0:	fffce020 	.word	0xfffce020
     fffc4ac4:	00000000 	.word	0x00000000
-    fffc4ac8:	fffce030 	.word	0xfffce030
+    fffc4ac8:	fffce040 	.word	0xfffce040
     fffc4acc:	00000000 	.word	0x00000000
-    fffc4ad0:	fffce050 	.word	0xfffce050
+    fffc4ad0:	fffce060 	.word	0xfffce060
     fffc4ad4:	00000000 	.word	0x00000000
-    fffc4ad8:	fffce068 	.word	0xfffce068
+    fffc4ad8:	fffce078 	.word	0xfffce078
     fffc4adc:	00000000 	.word	0x00000000
-    fffc4ae0:	fffce080 	.word	0xfffce080
+    fffc4ae0:	fffce090 	.word	0xfffce090
     fffc4ae4:	00000000 	.word	0x00000000
-    fffc4ae8:	fffce098 	.word	0xfffce098
+    fffc4ae8:	fffce0a8 	.word	0xfffce0a8
     fffc4aec:	00000000 	.word	0x00000000
-    fffc4af0:	fffcfc90 	.word	0xfffcfc90
+    fffc4af0:	fffcfca0 	.word	0xfffcfca0
     fffc4af4:	00000000 	.word	0x00000000
-    fffc4af8:	fffc9668 	.word	0xfffc9668
+    fffc4af8:	fffc9678 	.word	0xfffc9678
     fffc4afc:	00000000 	.word	0x00000000
-    fffc4b00:	fffce0c8 	.word	0xfffce0c8
+    fffc4b00:	fffce0d8 	.word	0xfffce0d8
     fffc4b04:	00000000 	.word	0x00000000
-    fffc4b08:	fffce0f0 	.word	0xfffce0f0
+    fffc4b08:	fffce100 	.word	0xfffce100
     fffc4b0c:	00000000 	.word	0x00000000
-    fffc4b10:	fffce118 	.word	0xfffce118
+    fffc4b10:	fffce128 	.word	0xfffce128
     fffc4b14:	00000000 	.word	0x00000000
-    fffc4b18:	fffce148 	.word	0xfffce148
+    fffc4b18:	fffce158 	.word	0xfffce158
     fffc4b1c:	00000000 	.word	0x00000000
-    fffc4b20:	fffce168 	.word	0xfffce168
+    fffc4b20:	fffce178 	.word	0xfffce178
     fffc4b24:	00000000 	.word	0x00000000
-    fffc4b28:	fffce1b0 	.word	0xfffce1b0
+    fffc4b28:	fffce1c0 	.word	0xfffce1c0
     fffc4b2c:	00000000 	.word	0x00000000
-    fffc4b30:	fffce1d8 	.word	0xfffce1d8
+    fffc4b30:	fffce1e8 	.word	0xfffce1e8
     fffc4b34:	00000000 	.word	0x00000000
-    fffc4b38:	fffce200 	.word	0xfffce200
+    fffc4b38:	fffce210 	.word	0xfffce210
     fffc4b3c:	00000000 	.word	0x00000000
-    fffc4b40:	fffce238 	.word	0xfffce238
+    fffc4b40:	fffce248 	.word	0xfffce248
     fffc4b44:	00000000 	.word	0x00000000
-    fffc4b48:	fffcba30 	.word	0xfffcba30
+    fffc4b48:	fffcba40 	.word	0xfffcba40
     fffc4b4c:	00000000 	.word	0x00000000
-    fffc4b50:	fffcba60 	.word	0xfffcba60
+    fffc4b50:	fffcba70 	.word	0xfffcba70
     fffc4b54:	00000000 	.word	0x00000000
-    fffc4b58:	fffce250 	.word	0xfffce250
+    fffc4b58:	fffce260 	.word	0xfffce260
     fffc4b5c:	00000000 	.word	0x00000000
-    fffc4b60:	fffce280 	.word	0xfffce280
+    fffc4b60:	fffce290 	.word	0xfffce290
     fffc4b64:	00000000 	.word	0x00000000
-    fffc4b68:	fffc9f60 	.word	0xfffc9f60
+    fffc4b68:	fffc9f70 	.word	0xfffc9f70
     fffc4b6c:	00000000 	.word	0x00000000
-    fffc4b70:	fffce2a0 	.word	0xfffce2a0
+    fffc4b70:	fffce2b0 	.word	0xfffce2b0
     fffc4b74:	00000000 	.word	0x00000000
-    fffc4b78:	fffce2d0 	.word	0xfffce2d0
+    fffc4b78:	fffce2e0 	.word	0xfffce2e0
     fffc4b7c:	00000000 	.word	0x00000000
-    fffc4b80:	fffce2f0 	.word	0xfffce2f0
+    fffc4b80:	fffce300 	.word	0xfffce300
     fffc4b84:	00000000 	.word	0x00000000
-    fffc4b88:	fffce310 	.word	0xfffce310
+    fffc4b88:	fffce320 	.word	0xfffce320
     fffc4b8c:	00000000 	.word	0x00000000
-    fffc4b90:	fffce330 	.word	0xfffce330
+    fffc4b90:	fffce340 	.word	0xfffce340
     fffc4b94:	00000000 	.word	0x00000000
-    fffc4b98:	fffccd58 	.word	0xfffccd58
+    fffc4b98:	fffccd68 	.word	0xfffccd68
     fffc4b9c:	00000000 	.word	0x00000000
-    fffc4ba0:	fffce350 	.word	0xfffce350
+    fffc4ba0:	fffce360 	.word	0xfffce360
     fffc4ba4:	00000000 	.word	0x00000000
-    fffc4ba8:	fffce380 	.word	0xfffce380
+    fffc4ba8:	fffce390 	.word	0xfffce390
     fffc4bac:	00000000 	.word	0x00000000
-    fffc4bb0:	fffce3c8 	.word	0xfffce3c8
+    fffc4bb0:	fffce3d8 	.word	0xfffce3d8
     fffc4bb4:	00000000 	.word	0x00000000
-    fffc4bb8:	fffce438 	.word	0xfffce438
+    fffc4bb8:	fffce448 	.word	0xfffce448
     fffc4bbc:	00000000 	.word	0x00000000
-    fffc4bc0:	fffce4a8 	.word	0xfffce4a8
+    fffc4bc0:	fffce4b8 	.word	0xfffce4b8
     fffc4bc4:	00000000 	.word	0x00000000
-    fffc4bc8:	fffc8378 	.word	0xfffc8378
+    fffc4bc8:	fffc8388 	.word	0xfffc8388
     fffc4bcc:	00000000 	.word	0x00000000
-    fffc4bd0:	fffca1e0 	.word	0xfffca1e0
+    fffc4bd0:	fffca1f0 	.word	0xfffca1f0
     fffc4bd4:	00000000 	.word	0x00000000
-    fffc4bd8:	fffce4f8 	.word	0xfffce4f8
+    fffc4bd8:	fffce508 	.word	0xfffce508
     fffc4bdc:	00000000 	.word	0x00000000
-    fffc4be0:	fffca240 	.word	0xfffca240
+    fffc4be0:	fffca250 	.word	0xfffca250
     fffc4be4:	00000000 	.word	0x00000000
-    fffc4be8:	fffce528 	.word	0xfffce528
+    fffc4be8:	fffce538 	.word	0xfffce538
     fffc4bec:	00000000 	.word	0x00000000
-    fffc4bf0:	fffce550 	.word	0xfffce550
+    fffc4bf0:	fffce560 	.word	0xfffce560
     fffc4bf4:	00000000 	.word	0x00000000
-    fffc4bf8:	fffce580 	.word	0xfffce580
+    fffc4bf8:	fffce590 	.word	0xfffce590
     fffc4bfc:	00000000 	.word	0x00000000
-    fffc4c00:	fffce598 	.word	0xfffce598
+    fffc4c00:	fffce5a8 	.word	0xfffce5a8
     fffc4c04:	00000000 	.word	0x00000000
-    fffc4c08:	fffce5a8 	.word	0xfffce5a8
+    fffc4c08:	fffce5b8 	.word	0xfffce5b8
     fffc4c0c:	00000000 	.word	0x00000000
-    fffc4c10:	fffce5d0 	.word	0xfffce5d0
+    fffc4c10:	fffce5e0 	.word	0xfffce5e0
     fffc4c14:	00000000 	.word	0x00000000
-    fffc4c18:	fffce5d8 	.word	0xfffce5d8
+    fffc4c18:	fffce5e8 	.word	0xfffce5e8
     fffc4c1c:	00000000 	.word	0x00000000
-    fffc4c20:	fffce5e8 	.word	0xfffce5e8
+    fffc4c20:	fffce5f8 	.word	0xfffce5f8
     fffc4c24:	00000000 	.word	0x00000000
-    fffc4c28:	fffce610 	.word	0xfffce610
+    fffc4c28:	fffce620 	.word	0xfffce620
     fffc4c2c:	00000000 	.word	0x00000000
-    fffc4c30:	fffce650 	.word	0xfffce650
+    fffc4c30:	fffce660 	.word	0xfffce660
     fffc4c34:	00000000 	.word	0x00000000
-    fffc4c38:	fffce668 	.word	0xfffce668
+    fffc4c38:	fffce678 	.word	0xfffce678
     fffc4c3c:	00000000 	.word	0x00000000
-    fffc4c40:	fffce6c8 	.word	0xfffce6c8
+    fffc4c40:	fffce6d8 	.word	0xfffce6d8
     fffc4c44:	00000000 	.word	0x00000000
-    fffc4c48:	fffce6d8 	.word	0xfffce6d8
+    fffc4c48:	fffce6e8 	.word	0xfffce6e8
     fffc4c4c:	00000000 	.word	0x00000000
-    fffc4c50:	fffce6f8 	.word	0xfffce6f8
+    fffc4c50:	fffce708 	.word	0xfffce708
     fffc4c54:	00000000 	.word	0x00000000
-    fffc4c58:	fffce718 	.word	0xfffce718
+    fffc4c58:	fffce728 	.word	0xfffce728
     fffc4c5c:	00000000 	.word	0x00000000
-    fffc4c60:	fffce750 	.word	0xfffce750
+    fffc4c60:	fffce760 	.word	0xfffce760
     fffc4c64:	00000000 	.word	0x00000000
-    fffc4c68:	fffce780 	.word	0xfffce780
+    fffc4c68:	fffce790 	.word	0xfffce790
     fffc4c6c:	00000000 	.word	0x00000000
-    fffc4c70:	fffce7b0 	.word	0xfffce7b0
+    fffc4c70:	fffce7c0 	.word	0xfffce7c0
     fffc4c74:	00000000 	.word	0x00000000
-    fffc4c78:	fffce7d0 	.word	0xfffce7d0
+    fffc4c78:	fffce7e0 	.word	0xfffce7e0
     fffc4c7c:	00000000 	.word	0x00000000
-    fffc4c80:	fffcabf0 	.word	0xfffcabf0
+    fffc4c80:	fffcac00 	.word	0xfffcac00
 	...
 
 00000000fffc4c90 <SHM_ReleaseHostWait>:
@@ -31726,9 +31728,9 @@ void SHM_ReleaseHostWait (void)
     DEFS_STATUS_COND_CHECK((devNum < UART_NUM_OF_MODULES), DEFS_STATUS_PARAMETER_OUT_OF_RANGE);
     fffc4dd8:	52800240 	mov	w0, #0x12                  	// #18
     fffc4ddc:	d65f03c0 	ret
-    fffc4de0:	fffcf800 	.word	0xfffcf800
+    fffc4de0:	fffcf810 	.word	0xfffcf810
     fffc4de4:	00000000 	.word	0x00000000
-    fffc4de8:	fffcf7d8 	.word	0xfffcf7d8
+    fffc4de8:	fffcf7e8 	.word	0xfffcf7e8
     fffc4dec:	00000000 	.word	0x00000000
 
 00000000fffc4df0 <UART_PutC>:
@@ -32010,23 +32012,23 @@ int CFG_PrintResetType (void)
     fffc5054:	36eff933 	tbz	w19, #29, fffc4f78 <CFG_PrintResetType+0x28>
     fffc5058:	17fffff7 	b	fffc5034 <CFG_PrintResetType+0xe4>
     fffc505c:	d503201f 	nop
-    fffc5060:	fffce7e8 	.word	0xfffce7e8
+    fffc5060:	fffce7f8 	.word	0xfffce7f8
     fffc5064:	00000000 	.word	0x00000000
-    fffc5068:	fffce800 	.word	0xfffce800
+    fffc5068:	fffce810 	.word	0xfffce810
     fffc506c:	00000000 	.word	0x00000000
-    fffc5070:	fffce818 	.word	0xfffce818
+    fffc5070:	fffce828 	.word	0xfffce828
     fffc5074:	00000000 	.word	0x00000000
-    fffc5078:	fffce830 	.word	0xfffce830
+    fffc5078:	fffce840 	.word	0xfffce840
     fffc507c:	00000000 	.word	0x00000000
-    fffc5080:	fffce848 	.word	0xfffce848
+    fffc5080:	fffce858 	.word	0xfffce858
     fffc5084:	00000000 	.word	0x00000000
-    fffc5088:	fffce860 	.word	0xfffce860
+    fffc5088:	fffce870 	.word	0xfffce870
     fffc508c:	00000000 	.word	0x00000000
-    fffc5090:	fffce878 	.word	0xfffce878
+    fffc5090:	fffce888 	.word	0xfffce888
     fffc5094:	00000000 	.word	0x00000000
-    fffc5098:	fffce890 	.word	0xfffce890
+    fffc5098:	fffce8a0 	.word	0xfffce8a0
     fffc509c:	00000000 	.word	0x00000000
-    fffc50a0:	fffce8b0 	.word	0xfffce8b0
+    fffc50a0:	fffce8c0 	.word	0xfffce8c0
 	...
 
 00000000fffc50b0 <BOOTBLOCK_GetBoardType>:
@@ -32852,9 +32854,9 @@ static char * number (char * str, long num, unsigned int base, int size, int pre
     fffc572c:	528005bb 	mov	w27, #0x2d                  	// #45
     fffc5730:	17ffffae 	b	fffc55e8 <number+0x1e8>
     fffc5734:	d503201f 	nop
-    fffc5738:	fffcf760 	.word	0xfffcf760
+    fffc5738:	fffcf770 	.word	0xfffcf770
     fffc573c:	00000000 	.word	0x00000000
-    fffc5740:	fffcf788 	.word	0xfffcf788
+    fffc5740:	fffcf798 	.word	0xfffcf798
 	...
 
 00000000fffc5750 <serial_vsprintf>:
@@ -33551,9 +33553,9 @@ static int serial_vsprintf (char *buf, const char *fmt, const va_list args)
     fffc5eb4:	910006f8 	add	x24, x23, #0x1
     fffc5eb8:	17ffff30 	b	fffc5b78 <serial_vsprintf+0x428>
     fffc5ebc:	d503201f 	nop
-    fffc5ec0:	fffcf7b0 	.word	0xfffcf7b0
+    fffc5ec0:	fffcf7c0 	.word	0xfffcf7c0
     fffc5ec4:	00000000 	.word	0x00000000
-    fffc5ec8:	fffcfe68 	.word	0xfffcfe68
+    fffc5ec8:	fffcfe78 	.word	0xfffcfe78
     fffc5ecc:	00000000 	.word	0x00000000
 
 00000000fffc5ed0 <serial_printf>:
@@ -33667,7 +33669,7 @@ int serial_printf(const char *fmt, ...)
     fffc5fc4:	d65f03c0 	ret
     fffc5fc8:	fffd3850 	.word	0xfffd3850
     fffc5fcc:	00000000 	.word	0x00000000
-    fffc5fd0:	fffcff10 	.word	0xfffcff10
+    fffc5fd0:	fffcff20 	.word	0xfffcff20
     fffc5fd4:	00000000 	.word	0x00000000
     fffc5fd8:	fffd404f 	.word	0xfffd404f
     fffc5fdc:	00000000 	.word	0x00000000
@@ -33770,9 +33772,9 @@ void serial_printf_init (void)
     fffc60b4:	52800001 	mov	w1, #0x0                   	// #0
     fffc60b8:	f9406400 	ldr	x0, [x0, #200]
     fffc60bc:	17ffff85 	b	fffc5ed0 <serial_printf>
-    fffc60c0:	fffcff10 	.word	0xfffcff10
+    fffc60c0:	fffcff20 	.word	0xfffcff20
     fffc60c4:	00000000 	.word	0x00000000
-    fffc60c8:	fffcf7b8 	.word	0xfffcf7b8
+    fffc60c8:	fffcf7c8 	.word	0xfffcf7c8
 	...
 
 Disassembly of section EL1VECTORS:
@@ -34862,7 +34864,7 @@ Disassembly of section EL3VECTORS:
 el3_vectors:
 // Current EL with SP0
     report_entry c0sync3,  l64serr3Handler
-    fffc7800:	940001e8 	bl	fffc7fa0 <l64serr3Handler>
+    fffc7800:	940001ea 	bl	fffc7fa8 <l64serr3Handler>
     fffc7804:	17ffa27f 	b	fffb0200 <start64>
     fffc7808:	d503201f 	nop
     fffc780c:	d503201f 	nop
@@ -34932,7 +34934,7 @@ el3_vectors:
 
 00000000fffc7900 <c0fiq3>:
     report_entry c0fiq3,   fiqFirstLevelHandler
-    fffc7900:	940001a5 	bl	fffc7f94 <fiqFirstLevelHandler>
+    fffc7900:	940001a6 	bl	fffc7f98 <fiqFirstLevelHandler>
     fffc7904:	17ffa23f 	b	fffb0200 <start64>
     fffc7908:	d503201f 	nop
     fffc790c:	d503201f 	nop
@@ -34967,7 +34969,7 @@ el3_vectors:
 
 00000000fffc7980 <c0serr3>:
     report_entry c0serr3,  l64serr3Handler
-    fffc7980:	94000188 	bl	fffc7fa0 <l64serr3Handler>
+    fffc7980:	9400018a 	bl	fffc7fa8 <l64serr3Handler>
     fffc7984:	17ffa21f 	b	fffb0200 <start64>
     fffc7988:	d503201f 	nop
     fffc798c:	d503201f 	nop
@@ -35003,7 +35005,7 @@ el3_vectors:
 00000000fffc7a00 <cxsync3>:
 // Current EL with SPx
     report_entry cxsync3,  l64serr3Handler
-    fffc7a00:	94000168 	bl	fffc7fa0 <l64serr3Handler>
+    fffc7a00:	9400016a 	bl	fffc7fa8 <l64serr3Handler>
     fffc7a04:	17ffa1ff 	b	fffb0200 <start64>
     fffc7a08:	d503201f 	nop
     fffc7a0c:	d503201f 	nop
@@ -35073,7 +35075,7 @@ el3_vectors:
 
 00000000fffc7b00 <cxfiq3>:
     report_entry cxfiq3,   fiqFirstLevelHandler
-    fffc7b00:	94000125 	bl	fffc7f94 <fiqFirstLevelHandler>
+    fffc7b00:	94000126 	bl	fffc7f98 <fiqFirstLevelHandler>
     fffc7b04:	17ffa1bf 	b	fffb0200 <start64>
     fffc7b08:	d503201f 	nop
     fffc7b0c:	d503201f 	nop
@@ -35108,7 +35110,7 @@ el3_vectors:
 
 00000000fffc7b80 <cxserr3>:
     report_entry cxserr3,  l64serr3Handler
-    fffc7b80:	94000108 	bl	fffc7fa0 <l64serr3Handler>
+    fffc7b80:	9400010a 	bl	fffc7fa8 <l64serr3Handler>
     fffc7b84:	17ffa19f 	b	fffb0200 <start64>
     fffc7b88:	d503201f 	nop
     fffc7b8c:	d503201f 	nop
@@ -35144,7 +35146,7 @@ el3_vectors:
 00000000fffc7c00 <l64sync3>:
 // Lower EL using AArch64
     report_entry l64sync3, l64serr3Handler
-    fffc7c00:	940000e8 	bl	fffc7fa0 <l64serr3Handler>
+    fffc7c00:	940000ea 	bl	fffc7fa8 <l64serr3Handler>
     fffc7c04:	17ffa17f 	b	fffb0200 <start64>
     fffc7c08:	d503201f 	nop
     fffc7c0c:	d503201f 	nop
@@ -35214,7 +35216,7 @@ el3_vectors:
 
 00000000fffc7d00 <l64fiq3>:
     report_entry l64fiq3,  fiqFirstLevelHandler
-    fffc7d00:	940000a5 	bl	fffc7f94 <fiqFirstLevelHandler>
+    fffc7d00:	940000a6 	bl	fffc7f98 <fiqFirstLevelHandler>
     fffc7d04:	17ffa13f 	b	fffb0200 <start64>
     fffc7d08:	d503201f 	nop
     fffc7d0c:	d503201f 	nop
@@ -35249,7 +35251,7 @@ el3_vectors:
 
 00000000fffc7d80 <l64serr3>:
     report_entry l64serr3, l64serr3Handler
-    fffc7d80:	94000088 	bl	fffc7fa0 <l64serr3Handler>
+    fffc7d80:	9400008a 	bl	fffc7fa8 <l64serr3Handler>
     fffc7d84:	17ffa11f 	b	fffb0200 <start64>
     fffc7d88:	d503201f 	nop
     fffc7d8c:	d503201f 	nop
@@ -35355,7 +35357,7 @@ el3_vectors:
 
 00000000fffc7f00 <l32fiq3>:
     report_entry l32fiq3,  fiqFirstLevelHandler
-    fffc7f00:	94000025 	bl	fffc7f94 <fiqFirstLevelHandler>
+    fffc7f00:	94000026 	bl	fffc7f98 <fiqFirstLevelHandler>
     fffc7f04:	17ffa0bf 	b	fffb0200 <start64>
     fffc7f08:	d503201f 	nop
     fffc7f0c:	d503201f 	nop
@@ -35390,36 +35392,40 @@ el3_vectors:
 
 00000000fffc7f80 <l32serr3>:
     report_entry l32serr3, l32serr3Handler
-    fffc7f80:	9400000b 	bl	fffc7fac <l32serr3Handler>
+    fffc7f80:	9400000e 	bl	fffc7fb8 <l32serr3Handler>
     fffc7f84:	17ffa09f 	b	fffb0200 <start64>
 
 Disassembly of section InterruptHandlers:
 
 00000000fffc7f88 <irqFirstLevelHandler>:
-    bl  GetCPUID
+    and x0, x0, #0xff       // Aff0: core number
     cbz x0, \handler
     b   start64
     .endm
 
     cpu0_dispatch irqFirstLevelHandler, irqHandler
-    fffc7f88:	97ffa88d 	bl	fffb21bc <GetCPUID>
-    fffc7f8c:	b4f44b20 	cbz	x0, fffb08f0 <irqHandler>
-    fffc7f90:	17ffa09c 	b	fffb0200 <start64>
+    fffc7f88:	d53800a0 	mrs	x0, mpidr_el1
+    fffc7f8c:	92401c00 	and	x0, x0, #0xff
+    fffc7f90:	b4f44b00 	cbz	x0, fffb08f0 <irqHandler>
+    fffc7f94:	17ffa09b 	b	fffb0200 <start64>
 
-00000000fffc7f94 <fiqFirstLevelHandler>:
+00000000fffc7f98 <fiqFirstLevelHandler>:
     cpu0_dispatch fiqFirstLevelHandler, fiqHandler
-    fffc7f94:	97ffa88a 	bl	fffb21bc <GetCPUID>
-    fffc7f98:	b4f44d40 	cbz	x0, fffb0940 <fiqHandler>
-    fffc7f9c:	17ffa099 	b	fffb0200 <start64>
+    fffc7f98:	d53800a0 	mrs	x0, mpidr_el1
+    fffc7f9c:	92401c00 	and	x0, x0, #0xff
+    fffc7fa0:	b4f44d00 	cbz	x0, fffb0940 <fiqHandler>
+    fffc7fa4:	17ffa097 	b	fffb0200 <start64>
 
-00000000fffc7fa0 <l64serr3Handler>:
+00000000fffc7fa8 <l64serr3Handler>:
     cpu0_dispatch l64serr3Handler, errHandler
-    fffc7fa0:	97ffa887 	bl	fffb21bc <GetCPUID>
-    fffc7fa4:	b4f42f60 	cbz	x0, fffb0590 <errHandler>
-    fffc7fa8:	17ffa096 	b	fffb0200 <start64>
-
-00000000fffc7fac <l32serr3Handler>:
-    cpu0_dispatch l32serr3Handler, errHandler
-    fffc7fac:	97ffa884 	bl	fffb21bc <GetCPUID>
+    fffc7fa8:	d53800a0 	mrs	x0, mpidr_el1
+    fffc7fac:	92401c00 	and	x0, x0, #0xff
     fffc7fb0:	b4f42f00 	cbz	x0, fffb0590 <errHandler>
     fffc7fb4:	17ffa093 	b	fffb0200 <start64>
+
+00000000fffc7fb8 <l32serr3Handler>:
+    cpu0_dispatch l32serr3Handler, errHandler
+    fffc7fb8:	d53800a0 	mrs	x0, mpidr_el1
+    fffc7fbc:	92401c00 	and	x0, x0, #0xff
+    fffc7fc0:	b4f42e80 	cbz	x0, fffb0590 <errHandler>
+    fffc7fc4:	17ffa08f 	b	fffb0200 <start64>

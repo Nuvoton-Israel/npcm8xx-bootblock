@@ -14,6 +14,10 @@ Discarded input sections
  .text          0x0000000000000000        0x0 ./Images/no_tip/objects/./source/arbel_gic.o
  .data          0x0000000000000000        0x0 ./Images/no_tip/objects/./source/arbel_gic.o
  .bss           0x0000000000000000        0x0 ./Images/no_tip/objects/./source/arbel_gic.o
+ .text.arbel_gic_set_priority
+                0x0000000000000000       0x40 ./Images/no_tip/objects/./source/arbel_gic.o
+ .text.arbel_gic_enable_interrupt
+                0x0000000000000000       0x38 ./Images/no_tip/objects/./source/arbel_gic.o
  .text          0x0000000000000000        0x0 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .data          0x0000000000000000        0x0 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .bss           0x0000000000000000        0x0 ./Images/no_tip/objects/./SWC_HAL/hal.o
@@ -1277,177 +1281,177 @@ EL3VECTORS      0x0000000080017800      0x788
                 0x0000000080017800                el3_vectors
 
 InterruptHandlers
-                0x0000000080017f88       0x30
+                0x0000000080017f88       0x40
  InterruptHandlers
-                0x0000000080017f88       0x30 ./Images/no_tip/objects/./source/vectors.o
+                0x0000000080017f88       0x40 ./Images/no_tip/objects/./source/vectors.o
                 0x0000000080017f88                irqFirstLevelHandler
-                0x0000000080017f94                fiqFirstLevelHandler
-                0x0000000080017fa0                l64serr3Handler
-                0x0000000080017fac                l32serr3Handler
+                0x0000000080017f98                fiqFirstLevelHandler
+                0x0000000080017fa8                l64serr3Handler
+                0x0000000080017fb8                l32serr3Handler
 
-.rodata         0x0000000080017fc0     0x83a0
-                0x0000000080017fc0                __bootblock_start = .
+.rodata         0x0000000080017fd0     0x83a0
+                0x0000000080017fd0                __bootblock_start = .
  *(.rodata .rodata.*)
  .rodata.FIU_PrintRegsModules_l.str1.8
-                0x0000000080017fc0     0x7c67 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x0000000080017fd0     0x7c67 ./Images/no_tip/objects/./SWC_HAL/hal.o
                                         0x3ba (size before relaxing)
  .rodata.MC_ohm_to_reg.str1.8
-                0x000000008001fc27       0x28 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x28 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_PrintPhy.str1.8
-                0x000000008001fc27      0xd1a ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0xd1a ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_SetBankRowCol.str1.8
-                0x000000008001fc27       0x16 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x16 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_PrintOhm.str1.8
-                0x000000008001fc27       0x76 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x76 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_mem_test_long.constprop.0.str1.8
-                0x000000008001fc27       0x8b ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x8b ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_PrintTrim.constprop.0.str1.8
-                0x000000008001fc27      0x18c ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x18c ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_PrintLeveling.constprop.0.str1.8
-                0x000000008001fc27      0x10b ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x10b ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.CLK_ResetMC_async.str1.8
-                0x000000008001fc27        0xa ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37        0xa ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.CLK_Configure_CPU_MC_Clock.str1.8
-                0x000000008001fc27       0x4a ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x4a ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.FUSE_Init.str1.8
-                0x000000008001fc27       0x24 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x24 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.arbel_mc_init.str1.8
-                0x000000008001fc27      0x45b ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x45b ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_DQn_Trim_l.part.0.str1.8
-                0x000000008001fc27      0x40d ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x40d ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_DQn_Trim_l.str1.8
-                0x000000008001fc27       0x10 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x10 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_DQS_Trim_l.str1.8
-                0x000000008001fc27      0x26f ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x26f ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_adrctrl_ma_l.str1.8
-                0x000000008001fc27      0x279 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x279 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_adrctrl_l.str1.8
-                0x000000008001fc27      0x1e2 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x1e2 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_trim2_lane_l.str1.8
-                0x000000008001fc27      0x49a ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x49a ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_VREF_l.str1.8
-                0x000000008001fc27      0x3d2 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x3d2 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_IP_DQS_l.str1.8
-                0x000000008001fc27      0x36b ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x36b ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_OP_DQS_l.str1.8
-                0x000000008001fc27      0x343 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x343 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_Init_DDR_Setup.str1.8
-                0x000000008001fc27       0x40 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x40 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_Init_DDR_Setup_re_calc.str1.8
-                0x000000008001fc27       0xbf ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0xbf ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.ddr_phy_cfg1.str1.8
-                0x000000008001fc27      0x69b ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x69b ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.LogLevelingData.str1.8
-                0x000000008001fc27       0x22 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x22 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.setup_vref_training_registers.str1.8
-                0x000000008001fc27        0xa ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37        0xa ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.vref_dq_training_ddr4.str1.8
-                0x000000008001fc27      0x544 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x544 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.run_bit_leveling.str1.8
-                0x000000008001fc27      0x2d3 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x2d3 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_ClearInterrupts.str1.8
-                0x000000008001fc27      0x1cf ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x1cf ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_write_mr_regs_single.str1.8
-                0x000000008001fc27       0x1c ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0x1c ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.Sweep_DRAM_l.str1.8
-                0x000000008001fc27      0x597 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x597 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.run_write_leveling.str1.8
-                0x000000008001fc27      0x441 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x441 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.ddr_phy_cfg2.str1.8
-                0x000000008001fc27      0x1c0 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x1c0 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_BIST_Init_DRAM_mem.constprop.0.str1.8
-                0x000000008001fc27       0xb5 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0xb5 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_CheckWrapAround.str1.8
-                0x000000008001fc27      0x1f6 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x1f6 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_CheckDramSize.str1.8
-                0x000000008001fc27      0x12b ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x12b ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_manual_issue_DRAM_ZQ.str1.8
-                0x000000008001fc27       0xcd ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37       0xcd ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_UpdateDramSize.str1.8
-                0x000000008001fc27      0x113 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x113 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_PrintRegs.str1.8
-                0x000000008001fc27      0x737 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc37      0x737 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.MC_ConfigureDDR.str1.8
-                0x000000008001fc27      0x7f8 ./Images/no_tip/objects/./SWC_HAL/hal.o
- *fill*         0x000000008001fc27        0x1 
+                0x000000008001fc37      0x7f8 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ *fill*         0x000000008001fc37        0x1 
  .rodata.CSWTCH.2165
-                0x000000008001fc28       0x24 ./Images/no_tip/objects/./SWC_HAL/hal.o
- *fill*         0x000000008001fc4c        0x4 
+                0x000000008001fc38       0x24 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ *fill*         0x000000008001fc5c        0x4 
  .rodata.CSWTCH.2164
-                0x000000008001fc50       0x24 ./Images/no_tip/objects/./SWC_HAL/hal.o
- *fill*         0x000000008001fc74        0xc 
+                0x000000008001fc60       0x24 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ *fill*         0x000000008001fc84        0xc 
  .rodata.Golden_Numbers
-                0x000000008001fc80      0x400 ./Images/no_tip/objects/./SWC_HAL/hal.o
-                0x000000008001fc80                Golden_Numbers
- .rodata        0x0000000080020080      0x110 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc90      0x400 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x000000008001fc90                Golden_Numbers
+ .rodata        0x0000000080020090      0x110 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .rodata.CFG_PrintResetType.str1.8
-                0x0000000080020190       0xdf ./Images/no_tip/objects/./source/cfg.o
+                0x00000000800201a0       0xdf ./Images/no_tip/objects/./source/cfg.o
  .rodata.image_memcpy.str1.8
-                0x0000000080020190       0x42 ./Images/no_tip/objects/./source/images.o
+                0x00000000800201a0       0x42 ./Images/no_tip/objects/./source/images.o
  .rodata.image_firmware_get_fw_name.str1.8
-                0x0000000080020190       0xf9 ./Images/no_tip/objects/./source/images.o
+                0x00000000800201a0       0xf9 ./Images/no_tip/objects/./source/images.o
  .rodata.print_reset_indication.str1.8
-                0x0000000080020190      0x1b0 ./Images/no_tip/objects/./source/images.o
+                0x00000000800201a0      0x1b0 ./Images/no_tip/objects/./source/images.o
  .rodata.update_reset_indication.str1.8
-                0x0000000080020190       0xdd ./Images/no_tip/objects/./source/images.o
+                0x00000000800201a0       0xdd ./Images/no_tip/objects/./source/images.o
  .rodata.bmc_firmware_init.str1.8
-                0x0000000080020190      0x1e3 ./Images/no_tip/objects/./source/images.o
+                0x00000000800201a0      0x1e3 ./Images/no_tip/objects/./source/images.o
  .rodata.__func__.0
-                0x0000000080020190       0x19 ./Images/no_tip/objects/./source/images.o
- *fill*         0x00000000800201a9        0x7 
+                0x00000000800201a0       0x19 ./Images/no_tip/objects/./source/images.o
+ *fill*         0x00000000800201b9        0x7 
  .rodata.__func__.1
-                0x00000000800201b0       0x1a ./Images/no_tip/objects/./source/images.o
- *fill*         0x00000000800201ca        0x6 
+                0x00000000800201c0       0x1a ./Images/no_tip/objects/./source/images.o
+ *fill*         0x00000000800201da        0x6 
  .rodata.optee_header_tag
-                0x00000000800201d0        0x8 ./Images/no_tip/objects/./source/images.o
-                0x00000000800201d0                optee_header_tag
- *fill*         0x00000000800201d8        0x8 
- .rodata.bl31_header_tag
                 0x00000000800201e0        0x8 ./Images/no_tip/objects/./source/images.o
-                0x00000000800201e0                bl31_header_tag
+                0x00000000800201e0                optee_header_tag
  *fill*         0x00000000800201e8        0x8 
- .rodata.uboot_header_tag
+ .rodata.bl31_header_tag
                 0x00000000800201f0        0x8 ./Images/no_tip/objects/./source/images.o
-                0x00000000800201f0                uboot_header_tag
+                0x00000000800201f0                bl31_header_tag
  *fill*         0x00000000800201f8        0x8 
+ .rodata.uboot_header_tag
+                0x0000000080020200        0x8 ./Images/no_tip/objects/./source/images.o
+                0x0000000080020200                uboot_header_tag
+ *fill*         0x0000000080020208        0x8 
  .rodata.bb_version
-                0x0000000080020200       0xb8 ./Images/no_tip/objects/./source/bootblock_version.o
-                0x0000000080020200                bb_version
+                0x0000000080020210       0xb8 ./Images/no_tip/objects/./source/bootblock_version.o
+                0x0000000080020210                bb_version
  .rodata.print_die_information.str1.8
-                0x00000000800202b8       0xb3 ./Images/no_tip/objects/./source/bootblock_main.o
+                0x00000000800202c8       0xb3 ./Images/no_tip/objects/./source/bootblock_main.o
  .rodata.print_timestamp_information.str1.8
-                0x00000000800202b8       0x73 ./Images/no_tip/objects/./source/bootblock_main.o
+                0x00000000800202c8       0x73 ./Images/no_tip/objects/./source/bootblock_main.o
  .rodata.errHandler.str1.8
-                0x00000000800202b8      0x12b ./Images/no_tip/objects/./source/bootblock_main.o
+                0x00000000800202c8      0x12b ./Images/no_tip/objects/./source/bootblock_main.o
  .rodata.irqHandler.str1.8
-                0x00000000800202b8       0x27 ./Images/no_tip/objects/./source/bootblock_main.o
+                0x00000000800202c8       0x27 ./Images/no_tip/objects/./source/bootblock_main.o
  .rodata.fiqHandler.str1.8
-                0x00000000800202b8       0x27 ./Images/no_tip/objects/./source/bootblock_main.o
+                0x00000000800202c8       0x27 ./Images/no_tip/objects/./source/bootblock_main.o
  .rodata.bootblock_main.str1.8
-                0x00000000800202b8      0xc6a ./Images/no_tip/objects/./source/bootblock_main.o
+                0x00000000800202c8      0xc6a ./Images/no_tip/objects/./source/bootblock_main.o
  .rodata.number.str1.8
-                0x00000000800202b8       0x4d ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x00000000800202c8       0x4d ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
  .rodata.serial_vsprintf.str1.8
-                0x00000000800202b8        0x7 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x00000000800202c8        0x7 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
  .rodata.serial_vsprintf
-                0x00000000800202b8       0xa8 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x00000000800202c8       0xa8 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
  .rodata.serial_printf_init.str1.8
-                0x0000000080020360       0x1f ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
-                0x0000000080020360                __bootblock_end = .
+                0x0000000080020370       0x1f ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x0000000080020370                __bootblock_end = .
 
-.rela.dyn       0x0000000080020360        0x0
- .rela.iplt     0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
- .rela.StartUp  0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
+.rela.dyn       0x0000000080020370        0x0
+ .rela.iplt     0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
+ .rela.StartUp  0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
  .rela.text.arbel_gic_set_group
-                0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
+                0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
  .rela.text.arbel_gic_set_priority_mask
-                0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
+                0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
  .rela.text.arbel_gic_enable_distributor
-                0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
+                0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
  .rela.text.arbel_gic_enable_cpu_interface
-                0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
+                0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
  .rela.text.bootblock_main
-                0x0000000080020360        0x0 ./Images/no_tip/objects/./source/startup.o
+                0x0000000080020370        0x0 ./Images/no_tip/objects/./source/startup.o
 
 .ttb0_l1        0x00000000fffd0200      0xe00
                 0x00000000fffd1000                . = ALIGN (0x1000)
@@ -1531,49 +1535,49 @@ InterruptHandlers
 OUTPUT(./Images/no_tip/arbel_a35_bootblock_no_tip.elf elf64-littleaarch64)
 LOAD linker stubs
 
-.debug_line     0x0000000000000000    0x1c19c
+.debug_line     0x0000000000000000    0x1c263
  .debug_line    0x0000000000000000       0xbd ./Images/no_tip/objects/./source/startup.o
  .debug_line    0x00000000000000bd       0xdd ./Images/no_tip/objects/./source/vectors.o
  .debug_line    0x000000000000019a       0xc5 ./Images/no_tip/objects/./source/v8_aarch64.o
  .debug_line    0x000000000000025f       0x54 ./Images/no_tip/objects/./source/v8_utils.o
- .debug_line    0x00000000000002b3      0x1fc ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_line    0x00000000000004af    0x18a25 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_line    0x0000000000018ed4      0x223 ./Images/no_tip/objects/./source/cfg.o
- .debug_line    0x00000000000190f7      0x772 ./Images/no_tip/objects/./source/images.o
- .debug_line    0x0000000000019869      0x599 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_line    0x0000000000019e02       0x60 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_line    0x0000000000019e62     0x157e ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_line    0x000000000001b3e0      0xdbc ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_line    0x00000000000002b3      0x2c3 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_line    0x0000000000000576    0x18a25 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_line    0x0000000000018f9b      0x223 ./Images/no_tip/objects/./source/cfg.o
+ .debug_line    0x00000000000191be      0x772 ./Images/no_tip/objects/./source/images.o
+ .debug_line    0x0000000000019930      0x599 ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_line    0x0000000000019ec9       0x60 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_line    0x0000000000019f29     0x157e ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_line    0x000000000001b4a7      0xdbc ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_info     0x0000000000000000    0x278dc
+.debug_info     0x0000000000000000    0x27a3c
  .debug_info    0x0000000000000000       0x22 ./Images/no_tip/objects/./source/startup.o
  .debug_info    0x0000000000000022       0x22 ./Images/no_tip/objects/./source/vectors.o
  .debug_info    0x0000000000000044       0x2e ./Images/no_tip/objects/./source/v8_aarch64.o
  .debug_info    0x0000000000000072       0x2e ./Images/no_tip/objects/./source/v8_utils.o
- .debug_info    0x00000000000000a0      0x2a0 ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_info    0x0000000000000340    0x20b36 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_info    0x0000000000020e76      0x3e3 ./Images/no_tip/objects/./source/cfg.o
- .debug_info    0x0000000000021259     0x128d ./Images/no_tip/objects/./source/images.o
- .debug_info    0x00000000000224e6      0xf59 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_info    0x000000000002343f       0xe3 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_info    0x0000000000023522     0x3554 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_info    0x0000000000026a76      0xe66 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_info    0x00000000000000a0      0x400 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_info    0x00000000000004a0    0x20b36 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_info    0x0000000000020fd6      0x3e3 ./Images/no_tip/objects/./source/cfg.o
+ .debug_info    0x00000000000213b9     0x128d ./Images/no_tip/objects/./source/images.o
+ .debug_info    0x0000000000022646      0xf59 ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_info    0x000000000002359f       0xe3 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_info    0x0000000000023682     0x3554 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_info    0x0000000000026bd6      0xe66 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_abbrev   0x0000000000000000     0x1b06
+.debug_abbrev   0x0000000000000000     0x1b1e
  .debug_abbrev  0x0000000000000000       0x12 ./Images/no_tip/objects/./source/startup.o
  .debug_abbrev  0x0000000000000012       0x12 ./Images/no_tip/objects/./source/vectors.o
  .debug_abbrev  0x0000000000000024       0x14 ./Images/no_tip/objects/./source/v8_aarch64.o
  .debug_abbrev  0x0000000000000038       0x14 ./Images/no_tip/objects/./source/v8_utils.o
- .debug_abbrev  0x000000000000004c      0x131 ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_abbrev  0x000000000000017d      0x9f9 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_abbrev  0x0000000000000b76      0x131 ./Images/no_tip/objects/./source/cfg.o
- .debug_abbrev  0x0000000000000ca7      0x38c ./Images/no_tip/objects/./source/images.o
- .debug_abbrev  0x0000000000001033      0x23c ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_abbrev  0x000000000000126f       0x81 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_abbrev  0x00000000000012f0      0x419 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_abbrev  0x0000000000001709      0x3fd ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_abbrev  0x000000000000004c      0x149 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_abbrev  0x0000000000000195      0x9f9 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_abbrev  0x0000000000000b8e      0x131 ./Images/no_tip/objects/./source/cfg.o
+ .debug_abbrev  0x0000000000000cbf      0x38c ./Images/no_tip/objects/./source/images.o
+ .debug_abbrev  0x000000000000104b      0x23c ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_abbrev  0x0000000000001287       0x81 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_abbrev  0x0000000000001308      0x419 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_abbrev  0x0000000000001721      0x3fd ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_aranges  0x0000000000000000     0x1a70
+.debug_aranges  0x0000000000000000     0x1a90
  .debug_aranges
                 0x0000000000000000       0x40 ./Images/no_tip/objects/./source/startup.o
  .debug_aranges
@@ -1583,67 +1587,67 @@ LOAD linker stubs
  .debug_aranges
                 0x00000000000000d0       0x30 ./Images/no_tip/objects/./source/v8_utils.o
  .debug_aranges
-                0x0000000000000100       0x60 ./Images/no_tip/objects/./source/arbel_gic.o
+                0x0000000000000100       0x80 ./Images/no_tip/objects/./source/arbel_gic.o
  .debug_aranges
-                0x0000000000000160     0x1650 ./Images/no_tip/objects/./SWC_HAL/hal.o
+                0x0000000000000180     0x1650 ./Images/no_tip/objects/./SWC_HAL/hal.o
  .debug_aranges
-                0x00000000000017b0       0x50 ./Images/no_tip/objects/./source/cfg.o
+                0x00000000000017d0       0x50 ./Images/no_tip/objects/./source/cfg.o
  .debug_aranges
-                0x0000000000001800       0x70 ./Images/no_tip/objects/./source/images.o
+                0x0000000000001820       0x70 ./Images/no_tip/objects/./source/images.o
  .debug_aranges
-                0x0000000000001870       0xd0 ./Images/no_tip/objects/./source/bootblock_boot.o
+                0x0000000000001890       0xd0 ./Images/no_tip/objects/./source/bootblock_boot.o
  .debug_aranges
-                0x0000000000001940       0x20 ./Images/no_tip/objects/./source/bootblock_version.o
+                0x0000000000001960       0x20 ./Images/no_tip/objects/./source/bootblock_version.o
  .debug_aranges
-                0x0000000000001960       0x80 ./Images/no_tip/objects/./source/bootblock_main.o
+                0x0000000000001980       0x80 ./Images/no_tip/objects/./source/bootblock_main.o
  .debug_aranges
-                0x00000000000019e0       0x90 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+                0x0000000000001a00       0x90 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_str      0x0000000000000000     0x84d4
- .debug_str     0x0000000000000000     0x84d4 ./Images/no_tip/objects/./source/startup.o
+.debug_str      0x0000000000000000     0x8506
+ .debug_str     0x0000000000000000     0x8506 ./Images/no_tip/objects/./source/startup.o
                                          0x21 (size before relaxing)
- .debug_str     0x00000000000084d4       0x21 ./Images/no_tip/objects/./source/vectors.o
- .debug_str     0x00000000000084d4       0x24 ./Images/no_tip/objects/./source/v8_aarch64.o
- .debug_str     0x00000000000084d4       0x22 ./Images/no_tip/objects/./source/v8_utils.o
- .debug_str     0x00000000000084d4      0x21d ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_str     0x00000000000084d4     0x7524 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_str     0x00000000000084d4      0x212 ./Images/no_tip/objects/./source/cfg.o
- .debug_str     0x00000000000084d4      0x994 ./Images/no_tip/objects/./source/images.o
- .debug_str     0x00000000000084d4      0xe4b ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_str     0x00000000000084d4      0x1c2 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_str     0x00000000000084d4     0x1990 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_str     0x00000000000084d4      0xde8 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_str     0x0000000000008506       0x21 ./Images/no_tip/objects/./source/vectors.o
+ .debug_str     0x0000000000008506       0x24 ./Images/no_tip/objects/./source/v8_aarch64.o
+ .debug_str     0x0000000000008506       0x22 ./Images/no_tip/objects/./source/v8_utils.o
+ .debug_str     0x0000000000008506      0x24f ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_str     0x0000000000008506     0x7524 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_str     0x0000000000008506      0x212 ./Images/no_tip/objects/./source/cfg.o
+ .debug_str     0x0000000000008506      0x994 ./Images/no_tip/objects/./source/images.o
+ .debug_str     0x0000000000008506      0xe4b ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_str     0x0000000000008506      0x1c2 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_str     0x0000000000008506     0x1990 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_str     0x0000000000008506      0xde8 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_ranges   0x0000000000000000     0x9cd0
+.debug_ranges   0x0000000000000000     0x9d20
  .debug_ranges  0x0000000000000000       0x40 ./Images/no_tip/objects/./source/startup.o
  .debug_ranges  0x0000000000000040       0x60 ./Images/no_tip/objects/./source/vectors.o
- .debug_ranges  0x00000000000000a0       0x80 ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_ranges  0x0000000000000120     0x9410 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_ranges  0x0000000000009530       0x40 ./Images/no_tip/objects/./source/cfg.o
- .debug_ranges  0x0000000000009570      0x140 ./Images/no_tip/objects/./source/images.o
- .debug_ranges  0x00000000000096b0       0xc0 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_ranges  0x0000000000009770      0x370 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_ranges  0x0000000000009ae0      0x1f0 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_ranges  0x00000000000000a0       0xd0 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_ranges  0x0000000000000170     0x9410 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_ranges  0x0000000000009580       0x40 ./Images/no_tip/objects/./source/cfg.o
+ .debug_ranges  0x00000000000095c0      0x140 ./Images/no_tip/objects/./source/images.o
+ .debug_ranges  0x0000000000009700       0xc0 ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_ranges  0x00000000000097c0      0x370 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_ranges  0x0000000000009b30      0x1f0 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_frame    0x0000000000000000     0x3910
+.debug_frame    0x0000000000000000     0x3940
  .debug_frame   0x0000000000000000      0x100 ./Images/no_tip/objects/./source/v8_aarch64.o
  .debug_frame   0x0000000000000100       0x40 ./Images/no_tip/objects/./source/v8_utils.o
- .debug_frame   0x0000000000000140       0x70 ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_frame   0x00000000000001b0     0x31a0 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_frame   0x0000000000003350       0x80 ./Images/no_tip/objects/./source/cfg.o
- .debug_frame   0x00000000000033d0      0x130 ./Images/no_tip/objects/./source/images.o
- .debug_frame   0x0000000000003500      0x130 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_frame   0x0000000000003630      0x138 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_frame   0x0000000000003768      0x1a8 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_frame   0x0000000000000140       0xa0 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_frame   0x00000000000001e0     0x31a0 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_frame   0x0000000000003380       0x80 ./Images/no_tip/objects/./source/cfg.o
+ .debug_frame   0x0000000000003400      0x130 ./Images/no_tip/objects/./source/images.o
+ .debug_frame   0x0000000000003530      0x130 ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_frame   0x0000000000003660      0x138 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_frame   0x0000000000003798      0x1a8 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_loc      0x0000000000000000    0x38593
- .debug_loc     0x0000000000000000      0x1ab ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_loc     0x00000000000001ab    0x33273 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_loc     0x000000000003341e       0xa1 ./Images/no_tip/objects/./source/cfg.o
- .debug_loc     0x00000000000334bf     0x16c2 ./Images/no_tip/objects/./source/images.o
- .debug_loc     0x0000000000034b81      0x4b5 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_loc     0x0000000000035036     0x15d8 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_loc     0x000000000003660e     0x1f85 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+.debug_loc      0x0000000000000000    0x3874f
+ .debug_loc     0x0000000000000000      0x367 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_loc     0x0000000000000367    0x33273 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_loc     0x00000000000335da       0xa1 ./Images/no_tip/objects/./source/cfg.o
+ .debug_loc     0x000000000003367b     0x16c2 ./Images/no_tip/objects/./source/images.o
+ .debug_loc     0x0000000000034d3d      0x4b5 ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_loc     0x00000000000351f2     0x15d8 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_loc     0x00000000000367ca     0x1f85 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
 .comment        0x0000000000000000       0x44
  .comment       0x0000000000000000       0x44 ./Images/no_tip/objects/./source/arbel_gic.o

@@ -357,6 +357,7 @@ mailbox_wait:
     dsb sy
     ldr w8, [x7]
     cbz w8, mailbox_wait
+    mov x0, xzr                // the released code is entered with x0 = 0
     blr x8
 
     // the released code should never return here

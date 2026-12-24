@@ -1,3 +1,9 @@
+version 0.6.1     - Dec 24th 2026
+=============
+- Replace Arm EULA-licensed startup and GIC code with MIT-licensed sources.
+- Relicense Nuvoton-owned source files under MIT.
+- Separate writable data from executable code in the TIP linker layout.
+
 version 0.6.0     - Nov 16th 2026
 =============
 - Enhance DDR training to add SW based Write Leveling in case needed for specific DDR vendors.

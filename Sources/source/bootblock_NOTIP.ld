@@ -131,7 +131,9 @@ SECTIONS
    .data  (NOLOAD):
     {
         . = ALIGN(4);
-        
+        PROVIDE (__data_load_start__ = .);
+        PROVIDE (__data_start__ = .);
+        PROVIDE (__data_end__ = .);
         *(.data*)
         *(COMMON)
         . = ALIGN(4);

@@ -2,11 +2,7 @@ version 0.6.1     - Dec 24th 2026
 =============
 - Replace Arm EULA-licensed startup and GIC code with MIT-licensed sources.
 - Relicense Nuvoton-owned source files under MIT.
-<<<<<<< HEAD
-- Separate writable data and translation tables from executable code.
-=======
-- Separate writable data from executable code in the TIP linker layout.
->>>>>>> 09de990cc4e739d03d71bc1514ae6613c9c6a300
+- Do not allow initialized global variables (.data must be empty).
 
 version 0.6.0     - Nov 16th 2026
 =============

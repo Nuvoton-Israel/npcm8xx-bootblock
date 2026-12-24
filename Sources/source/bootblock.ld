@@ -113,13 +113,9 @@ SECTIONS
 
 
 
-    .ttb0_l1 :
-    {
-        . = ALIGN(4096);
-        __ttb0_l1 = .;
-        *(ttb0_l1)
-        __ttb0_l1_end = .;
-    } >RAM2
+    /* The MMU stays off, so the translation table is empty: only its address is needed */
+    __ttb0_l1 = ALIGN(4096);
+    __ttb0_l1_end = __ttb0_l1;
     
     /*
      * There must be no initialized global variables: startup only clears

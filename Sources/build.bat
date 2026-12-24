@@ -2,10 +2,8 @@
 setlocal EnableExtensions
 color 7
 
-rem ---------------------------------------------------------------------------------------------------------#
-rem  SPDX-License-Identifier: GPL-2.0                                                                        #
-rem  Copyright (c) 2024 by Nuvoton Technology Corporation                                                    #
-rem  All rights reserved                                                                                     #
+rem SPDX-License-Identifier: MIT
+rem Copyright (c) 2024 Nuvoton Technology Corporation
 rem ---------------------------------------------------------------------------------------------------------#
 rem  File Contents:                                                                                          #
 rem    build.bat                                                                                             #

@@ -132,11 +132,12 @@ SECTIONS
     
     .bss  (NOLOAD):
     {
-        . = ALIGN(4);
+        /* ZeroBlock clears .bss only if its size is a multiple of 16 */
+        . = ALIGN(16);
         __bss_start__ = .;
         *(.bss*)
         *(COMMON)
-        . = ALIGN(4);
+        . = ALIGN(16);
         __bss_end__ = .;
     } > RAM2_DATA
 

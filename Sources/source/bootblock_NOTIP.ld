@@ -118,6 +118,17 @@ SECTIONS
         __ttb0_l1_end = .;
     } >RAM2
     
+    /*
+     * There must be no initialized global variables: startup only clears
+     * .bss and does not load .data. null_data has zero length, so the link
+     * fails if .data is not empty.
+     */
+    .data :
+    {
+        *(.data .data.*)
+    } > null_data
+    ASSERT(SIZEOF(.data) == 0, "Global variables with a non-zero start value are not allowed (.data must be empty)")
+
     .bss  (NOLOAD):
     {
         /* ZeroBlock clears .bss only if its size is a multiple of 16 */
@@ -127,15 +138,6 @@ SECTIONS
         *(COMMON)
         . = ALIGN(16);
         __bss_end__ = .;
-    } > RAM2
-	
-   .data  (NOLOAD):
-    {
-        . = ALIGN(4);
-        
-        *(.data*)
-        *(COMMON)
-        . = ALIGN(4);
         PROVIDE (_ram_end = .);
     } > RAM2
 

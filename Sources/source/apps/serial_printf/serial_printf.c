@@ -22,7 +22,11 @@
 /* Setting default configurations                                                                          */
 /*---------------------------------------------------------------------------------------------------------*/
 
-UART_DEV_T gUartLog = UART_MAX_DEV;
+UART_DEV_T gUartLog;
+
+// TRUE when prints are enabled: the UART is initialized and not disabled by
+// strap. Starts as FALSE because startup clears .bss.
+static BOOLEAN gUartInit = FALSE;
 
 #ifndef SERIAL_PRINTF_BUFFER_SIZE
 #define SERIAL_PRINTF_BUFFER_SIZE _2KB_
@@ -518,12 +522,13 @@ int str_printf (char *buf, const char *fmt, ...)
 
 void serial_printf_stop ()
 {
-	gUartLog = UART_MAX_DEV;
+	gUartInit = FALSE;
 }
 
 void serial_printf_start ()
 {
 	gUartLog = UART0_DEV;
+	gUartInit = TRUE;
 }
 
 /*---------------------------------------------------------------------------------------------------------*/
@@ -542,7 +547,7 @@ int serial_printf(const char *fmt, ...)
 	va_list args;
 	int i;
 
-	if(gUartLog == UART_MAX_DEV)
+	if (gUartInit == FALSE)
 	{
 		return 0;
 	}
@@ -573,7 +578,7 @@ void serial_printf_init (void)
 	UART_BAUDRATE_T baud;
 	/* if UART is not enabled for TIP_ROM then don't print */
 	if (READ_REG_FIELD (FUSTRAP2, FUSTRAP2_TIP_UART_DIS) == 1) {
-		gUartLog = UART_MAX_DEV;
+		gUartInit = FALSE;
 		return;
 	}
 	gUartLog = dev;
@@ -592,6 +597,8 @@ void serial_printf_init (void)
 		CLK_ConfigureUartClockEx(CLKSEL_UARTCKSEL_PLL2, 20);
 		UART_Init(gUartLog, UART_MODE1_HSP1_SI2____HSP2_UART2__UART1_s_HSP1__UART3_s_SI2, UART_BAUDRATE_750000);
 	}
+	gUartInit = TRUE;
+
 	serial_printf("\nbootblock use UART%d baud %d\n", dev, (int)baud);
 
 }

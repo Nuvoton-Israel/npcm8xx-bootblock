@@ -107,28 +107,19 @@ SECTIONS
     .rodata :
     {
 	    __bootblock_start = .;
-        *(.rodata .rodata.* )
-        . = ALIGN(8);
+        *(.data .data.* .rodata .rodata.* )
         __bootblock_end = .;
     } > RAM2
 
-    .data :
-    {
-        . = ALIGN(8);
-        __data_start__ = .;
-        *(.data .data.*)
-        . = ALIGN(8);
-        __data_end__ = .;
-    } > RAM2_DATA AT > RAM2
-    __data_load_start__ = LOADADDR(.data);
 
-    .ttb0_l1 (NOLOAD):
+
+    .ttb0_l1 :
     {
         . = ALIGN(4096);
         __ttb0_l1 = .;
         *(ttb0_l1)
         __ttb0_l1_end = .;
-    } > RAM2_DATA
+    } >RAM2
     
     .bss  (NOLOAD):
     {

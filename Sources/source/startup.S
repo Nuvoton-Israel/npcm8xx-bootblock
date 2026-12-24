@@ -275,22 +275,6 @@ el3_primary:
     bl  arbel_gic_enable_cpu_interface
 
     //
-    // Copy initialized .data from its load address to RAM (if separate)
-    //
-    ldr x0, =__data_start__
-    ldr x1, =__data_load_start__
-    ldr x2, =__data_end__
-    cmp x0, x1
-    b.eq data_copy_done
-data_copy:
-    cmp x0, x2
-    b.hs data_copy_done
-    ldr x3, [x1], #8
-    str x3, [x0], #8
-    b data_copy
-data_copy_done:
-
-    //
     // Zero the ZI .bss (ZeroBlock works in 16-byte units)
     //
     ldr x0, =__bss_start__

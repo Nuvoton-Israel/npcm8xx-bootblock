@@ -1,9 +1,5 @@
-/*----------------------------------------------------------------------------*/
-/* SPDX-License-Identifier: GPL-2.0                                           */
-/*                                                                            */
-/* Copyright (c) 2010-2024 by Nuvoton Technology Corporation                  */
-/* All rights reserved                                                        */
-/*                                                                            */
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2010-2024 Nuvoton Technology Corporation
 /*----------------------------------------------------------------------------*/
 /* File Contents:                                                             */
 /*   mc_drv.c                                                                 */
@@ -63,7 +59,7 @@ memcpy(void *dest, const void *src, size_t len)
 
 #define NUM_OF_LANES_MAX 2
 
-static unsigned int NUM_OF_LANES = 2;
+#define NUM_OF_LANES 2
 BOOLEAN bPrint;
 
 // Note:
@@ -1440,8 +1436,6 @@ static DEFS_STATUS MC_ConfigureDDR_l (DDR_Setup *ddr_setup, unsigned int try)
         int l_BestEyeCenter[NUM_OF_LANES_MAX], l_BestEyeSize[NUM_OF_LANES_MAX];
         int ilane, ibit, TmpReg32;
         UINT32 dramSize = 0;
-
-        NUM_OF_LANES = 2;
 
         CLK_ResetMC_async();
 

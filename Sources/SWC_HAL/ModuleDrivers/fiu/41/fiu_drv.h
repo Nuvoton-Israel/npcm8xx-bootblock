@@ -1,9 +1,5 @@
-/*----------------------------------------------------------------------------*/
-/* SPDX-License-Identifier: GPL-2.0                                           */
-/*                                                                            */
-/* Copyright (c) 2010-2024 by Nuvoton Technology Corporation                  */
-/* All rights reserved                                                        */
-/*                                                                            */
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2010-2024 Nuvoton Technology Corporation
 /*----------------------------------------------------------------------------*/
 /* File Contents:                                                             */
 /*   fiu_drv.h                                                                */

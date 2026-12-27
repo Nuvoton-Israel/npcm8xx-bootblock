@@ -1,9 +1,5 @@
-/*----------------------------------------------------------------------------*/
-/*   SPDX-License-Identifier: GPL-2.0                                         */
-/*                                                                            */
-/* Copyright (c) 2010-2024 by Nuvoton Technology Corporation                  */
-/* All rights reserved                                                        */
-/*                                                                            */
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2010-2024 Nuvoton Technology Corporation
 /*----------------------------------------------------------------------------*/
 /* File Contents:                                                             */
 /*   bootblock_version.c                                                      */
@@ -43,7 +39,7 @@ const BOOTBLOCK_Version_T bb_version = {
 
     #define BOOT_DEBUG_VAL 0x00000000
 
-	.BootblockVersion = (BOOT_DEBUG_VAL | 0x000600)     //ver 00.06.00
+	.BootblockVersion = (BOOT_DEBUG_VAL | 0x000601)     //ver 00.06.01
 };
 
 #undef BOOTBLOCK_VERSION_C

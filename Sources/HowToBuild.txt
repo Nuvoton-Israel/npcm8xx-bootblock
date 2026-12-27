@@ -1,12 +1,11 @@
 ----------------------------------------------------------------------
- SPDX-License-Identifier: GPL-2.0
- Copyright (c) 2010-2026 by Nuvoton Technology Corporation
- All rights reserved
+SPDX-License-Identifier: MIT
+Copyright (c) 2010-2026 Nuvoton Technology Corporation
 
  NPCM8XX (Arbel) A35 BootBlock Build instructions
 ----------------------------------------------------------------------
 
-BootBlock version: 0.6.0
+BootBlock version: 0.6.1
 Supported build modes: tip and no_tip. The default is no_tip.
 Run all commands below from the Sources directory.
 

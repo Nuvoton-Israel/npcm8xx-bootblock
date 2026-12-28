@@ -1,6 +1,7 @@
 ----------------------------------------------------------------------
 SPDX-License-Identifier: MIT
 Copyright (c) 2010-2026 Nuvoton Technology Corporation
+All rights reserved.
 
  NPCM8XX (Arbel) A35 BootBlock Release Letter 
 ----------------------------------------------------------------------

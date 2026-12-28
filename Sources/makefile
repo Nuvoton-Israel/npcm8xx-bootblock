@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2024 Nuvoton Technology Corporation
+# All rights reserved
 #---------------------------------------------------------------------------------------------------------#
 # File Contents:                                                                                          #
 #   makefile                                                                                              #

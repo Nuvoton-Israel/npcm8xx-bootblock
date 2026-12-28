@@ -4,6 +4,7 @@ color 7
 
 rem SPDX-License-Identifier: MIT
 rem Copyright (c) 2022 Nuvoton Technology Corporation
+rem All rights reserved
 rem ---------------------------------------------------------------------------------------------------------#
 rem  File Contents:                                                                                          #
 rem    clean.bat                                                                                             #

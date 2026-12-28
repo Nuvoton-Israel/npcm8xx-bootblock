@@ -1,7 +1,8 @@
 ===============================================================================
   Nuvoton Technology Corporation
   NCL API ChangeLog
-  Copyright (c) 2013-2026 Nuvoton Technology Corporation. All Rights Reserved.
+  Copyright (c) 2013-2026 Nuvoton Technology Corporation.
+  All rights reserved.
 ===============================================================================
 
 OPEN ISSUES:

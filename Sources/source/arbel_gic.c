@@ -2,6 +2,7 @@
 // Copyright 2025 The arm-gic Authors.
 // Copyright (c) 2020 The cloudbbq authors.
 // Copyright (c) 2026 Nuvoton Technology Corporation
+// All rights reserved
 //
 // Ported from ArmFirmwareCrates/arm-gic, src/gicv2.rs and registers.rs.
 //

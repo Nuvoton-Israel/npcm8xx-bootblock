@@ -1,4 +1,4 @@
-version 0.6.1     - Dec 24th 2026
+version 1.0.0     - Dec 24th 2026
 =============
 - Replace Arm EULA-licensed startup and GIC code with MIT-licensed sources.
 - Relicense Nuvoton-owned source files under MIT.

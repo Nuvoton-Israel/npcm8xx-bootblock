@@ -730,14 +730,14 @@ Discarded input sections
                 0x0000000000000000       0x20 ./Images/no_tip/objects/./source/mailbox.o
  .bss.ROM_msgPtr
                 0x0000000000000000        0x8 ./Images/no_tip/objects/./source/mailbox.o
- .debug_info    0x0000000000000000      0x52c ./Images/no_tip/objects/./source/mailbox.o
+ .debug_info    0x0000000000000000      0x52e ./Images/no_tip/objects/./source/mailbox.o
  .debug_abbrev  0x0000000000000000      0x137 ./Images/no_tip/objects/./source/mailbox.o
  .debug_loc     0x0000000000000000       0x3d ./Images/no_tip/objects/./source/mailbox.o
  .debug_aranges
                 0x0000000000000000       0xd0 ./Images/no_tip/objects/./source/mailbox.o
  .debug_ranges  0x0000000000000000       0xc0 ./Images/no_tip/objects/./source/mailbox.o
  .debug_line    0x0000000000000000      0x269 ./Images/no_tip/objects/./source/mailbox.o
- .debug_str     0x0000000000000000      0x374 ./Images/no_tip/objects/./source/mailbox.o
+ .debug_str     0x0000000000000000      0x3aa ./Images/no_tip/objects/./source/mailbox.o
  .comment       0x0000000000000000       0x45 ./Images/no_tip/objects/./source/mailbox.o
  .debug_frame   0x0000000000000000      0x130 ./Images/no_tip/objects/./source/mailbox.o
 
@@ -1533,33 +1533,33 @@ InterruptHandlers
 OUTPUT(./Images/no_tip/arbel_a35_bootblock_no_tip.elf elf64-littleaarch64)
 LOAD linker stubs
 
-.debug_line     0x0000000000000000    0x1c481
+.debug_line     0x0000000000000000    0x1c57f
  .debug_line    0x0000000000000000       0xbd ./Images/no_tip/objects/./source/startup.o
  .debug_line    0x00000000000000bd       0xdd ./Images/no_tip/objects/./source/vectors.o
  .debug_line    0x000000000000019a       0xc5 ./Images/no_tip/objects/./source/v8_aarch64.o
  .debug_line    0x000000000000025f       0x54 ./Images/no_tip/objects/./source/v8_utils.o
- .debug_line    0x00000000000002b3      0x2c3 ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_line    0x0000000000000576    0x18c36 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_line    0x00000000000191ac      0x223 ./Images/no_tip/objects/./source/cfg.o
- .debug_line    0x00000000000193cf      0x772 ./Images/no_tip/objects/./source/images.o
- .debug_line    0x0000000000019b41      0x599 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_line    0x000000000001a0da       0x60 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_line    0x000000000001a13a     0x157e ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_line    0x000000000001b6b8      0xdc9 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_line    0x00000000000002b3      0x2fb ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_line    0x00000000000005ae    0x18c6f ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_line    0x000000000001921d      0x223 ./Images/no_tip/objects/./source/cfg.o
+ .debug_line    0x0000000000019440      0x7aa ./Images/no_tip/objects/./source/images.o
+ .debug_line    0x0000000000019bea      0x59a ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_line    0x000000000001a184       0x60 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_line    0x000000000001a1e4     0x15b6 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_line    0x000000000001b79a      0xde5 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_info     0x0000000000000000    0x27a57
+.debug_info     0x0000000000000000    0x27a68
  .debug_info    0x0000000000000000       0x22 ./Images/no_tip/objects/./source/startup.o
  .debug_info    0x0000000000000022       0x22 ./Images/no_tip/objects/./source/vectors.o
  .debug_info    0x0000000000000044       0x2e ./Images/no_tip/objects/./source/v8_aarch64.o
  .debug_info    0x0000000000000072       0x2e ./Images/no_tip/objects/./source/v8_utils.o
- .debug_info    0x00000000000000a0      0x400 ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_info    0x00000000000004a0    0x20b60 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_info    0x0000000000021000      0x3e3 ./Images/no_tip/objects/./source/cfg.o
- .debug_info    0x00000000000213e3     0x128d ./Images/no_tip/objects/./source/images.o
- .debug_info    0x0000000000022670      0xf59 ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_info    0x00000000000235c9       0xe3 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_info    0x00000000000236ac     0x3554 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_info    0x0000000000026c00      0xe57 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+ .debug_info    0x00000000000000a0      0x402 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_info    0x00000000000004a2    0x20b62 ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_info    0x0000000000021004      0x3e5 ./Images/no_tip/objects/./source/cfg.o
+ .debug_info    0x00000000000213e9     0x1290 ./Images/no_tip/objects/./source/images.o
+ .debug_info    0x0000000000022679      0xf5b ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_info    0x00000000000235d4       0xe5 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_info    0x00000000000236b9     0x3556 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_info    0x0000000000026c0f      0xe59 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
 .debug_abbrev   0x0000000000000000     0x1b21
  .debug_abbrev  0x0000000000000000       0x12 ./Images/no_tip/objects/./source/startup.o
@@ -1601,20 +1601,20 @@ LOAD linker stubs
  .debug_aranges
                 0x0000000000001a00       0x90 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
-.debug_str      0x0000000000000000     0x8503
- .debug_str     0x0000000000000000     0x8503 ./Images/no_tip/objects/./source/startup.o
-                                         0x21 (size before relaxing)
- .debug_str     0x0000000000008503       0x21 ./Images/no_tip/objects/./source/vectors.o
- .debug_str     0x0000000000008503       0x24 ./Images/no_tip/objects/./source/v8_aarch64.o
- .debug_str     0x0000000000008503       0x22 ./Images/no_tip/objects/./source/v8_utils.o
- .debug_str     0x0000000000008503      0x24f ./Images/no_tip/objects/./source/arbel_gic.o
- .debug_str     0x0000000000008503     0x7517 ./Images/no_tip/objects/./SWC_HAL/hal.o
- .debug_str     0x0000000000008503      0x212 ./Images/no_tip/objects/./source/cfg.o
- .debug_str     0x0000000000008503      0x994 ./Images/no_tip/objects/./source/images.o
- .debug_str     0x0000000000008503      0xe4b ./Images/no_tip/objects/./source/bootblock_boot.o
- .debug_str     0x0000000000008503      0x1c2 ./Images/no_tip/objects/./source/bootblock_version.o
- .debug_str     0x0000000000008503     0x1990 ./Images/no_tip/objects/./source/bootblock_main.o
- .debug_str     0x0000000000008503      0xdf2 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
+.debug_str      0x0000000000000000     0x8537
+ .debug_str     0x0000000000000000     0x8537 ./Images/no_tip/objects/./source/startup.o
+                                         0x55 (size before relaxing)
+ .debug_str     0x0000000000008537       0x55 ./Images/no_tip/objects/./source/vectors.o
+ .debug_str     0x0000000000008537       0x58 ./Images/no_tip/objects/./source/v8_aarch64.o
+ .debug_str     0x0000000000008537       0x56 ./Images/no_tip/objects/./source/v8_utils.o
+ .debug_str     0x0000000000008537      0x285 ./Images/no_tip/objects/./source/arbel_gic.o
+ .debug_str     0x0000000000008537     0x754d ./Images/no_tip/objects/./SWC_HAL/hal.o
+ .debug_str     0x0000000000008537      0x248 ./Images/no_tip/objects/./source/cfg.o
+ .debug_str     0x0000000000008537      0x9ca ./Images/no_tip/objects/./source/images.o
+ .debug_str     0x0000000000008537      0xe81 ./Images/no_tip/objects/./source/bootblock_boot.o
+ .debug_str     0x0000000000008537      0x1f8 ./Images/no_tip/objects/./source/bootblock_version.o
+ .debug_str     0x0000000000008537     0x19c6 ./Images/no_tip/objects/./source/bootblock_main.o
+ .debug_str     0x0000000000008537      0xe28 ./Images/no_tip/objects/./source/apps/serial_printf/serial_printf.o
 
 .debug_ranges   0x0000000000000000     0x9e30
  .debug_ranges  0x0000000000000000       0x40 ./Images/no_tip/objects/./source/startup.o

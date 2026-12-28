@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Nuvoton Technology Corporation
-/* All rights reserved                                  */
+// Copyright (c) 2026 Nuvoton Technology Corporation // All rights reserved
 //
 // GIC-400 setup for the NPCM8xx BootBlock, called from startup.S.
 // startup.S calls these functions before .bss is cleared, so they must not

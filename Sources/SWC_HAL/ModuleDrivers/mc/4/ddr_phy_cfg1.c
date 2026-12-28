@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2024 Nuvoton Technology Corporation
-/* All rights reserved                                  */
+// Copyright (c) 2024 Nuvoton Technology Corporation // All rights reserved
 
 
 #define BIT_LVL_SAMPLE_QTY 2

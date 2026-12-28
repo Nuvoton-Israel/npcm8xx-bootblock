@@ -5,7 +5,7 @@ Arbel NPCM8XX A35 Bootblock
 The Arbel NPCM8XX requires a bootblock image that will initiate the DRAM and basic HW settings.
 
 ## Notes
-The sources and prebuilt images in `Images` identify BootBlock version 0.6.1,
+The sources and prebuilt images in `Images` identify BootBlock version 1.0.0,
 supporting TIP and NO_TIP builds.
 
 ## Usage

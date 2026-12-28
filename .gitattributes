@@ -1,5 +1,5 @@
 # Automatically detect text files and normalize them
-* text=auto
+* text=auto eol=lf
 
 # Source files: always store as LF
 *.c       text eol=lf
@@ -19,4 +19,4 @@
 
 # Windows-specific scripts
 *.bat     text eol=crlf
-*.cmd     text eol=crlf
+*.ps1     text eol=crlf
